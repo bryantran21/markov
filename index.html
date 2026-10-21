@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- installable app (PWA): manifest, home-screen icons, standalone display -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0c0c10" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="QuantDrill" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <meta name="description" content="QuantDrill — randomized practice drills for quantitative-trading aptitude assessments: sequences, probability, orderbook arbitrage, and reflex games." />
     <title>QuantDrill — aptitude practice</title>
     <script>
@@ -13,6 +21,8 @@
         try { stored = localStorage.getItem('qd-theme') } catch (e) { /* private mode */ }
         var theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
         document.documentElement.dataset.theme = theme
+        // browser / Android status-bar colour follows the app theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f6f6f9' : '#0c0c10'
       })()
     </script>
   </head>

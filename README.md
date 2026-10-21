@@ -8,6 +8,16 @@ arbitrage, and timed reflex games. Every drill generates fresh questions, times 
 
 No install, no login, no backend. Everything runs in your browser, and nothing leaves your machine.
 
+### Put it on your phone
+
+QuantDrill installs like an app: it gets a home-screen icon, opens full-screen, and works offline
+after your first visit.
+
+- **iPhone:** open [quant.bhtran.com](https://quant.bhtran.com/) in Safari → **Share** → **Add to Home Screen**.
+- **Android:** open it in Chrome → **⋮** menu → **Install app** (or **Add to Home screen**).
+
+Your stats stay on that device.
+
 ## Prep by firm
 
 The app opens on a firm directory: pick the firm you're interviewing with and jump straight into
