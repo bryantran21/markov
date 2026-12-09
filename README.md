@@ -30,6 +30,20 @@ Trading, Jump, D. E. Shaw, SIG, IMC, Akuna, and Virtu**.
 
 Firm mappings are unofficial and change over time. Firm logos are trademarks of their respective owners, shown only to identify each firm.
 
+## Learn
+
+A free study pathway, drawn as a transit map: **8 Foundations stops** everyone shares, then three
+lines: **Trader** (4), **Researcher** (6) and **Developer** (5). Each stop explains one idea in plain
+words, lists its key terms, and walks through classic interview questions as worked examples (the
+key move, the walkthrough, the answer). Where a drill trains that skill, **Drill this →** jumps
+straight to it.
+
+- **Search** any topic or key term, or browse all 70+ terms in the **Key terms A–Z** list.
+- Tick **Done** to fill in your map; progress stays on your device.
+- Every topic has a shareable link, e.g. `quant.bhtran.com/#learn/bet-sizing-and-kelly`.
+- Free resources only. Questions are classic problems in our own words; source labels mean
+  "in the style of", not quotes.
+
 ## Drills
 
 | Drill | What it trains |
@@ -46,7 +60,7 @@ Every drill runs as a **timed session**: pick your options and duration, hit sta
 countdown, then get a scorecard with your score, accuracy, and personal best. A **Stats** tab tracks
 accuracy by drill and question type across sessions (stored locally in your browser).
 
-**Keyboard:** `1`–`9` switch tabs · `Enter` submits · `←` / `→` answer in Zap.
+**Keyboard:** `1`–`9` and `0` switch tabs · `Enter` submits · `←` / `→` answer in Zap.
 
 ## Built with
 

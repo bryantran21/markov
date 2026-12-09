@@ -1,0 +1,1056 @@
+{
+  "id": "quant",
+  "title": "Quant interview pathway",
+  "blurb": "One line of shared foundations, then three branches: trader, researcher, developer. Every stop explains one idea in plain words, then walks through classic interview questions as worked examples. Read the move, see the answer, then drill it.",
+  "trunk": "base",
+  "tracks": {
+    "base": {
+      "name": "Foundations",
+      "blurb": "Everyone starts here. These eight stops are most of every quant interview.",
+      "color": "ink"
+    },
+    "trader": {
+      "name": "Trader",
+      "blurb": "Speed, markets, and deciding under pressure.",
+      "color": "red"
+    },
+    "research": {
+      "name": "Researcher",
+      "blurb": "Statistics, honest testing, and pricing.",
+      "color": "blue"
+    },
+    "dev": {
+      "name": "Developer",
+      "blurb": "Data structures, C++, and low-latency systems.",
+      "color": "green"
+    }
+  },
+  "stops": [
+    {
+      "id": "expected-value",
+      "track": "base",
+      "title": "Expected value",
+      "tagline": "The trader's unit of thought",
+      "plain": "Expected value (EV) is the long-run average: each outcome times its probability, added up. Almost every quant question is secretly \"what is this worth on average?\" The superpower: EV of a sum is the sum of EVs, even when the pieces depend on each other (linearity).",
+      "terms": [
+        {
+          "term": "EV",
+          "def": "probability-weighted average"
+        },
+        {
+          "term": "Linearity",
+          "def": "E[X+Y]=E[X]+E[Y], always"
+        },
+        {
+          "term": "Indicator",
+          "def": "a 0/1 variable; its EV is its probability"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Roll a die, you are paid the face. You may reroll once and take the second roll. What is the game worth?",
+          "source": "Classic, every prep bank",
+          "move": "Work backwards: know the value of the fallback before deciding.",
+          "walkthrough": "A fresh roll is worth 3.5. So keep 4, 5 or 6 (they beat 3.5) and reroll 1, 2 or 3. Half the time you keep, averaging 5. Half the time you reroll, worth 3.5. Value = ½·5 + ½·3.5.",
+          "answer": "4.25"
+        },
+        {
+          "question": "n people throw hats in a pile and each grabs one at random. Expected number who get their own hat?",
+          "source": "Classic, Brainstellar style",
+          "move": "Split the count into 0/1 indicators and add their EVs.",
+          "walkthrough": "Person i gets their hat with probability 1/n. There are n people, so the expected total is n·(1/n). The dependence between people does not matter: linearity ignores it.",
+          "answer": "1, for any n"
+        },
+        {
+          "question": "Expected rolls of a die to see all six faces?",
+          "source": "Coupon collector",
+          "move": "Break the wait into stages; each stage is a geometric wait.",
+          "walkthrough": "After k distinct faces, a new face shows with probability (6−k)/6, so that stage takes 6/(6−k) rolls on average. Total = 6/6 + 6/5 + 6/4 + 6/3 + 6/2 + 6/1 = 6·(1 + ½ + ⅓ + ¼ + ⅕ + ⅙).",
+          "answer": "14.7 rolls"
+        }
+      ],
+      "practice": "Brainstellar Easy album; PuzzledQuant free tier (Expected Value)",
+      "short": "EV"
+    },
+    {
+      "id": "conditional-probability-and-bayes",
+      "track": "base",
+      "title": "Conditional probability and Bayes",
+      "tagline": "Updating on what you learn",
+      "plain": "\"Given that\" means: throw away every world where the given thing did not happen, then re-measure inside what is left. Bayes is the same idea written as a formula. The classic trap is forgetting how rare something was to begin with (the base rate).",
+      "terms": [
+        {
+          "term": "P(A|B)",
+          "def": "P(A and B) ÷ P(B)"
+        },
+        {
+          "term": "Prior",
+          "def": "belief before the evidence"
+        },
+        {
+          "term": "Base rate",
+          "def": "how common it is overall"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Roll a die until a 6 appears. Given the first 6 comes before the first 5, what is the expected number of rolls?",
+          "source": "The sample question on QuantGuide's home page",
+          "move": "Ask whether the condition changes the length of the race, or only who wins it.",
+          "walkthrough": "Only rolls of 5 or 6 end the race, and each roll ends it with probability 1/3. Which of the two it is (5 or 6) is a coin flip that has nothing to do with when it happens. So conditioning on \"6 won\" leaves the waiting time unchanged: geometric with p = 1/3.",
+          "answer": "3"
+        },
+        {
+          "question": "A disease affects 1% of people. A test is 99% accurate both ways. You test positive. Chance you are sick?",
+          "source": "Classic base-rate question",
+          "move": "Count people, not percentages.",
+          "walkthrough": "Of 10,000 people, 100 are sick and 99 of them test positive. Of 9,900 healthy, 1% (99) also test positive. 99 true positives out of 198 positives.",
+          "answer": "50%"
+        },
+        {
+          "question": "A family has two children, at least one is a boy. Chance both are boys?",
+          "source": "Classic",
+          "move": "List the equally likely worlds, then delete the impossible ones.",
+          "walkthrough": "Worlds: BB, BG, GB, GG. \"At least one boy\" deletes GG. One of the remaining three is BB.",
+          "answer": "1/3"
+        }
+      ],
+      "practice": "QuantGuide free questions; Jane Street Probability & Markets",
+      "short": "Bayes"
+    },
+    {
+      "id": "counting",
+      "track": "base",
+      "title": "Counting",
+      "tagline": "Combinatorics under every probability",
+      "plain": "Probability with equally likely outcomes is just good ÷ total, so you need to count. Two tools cover most of it: \"choose\" counts unordered picks, C(n,k) = n! ÷ (k!(n−k)!), and \"fix the first, condition the rest\" avoids double counting.",
+      "terms": [
+        {
+          "term": "C(n,k)",
+          "def": "ways to pick k of n"
+        },
+        {
+          "term": "Permutation",
+          "def": "order matters"
+        },
+        {
+          "term": "Complement",
+          "def": "P(not A) is often easier"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Draw two cards. Chance they are the same suit?",
+          "source": "Classic",
+          "move": "The first card can be anything; only the second card is a real event.",
+          "walkthrough": "After the first card, 12 of the remaining 51 match its suit.",
+          "answer": "12/51 ≈ 23.5%"
+        },
+        {
+          "question": "On a grid, how many shortest paths go 4 right and 4 up?",
+          "source": "Classic",
+          "move": "A path is a word of 8 letters with 4 Rs; choose where the Rs go.",
+          "walkthrough": "C(8,4) = 8·7·6·5 ÷ 24.",
+          "answer": "70"
+        },
+        {
+          "question": "Chance that at least two of 23 people share a birthday?",
+          "source": "Classic",
+          "move": "\"At least one\" → compute \"none\" and subtract.",
+          "walkthrough": "P(all different) = 365/365 · 364/365 · … · 343/365 ≈ 0.493.",
+          "answer": "≈ 50.7%"
+        }
+      ],
+      "practice": "Brainstellar Discrete Maths; PuzzledQuant free tier (Combinatorics)",
+      "short": "Counting"
+    },
+    {
+      "id": "symmetry-and-continuous-puzzles",
+      "track": "base",
+      "title": "Symmetry and continuous puzzles",
+      "tagline": "The fastest shortcut in the room",
+      "plain": "When nothing distinguishes two outcomes, they are equally likely. Spotting that saves pages of algebra. For uniform random points, a handy fact: n random points on [0,1] split it into n+1 pieces of equal expected length.",
+      "terms": [
+        {
+          "term": "Uniform",
+          "def": "every point equally likely"
+        },
+        {
+          "term": "Order statistics",
+          "def": "sorted random values"
+        },
+        {
+          "term": "Symmetry",
+          "def": "same rules ⇒ same odds"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A flips 11 coins, B flips 10. Chance A gets more heads?",
+          "source": "Classic",
+          "move": "Compare the first 10 each, then look at A's extra coin.",
+          "walkthrough": "After 10 each, A is ahead, behind or tied, and ahead/behind are symmetric. If tied, A's extra coin decides it 50/50. If ahead, A wins regardless; if behind, A cannot pass (one coin only ties at best). Everything balances.",
+          "answer": "1/2"
+        },
+        {
+          "question": "Two numbers picked uniformly on [0,1]. Expected smaller one? Larger one?",
+          "source": "Classic",
+          "move": "Two random points cut the line into three pieces of equal expected length.",
+          "walkthrough": "Each piece averages 1/3, so the min sits at 1/3 and the max at 2/3. With n points, the k-th smallest averages k/(n+1).",
+          "answer": "1/3 and 2/3"
+        },
+        {
+          "question": "Break a stick at two random points. Chance the three pieces form a triangle?",
+          "source": "Brainstellar \"Stick to Triangle\"",
+          "move": "A triangle fails exactly when one piece is longer than half.",
+          "walkthrough": "Each piece is over half with probability 1/4, and at most one can be. So failure = 3·¼ = ¾.",
+          "answer": "1/4"
+        }
+      ],
+      "practice": "Brainstellar Medium album",
+      "short": "Symmetry"
+    },
+    {
+      "id": "states-and-recursion",
+      "track": "base",
+      "title": "States and recursion",
+      "tagline": "Markov chains without the jargon",
+      "plain": "When a game has memory of \"where you are\", write one equation per situation: value here = 1 step + average of values where you could go next. Solve the small system. That is all a Markov chain question asks.",
+      "terms": [
+        {
+          "term": "State",
+          "def": "what you need to remember"
+        },
+        {
+          "term": "Absorbing",
+          "def": "the game ends there"
+        },
+        {
+          "term": "Gambler's ruin",
+          "def": "fair walk between two walls"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Expected flips of a fair coin to get two heads in a row?",
+          "source": "Classic",
+          "move": "States: \"no progress\" (E₀) and \"just saw H\" (E₁).",
+          "walkthrough": "E₀ = 1 + ½E₁ + ½E₀ and E₁ = 1 + ½·0 + ½E₀. The first gives E₀ = 2 + E₁; substitute: E₁ = 2 + ½E₁ so E₁ = 4.",
+          "answer": "6 flips (HT needs only 4)"
+        },
+        {
+          "question": "You have $3, a friend $7. Fair coin, $1 per flip, until someone is broke. Your chance of winning it all?",
+          "source": "Gambler's ruin",
+          "move": "A fair game keeps your expected money constant.",
+          "walkthrough": "Expected final wealth = 3 = p·10 + (1−p)·0.",
+          "answer": "3/10"
+        }
+      ],
+      "practice": "OpenQuant study guide (Markov Chains); Brainstellar Probability album",
+      "short": "States"
+    },
+    {
+      "id": "mental-math-and-estimation",
+      "track": "base",
+      "title": "Mental math and estimation",
+      "tagline": "Speed is a filter, not a skill test",
+      "plain": "Trading firms screen with timed arithmetic (Optiver and Akuna's \"80 in 8\" style). It is pure practice: split numbers into friendly parts, know a few fractions cold, and for estimates break the unknown into pieces you can guess.",
+      "terms": [
+        {
+          "term": "Zetamac",
+          "def": "2-minute drill; aim for 50+"
+        },
+        {
+          "term": "Fermi",
+          "def": "estimate by decomposing"
+        },
+        {
+          "term": "Anchor",
+          "def": "round, then correct"
+        }
+      ],
+      "moments": [
+        {
+          "question": "47 × 23",
+          "source": "TraderMath mental-math sample",
+          "move": "Split one factor.",
+          "walkthrough": "47 × 20 = 940, 47 × 3 = 141, add.",
+          "answer": "1,081"
+        },
+        {
+          "question": "48²",
+          "source": "Squares near round numbers",
+          "move": "(a − b)² = a² − 2ab + b².",
+          "walkthrough": "50² − 2·50·2 + 2² = 2500 − 200 + 4.",
+          "answer": "2,304"
+        },
+        {
+          "question": "Know cold: 1/7, 1/8, 1/9, 1/11, 1/12",
+          "source": "Fractions table",
+          "move": "Fractions turn into decimals constantly in EV questions.",
+          "walkthrough": "1/7 = .142857, 1/8 = .125, 1/9 = .111…, 1/11 = .0909…, 1/12 = .0833…",
+          "answer": "memorise"
+        }
+      ],
+      "practice": "Zetamac daily; QuantDrill's Arithmetic and Intervals drills",
+      "short": "Mental math"
+    },
+    {
+      "id": "bet-sizing-and-kelly",
+      "track": "base",
+      "title": "Bet sizing and Kelly",
+      "tagline": "Having an edge is not enough",
+      "plain": "A good bet sized too big still ruins you. Kelly says: with even-money odds and win chance p, bet (p − q) of your bankroll, where q = 1 − p. More generally f = (bp − q) ÷ b for odds of b-to-1. It maximises long-run growth.",
+      "terms": [
+        {
+          "term": "Edge",
+          "def": "positive EV per bet"
+        },
+        {
+          "term": "Kelly fraction",
+          "def": "growth-optimal stake"
+        },
+        {
+          "term": "Ruin",
+          "def": "bankroll hits zero"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A coin lands heads 60% of the time, even money. What fraction of your bankroll do you bet?",
+          "source": "PuzzledQuant \"Kelly & Betting\" style",
+          "move": "f = p − q for even money.",
+          "walkthrough": "0.6 − 0.4. Betting much more (say 50%) has positive EV per flip but shrinks your bankroll over time.",
+          "answer": "20%"
+        },
+        {
+          "question": "Flip until tails; if it took n flips you get $2ⁿ. EV? What would you pay?",
+          "source": "St Petersburg paradox",
+          "move": "EV can be infinite while the bet is still bad for a real bankroll.",
+          "walkthrough": "Each n contributes (½)ⁿ · 2ⁿ = 1, forever, so EV is infinite. But half the time you get $2 and huge payouts are vanishingly rare; with finite money (or a casino that can only pay so much) a fair price is a few dollars.",
+          "answer": "EV = ∞, pay ~$5–20"
+        }
+      ],
+      "practice": "Jane Street Probability & Markets; PuzzledQuant free tier (Kelly & Betting)",
+      "short": "Kelly"
+    },
+    {
+      "id": "variance-and-the-bell-curve",
+      "track": "base",
+      "title": "Variance, √n and the bell curve",
+      "tagline": "How noisy is the answer?",
+      "plain": "Variance measures spread. Independent variances add, so the spread of a sum grows like √n, not n. The Central Limit Theorem says sums of many small things look bell-shaped, which lets you judge \"is this surprising?\" in your head.",
+      "terms": [
+        {
+          "term": "SD",
+          "def": "√variance"
+        },
+        {
+          "term": "CLT",
+          "def": "sums become normal"
+        },
+        {
+          "term": "2 SD rule",
+          "def": "~95% inside ±2 SD"
+        }
+      ],
+      "moments": [
+        {
+          "question": "100 fair flips. Is 60 heads surprising?",
+          "source": "Classic",
+          "move": "Convert to standard deviations.",
+          "walkthrough": "Mean 50, variance 100·¼ = 25, SD = 5. 60 is 2 SD above, which happens about 2.5% of the time.",
+          "answer": "Somewhat: ~2 SD"
+        },
+        {
+          "question": "Var(X + Y) if X and Y have correlation ρ?",
+          "source": "Formula you will use daily",
+          "move": "Cross terms come from covariance.",
+          "walkthrough": "Var(X) + Var(Y) + 2ρσₓσᵧ. With ρ = 0 the variances just add.",
+          "answer": "σₓ² + σᵧ² + 2ρσₓσᵧ"
+        }
+      ],
+      "practice": "OpenQuant study guide (Formulas and Theorems); MIT OCW 18.05",
+      "short": "Variance"
+    },
+    {
+      "id": "making-a-market",
+      "track": "trader",
+      "title": "Making a market",
+      "tagline": "The round that decides trader loops",
+      "plain": "You quote a bid (price you buy at) and an ask (price you sell at) around your fair value. The gap is the spread, and it should be as wide as your uncertainty. Too wide and nobody trades; too narrow and you get picked off.",
+      "terms": [
+        {
+          "term": "Bid / ask",
+          "def": "buy / sell prices you show"
+        },
+        {
+          "term": "Spread",
+          "def": "your protection and profit"
+        },
+        {
+          "term": "Lifted / hit",
+          "def": "someone bought your ask / sold your bid"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Make me a market on the number of heads in 10 coin flips.",
+          "source": "Reported Jane Street style question",
+          "move": "Fair value first, then width from the SD.",
+          "walkthrough": "Mean 5, SD = √(10·¼) ≈ 1.58. A sensible opening: 4.5 bid, 5.5 ask. Say your fair out loud, then the quote.",
+          "answer": "4.5 @ 5.5"
+        },
+        {
+          "question": "Market on the sum of two dice.",
+          "source": "Classic",
+          "move": "Same recipe.",
+          "walkthrough": "Fair 7, SD = √(2·35/12) ≈ 2.4. Quote 6.5 @ 7.5. If they buy at 7.5 you are short one: you profit if the sum lands under 7.5.",
+          "answer": "6.5 @ 7.5"
+        },
+        {
+          "question": "Make me a market on the number of piano tuners in Chicago.",
+          "source": "TraderMath Fermi trainer",
+          "move": "Decompose, then let the spread equal your honest range.",
+          "walkthrough": "~2.7M people, ~1 piano per 30 households of 2.5 → ~36k pianos; tuned once a year; a tuner does ~4 a day × 250 days = 1,000. About 36 tuners, but your inputs are rough, so quote wide: 20 @ 60.",
+          "answer": "~35, quote wide"
+        }
+      ],
+      "practice": "Jane Street Probability & Markets; TraderMath free Make Me a Market guide"
+    },
+    {
+      "id": "adverse-selection-and-updating",
+      "track": "trader",
+      "title": "Adverse selection and updating",
+      "tagline": "Why did they trade with me?",
+      "plain": "Every trade against you is information. If someone keeps buying from you, they probably think your price is low. Move, but gradually: one trade is one data point. Not trading is also a signal that your range is about right.",
+      "terms": [
+        {
+          "term": "Adverse selection",
+          "def": "the other side knows more"
+        },
+        {
+          "term": "Requote",
+          "def": "move prices after a fill"
+        },
+        {
+          "term": "Flow",
+          "def": "who is trading and which way"
+        }
+      ],
+      "moments": [
+        {
+          "question": "You quote 6.5 @ 7.5 on two dice. The interviewer buys three times in a row. Now what?",
+          "source": "TraderMath \"Make me a Market\" guide",
+          "move": "Repeated buying says they think it is higher; protect yourself.",
+          "walkthrough": "Move both prices up in steps (7 @ 8, then 7.5 @ 8.5) and keep the spread. Also track that you are now short 3.",
+          "answer": "Shade up, keep width"
+        },
+        {
+          "question": "Someone who just looked at a hidden card offers to buy it from you at your ask. Do you sell?",
+          "source": "Adverse-selection classic",
+          "move": "Their willingness to trade is the signal.",
+          "walkthrough": "Their information is better than yours, so whatever you quoted, they only trade when it is good for them. Widen a lot or refuse; the fair value of the card given they want it is higher than your unconditional estimate.",
+          "answer": "Widen or decline"
+        }
+      ],
+      "practice": "TraderMath free Make Me a Market guide"
+    },
+    {
+      "id": "inventory-and-skew",
+      "track": "trader",
+      "title": "Inventory and skew",
+      "tagline": "Get flat without giving it away",
+      "plain": "Holding a big position is risk you are not paid for. When you are long, lower both your bid and ask a bit so people are more likely to buy from you and less likely to sell to you. That nudge is called skewing.",
+      "terms": [
+        {
+          "term": "Position",
+          "def": "net units held"
+        },
+        {
+          "term": "Skew",
+          "def": "shift quotes to reduce risk"
+        },
+        {
+          "term": "P&L",
+          "def": "profit and loss"
+        }
+      ],
+      "moments": [
+        {
+          "question": "You bought 5 at 6.5 on the dice sum. Fair is still 7. Requote?",
+          "source": "Market-making games",
+          "move": "You want sellers to stop and buyers to show up.",
+          "walkthrough": "Skew down: 6 @ 7. If someone buys at 7 you lock in +0.5 on one unit and reduce risk.",
+          "answer": "6 @ 7"
+        },
+        {
+          "question": "You sold 2 at 7.5 and bought 1 at 6.5. The dice come up 9. P&L?",
+          "source": "Position tracking",
+          "move": "Net position × (final − price) for each trade.",
+          "walkthrough": "Sold 2 at 7.5 vs 9: −3. Bought 1 at 6.5 vs 9: +2.5.",
+          "answer": "−0.5"
+        }
+      ],
+      "practice": "QuantDrill orderbook drill; QuantVault free trading-game tutorials"
+    },
+    {
+      "id": "options-intuition",
+      "track": "trader",
+      "title": "Options intuition",
+      "tagline": "Payoffs, parity and the Greeks",
+      "plain": "A call pays max(S − K, 0); a put pays max(K − S, 0). You do not need Black-Scholes in your head, just a few anchors: put-call parity (C − P = S − K·e^(−rT)), an at-the-money call is worth about 0.4·σ·S·√T, and the Greeks say how the price moves.",
+      "terms": [
+        {
+          "term": "Delta",
+          "def": "move per $1 in stock"
+        },
+        {
+          "term": "Gamma",
+          "def": "how fast delta changes"
+        },
+        {
+          "term": "Vega",
+          "def": "move per 1 vol point"
+        },
+        {
+          "term": "Theta",
+          "def": "decay per day"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Stock 100, rates ~0. The 100-strike call is 6, the put is 5. Anything to do?",
+          "source": "PuzzledQuant \"Options\" style",
+          "move": "Parity says C − P should be S − K = 0.",
+          "walkthrough": "The call is $1 too rich. Sell the call, buy the put, buy the stock: costs −6 + 5 + 100 = 99. At expiry that package is always worth exactly 100.",
+          "answer": "Lock in $1, risk-free"
+        },
+        {
+          "question": "Rough value of a 1-year at-the-money call, stock 100, vol 20%?",
+          "source": "Desk shortcut",
+          "move": "0.4 · σ · S · √T.",
+          "walkthrough": "0.4 × 0.20 × 100 × 1.",
+          "answer": "≈ $8"
+        },
+        {
+          "question": "Delta of an at-the-money call?",
+          "source": "Classic",
+          "move": "Roughly the chance it finishes in the money.",
+          "walkthrough": "About half the time it ends above the strike.",
+          "answer": "≈ 0.5"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 options lectures; PuzzledQuant free tier (Options)"
+    },
+    {
+      "id": "regression-and-beta",
+      "track": "research",
+      "title": "Regression and beta",
+      "tagline": "The workhorse model",
+      "plain": "Regression fits a line: return = α + β·market + noise. Beta is how much the stock moves with the market; alpha is what is left over. In finance a low R² is normal, because most of any return is noise.",
+      "terms": [
+        {
+          "term": "β",
+          "def": "sensitivity to a factor"
+        },
+        {
+          "term": "α",
+          "def": "return not explained"
+        },
+        {
+          "term": "R²",
+          "def": "share of variance explained"
+        },
+        {
+          "term": "OLS",
+          "def": "least-squares fit"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Correlation with the market 0.5, stock vol 30%, market vol 15%. Beta?",
+          "source": "Classic",
+          "move": "β = ρ · σ_stock ÷ σ_market.",
+          "walkthrough": "0.5 × 30 ÷ 15.",
+          "answer": "1.0"
+        },
+        {
+          "question": "Your factor's t-stat is 2.1 on 3 years of data. Ship it?",
+          "source": "Researcher judgement",
+          "move": "Ask how many things you tried before this one.",
+          "walkthrough": "If it was the 30th idea tested, 2.1 is what luck produces. Check out-of-sample and economic reasoning first.",
+          "answer": "Not yet"
+        }
+      ],
+      "practice": "OpenQuant study guide (Linear Regression); ISLR (free PDF)"
+    },
+    {
+      "id": "signals-sharpe-and-breadth",
+      "track": "research",
+      "title": "Signals, Sharpe and breadth",
+      "tagline": "How good is a strategy?",
+      "plain": "Sharpe = average return ÷ volatility. It scales with √time, so a small daily edge becomes a solid yearly one. The \"fundamental law\" says skill per bet (IC) times √(number of independent bets) gives you your information ratio.",
+      "terms": [
+        {
+          "term": "Sharpe",
+          "def": "return per unit of risk"
+        },
+        {
+          "term": "IC",
+          "def": "correlation of forecast with outcome"
+        },
+        {
+          "term": "Breadth",
+          "def": "independent bets per year"
+        },
+        {
+          "term": "Drawdown",
+          "def": "peak-to-trough loss"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Daily mean return 0.05%, daily SD 1%. Annual Sharpe?",
+          "source": "Classic",
+          "move": "Multiply the daily Sharpe by √252.",
+          "walkthrough": "Daily Sharpe 0.05, × 15.87.",
+          "answer": "≈ 0.8"
+        },
+        {
+          "question": "IC of 0.02 across 2,500 independent bets a year. Information ratio?",
+          "source": "Grinold & Kahn",
+          "move": "IR ≈ IC · √breadth.",
+          "walkthrough": "0.02 × 50. A tiny edge applied many times is a business; that is why HFT Sharpes are huge.",
+          "answer": "≈ 1.0"
+        }
+      ],
+      "practice": "MIT OCW 18.S096; OpenQuant study guide"
+    },
+    {
+      "id": "overfitting-and-honest-testing",
+      "track": "research",
+      "title": "Overfitting and honest testing",
+      "tagline": "The skill firms actually hire for",
+      "plain": "Try enough strategies and one will look brilliant by luck. Guard against it: decide the test before running it, keep data the model never saw, and walk forward through time instead of shuffling.",
+      "terms": [
+        {
+          "term": "In-sample",
+          "def": "data you fit on"
+        },
+        {
+          "term": "Out-of-sample",
+          "def": "data held back"
+        },
+        {
+          "term": "Walk-forward",
+          "def": "refit, then test on the next slice"
+        },
+        {
+          "term": "Look-ahead",
+          "def": "using future data by accident"
+        }
+      ],
+      "moments": [
+        {
+          "question": "You test 20 useless signals at the 5% level. Chance at least one looks significant?",
+          "source": "Multiple testing",
+          "move": "Complement again.",
+          "walkthrough": "1 − 0.95²⁰ = 1 − 0.358.",
+          "answer": "≈ 64%"
+        },
+        {
+          "question": "Backtest uses today's S&P 500 members over the last 20 years. Problem?",
+          "source": "Survivorship bias",
+          "move": "Today's list only contains winners.",
+          "walkthrough": "Companies that failed or shrank were dropped, so the past looks better than it was. Use point-in-time membership.",
+          "answer": "Survivorship bias"
+        }
+      ],
+      "practice": "ISLR ch. 5 (cross-validation); QuantVault free problems"
+    },
+    {
+      "id": "time-series-and-mean-reversion",
+      "track": "research",
+      "title": "Time series and mean reversion",
+      "tagline": "Does today predict tomorrow?",
+      "plain": "Prices wander like a random walk, but some spreads snap back. An AR(1) model, xₜ = φ·xₜ₋₁ + noise, captures that: φ near 1 is slow to revert, near 0 is fast. Half-life tells you how long a typical gap takes to close halfway.",
+      "terms": [
+        {
+          "term": "Stationary",
+          "def": "stats don't drift over time"
+        },
+        {
+          "term": "Autocorrelation",
+          "def": "today vs yesterday"
+        },
+        {
+          "term": "Half-life",
+          "def": "ln 0.5 ÷ ln φ"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A pair spread follows AR(1) with φ = 0.9 per day. Half-life?",
+          "source": "Pairs trading",
+          "move": "Solve φⁿ = 0.5.",
+          "walkthrough": "n = ln 0.5 ÷ ln 0.9 = −0.693 ÷ −0.105.",
+          "answer": "≈ 6.6 days"
+        }
+      ],
+      "practice": "OpenQuant study guide; Forecasting: Principles and Practice (free online)"
+    },
+    {
+      "id": "portfolios-and-diversification",
+      "track": "research",
+      "title": "Portfolios and diversification",
+      "tagline": "Why correlation is the whole game",
+      "plain": "Combining assets that do not move together cuts risk without cutting return. With equal weights across N uncorrelated assets, variance falls like 1/N. Correlation puts a floor under it.",
+      "terms": [
+        {
+          "term": "Covariance matrix",
+          "def": "all pairwise co-movements"
+        },
+        {
+          "term": "Mean-variance",
+          "def": "trade return against risk"
+        },
+        {
+          "term": "Risk parity",
+          "def": "equalise risk, not dollars"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Two assets, each 20% vol, 50/50. Portfolio vol if correlation is 0? If 0.5?",
+          "source": "Classic",
+          "move": "Var = w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂.",
+          "walkthrough": "ρ = 0: 0.25·0.04 + 0.25·0.04 = 0.02 → √0.02 ≈ 14.1%. ρ = 0.5: add the cross term 2·0.5·0.5·0.5·0.2·0.2 = 0.01 → 0.03 → 17.3%.",
+          "answer": "14.1% and 17.3%"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 portfolio theory lecture"
+    },
+    {
+      "id": "no-arbitrage-pricing",
+      "track": "research",
+      "title": "No-arbitrage pricing",
+      "tagline": "Prices from replication, not opinion",
+      "plain": "If you can build a portfolio that pays exactly what an option pays, the option must cost the same as that portfolio. This makes the real-world chance of going up irrelevant. Black-Scholes is this idea taken to continuous time.",
+      "terms": [
+        {
+          "term": "Replication",
+          "def": "copy the payoff with stock + cash"
+        },
+        {
+          "term": "Risk-neutral",
+          "def": "pretend probabilities that make the stock fair"
+        },
+        {
+          "term": "Arbitrage",
+          "def": "riskless profit"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Stock is 100 and will be 120 or 80 next period. Rates 0. Price a 100-strike call.",
+          "source": "One-step binomial",
+          "move": "Find q so the stock is fairly priced, then average the payoff.",
+          "walkthrough": "100 = q·120 + (1−q)·80 → q = ½. Call pays 20 or 0, so ½·20. (Check by replication: hold ½ share, borrow 40: costs 50 − 40.)",
+          "answer": "$10"
+        }
+      ],
+      "practice": "MIT OCW 18.S096; OpenQuant study guide (Risk-Neutral Valuation)"
+    },
+    {
+      "id": "order-books",
+      "track": "dev",
+      "title": "Order books",
+      "tagline": "The data structure behind every exchange",
+      "plain": "An order book holds resting buy orders (bids) and sell orders (asks) by price. Incoming orders match against the best opposite price; within a price, earlier orders fill first (price-time priority). You will be asked to build one.",
+      "terms": [
+        {
+          "term": "Top of book",
+          "def": "best bid and best ask"
+        },
+        {
+          "term": "Price level",
+          "def": "all orders at one price"
+        },
+        {
+          "term": "Price-time priority",
+          "def": "best price, then oldest"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Asks: 5 @ 100, 3 @ 101. A buy for 6 arrives with limit 101. What fills?",
+          "source": "Matching engine basics",
+          "move": "Walk the book from the best price.",
+          "walkthrough": "Take all 5 at 100, then 1 at 101. 2 remain at 101.",
+          "answer": "5@100, 1@101"
+        },
+        {
+          "question": "Track best bid/ask with adds and cancels; a cancel may be for an unknown id.",
+          "source": "TraderMath free problem \"Top-of-Book Ticker\"",
+          "move": "A heap per side plus lazy deletion.",
+          "walkthrough": "Keep a set of live ids. Cancel just removes from the set (no-op if absent). When reading the top, pop stale entries until the top id is live. O(log n) per event.",
+          "answer": "Heap + lazy delete"
+        }
+      ],
+      "practice": "QuantDrill orderbook drill; TraderMath free coding problems"
+    },
+    {
+      "id": "cpp-that-runs-fast",
+      "track": "dev",
+      "title": "C++ that runs fast",
+      "tagline": "Memory, caches and moves",
+      "plain": "Speed comes mostly from memory, not clever math. Contiguous data (vectors, arrays) is fast because the CPU loads neighbours together. Avoid heap allocation and virtual calls on the hot path, and understand what moves and copies really do.",
+      "terms": [
+        {
+          "term": "Cache line",
+          "def": "64 bytes loaded at once"
+        },
+        {
+          "term": "RAII",
+          "def": "cleanup tied to scope"
+        },
+        {
+          "term": "std::move",
+          "def": "a cast, not an action"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Why is iterating a std::vector much faster than a std::list?",
+          "source": "Classic C++ round",
+          "move": "Where the data lives.",
+          "walkthrough": "A vector's elements sit side by side, so one cache line brings several and the prefetcher guesses the next. A list scatters nodes across the heap, so each step can miss the cache (~100 ns vs ~1 ns).",
+          "answer": "Contiguity → cache hits"
+        },
+        {
+          "question": "What does std::move actually do?",
+          "source": "getcracked / PuzzledQuant C++ style",
+          "move": "Read the definition, not the name.",
+          "walkthrough": "It is a cast to an rvalue reference. Nothing moves until a move constructor or move assignment runs on the result.",
+          "answer": "Just a cast"
+        }
+      ],
+      "practice": "learncpp.com; cppreference.com; CppCon talks on YouTube"
+    },
+    {
+      "id": "concurrency",
+      "track": "dev",
+      "title": "Concurrency",
+      "tagline": "Threads without locks where it matters",
+      "plain": "Trading systems pass data between threads millions of times a second. Locks are slow under contention, so hot paths use atomics and lock-free queues. Watch for false sharing: two threads writing different variables on the same cache line still fight.",
+      "terms": [
+        {
+          "term": "Atomic",
+          "def": "indivisible read/write"
+        },
+        {
+          "term": "SPSC queue",
+          "def": "one producer, one consumer"
+        },
+        {
+          "term": "False sharing",
+          "def": "unrelated data, same cache line"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Two threads each increment their own counter, but it is slow. Why?",
+          "source": "Classic",
+          "move": "Check memory layout.",
+          "walkthrough": "If both counters share a 64-byte line, each write invalidates the other core's copy. Pad or alignas(64) each counter.",
+          "answer": "False sharing"
+        },
+        {
+          "question": "Design a fixed-size ring buffer queue.",
+          "source": "TraderMath free problem \"Circular Buffer Queue\"",
+          "move": "Two indices that wrap.",
+          "walkthrough": "Head and tail indices, capacity a power of two so index & (N−1) replaces %. Full when tail − head = N; empty when equal. For one producer and one consumer, make head and tail atomics.",
+          "answer": "Head/tail + mask"
+        }
+      ],
+      "practice": "TraderMath free Circular Buffer Queue problem; cppreference atomics"
+    },
+    {
+      "id": "systems-and-latency",
+      "track": "dev",
+      "title": "Systems and latency",
+      "tagline": "Know your nanoseconds",
+      "plain": "Know rough costs: L1 cache ~1 ns, main memory ~100 ns, a round trip inside a data centre ~0.5 ms. Market data usually arrives over UDP multicast with sequence numbers, so you detect gaps yourself instead of waiting on TCP.",
+      "terms": [
+        {
+          "term": "Kernel bypass",
+          "def": "skip the OS network stack"
+        },
+        {
+          "term": "Multicast",
+          "def": "one send, many receivers"
+        },
+        {
+          "term": "Tail latency",
+          "def": "the slow 1%"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Why do exchanges send market data over UDP instead of TCP?",
+          "source": "Systems design round",
+          "move": "What TCP does when a packet is lost.",
+          "walkthrough": "TCP stalls everything until the lost packet is resent, which is worse than missing one update. UDP plus sequence numbers lets you notice the gap and request a snapshot or replay.",
+          "answer": "No head-of-line blocking"
+        }
+      ],
+      "practice": "Latency Numbers Every Programmer Should Know; CppCon low-latency talks"
+    },
+    {
+      "id": "coding-round",
+      "track": "dev",
+      "title": "Coding round with a trading flavour",
+      "tagline": "LeetCode, plus market words",
+      "plain": "The first screen is almost always a timed coding test. It is normal LeetCode in disguise: heaps, hash maps, sliding windows, intervals. A steady LeetCode or NeetCode habit is exactly the prep for this stop.",
+      "terms": [
+        {
+          "term": "VWAP",
+          "def": "Σ price·qty ÷ Σ qty"
+        },
+        {
+          "term": "Sliding window",
+          "def": "add new, drop old"
+        },
+        {
+          "term": "Two heaps",
+          "def": "running median"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Stream of trades. Return VWAP of the last 5 minutes at any time.",
+          "source": "Common quant-dev OA shape",
+          "move": "Sliding window with running sums.",
+          "walkthrough": "Keep a deque of (time, p·q, q) and two running sums. On each query, pop from the front while older than 5 min, subtracting from the sums. VWAP = sum(p·q) ÷ sum(q). O(1) amortised.",
+          "answer": "Deque + running sums"
+        }
+      ],
+      "practice": "LeetCode free problems (heaps, sliding window); NeetCode roadmap (free)"
+    }
+  ],
+  "projects": [
+    {
+      "title": "C++ order book + market maker",
+      "track": "dev",
+      "blurb": "Matching engine with price-time priority, then an Avellaneda-Stoikov quoting agent on top."
+    },
+    {
+      "title": "Vol surface calibrator",
+      "track": "research",
+      "blurb": "Pull free options data, invert implied vols, fit SVI, plot the surface over time."
+    },
+    {
+      "title": "Sports or prediction-market pricer",
+      "track": "trader",
+      "blurb": "Price correlated outcomes, compare against sportsbook or Kalshi lines, measure edge net of vig."
+    }
+  ],
+  "resources": [
+    {
+      "name": "Jane Street Probability & Markets",
+      "url": "https://www.janestreet.com/probability-markets/",
+      "for": "Probability, EV, making markets"
+    },
+    {
+      "name": "Brainstellar",
+      "url": "https://brainstellar.com/",
+      "for": "Classic puzzles by difficulty"
+    },
+    {
+      "name": "Zetamac",
+      "url": "https://arithmetic.zetamac.com/",
+      "for": "2-minute arithmetic sprints"
+    },
+    {
+      "name": "OpenQuant Study Guide",
+      "url": "https://openquant.co/guide",
+      "for": "Written guide: probability, stats, regression, finance"
+    },
+    {
+      "name": "QuantGuide",
+      "url": "https://www.quantguide.io/questions",
+      "for": "Probability bank (free tier) + Quantify mental math"
+    },
+    {
+      "name": "PuzzledQuant (free tier)",
+      "url": "https://www.puzzledquant.com/topics",
+      "for": "Problems by topic and firm"
+    },
+    {
+      "name": "QuantVault (~400 free)",
+      "url": "https://quantvault.org/problems.html",
+      "for": "Stats depth, free sprint, trading-game tutorials"
+    },
+    {
+      "name": "TraderMath free guides",
+      "url": "https://www.tradermath.org/articles/make-me-a-market-guide",
+      "for": "Make Me a Market walkthrough, free coding problems"
+    },
+    {
+      "name": "MIT OCW 18.S096 Topics in Mathematics with Applications in Finance",
+      "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/",
+      "for": "Full lecture course, free"
+    },
+    {
+      "name": "MIT OCW 18.05 Probability and Statistics",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+      "for": "Probability/stats foundations"
+    },
+    {
+      "name": "An Introduction to Statistical Learning (ISLR)",
+      "url": "https://www.statlearning.com/",
+      "for": "Regression, CV, ML; free PDF"
+    },
+    {
+      "name": "learncpp.com",
+      "url": "https://www.learncpp.com/",
+      "for": "Modern C++ from scratch"
+    },
+    {
+      "name": "NeetCode roadmap",
+      "url": "https://neetcode.io/roadmap",
+      "for": "Coding-round patterns"
+    }
+  ],
+  "drillLinks": {
+    "expected-value": [
+      "prob"
+    ],
+    "conditional-probability-and-bayes": [
+      "prob",
+      "like"
+    ],
+    "counting": [
+      "prob",
+      "like"
+    ],
+    "states-and-recursion": [
+      "prob"
+    ],
+    "mental-math-and-estimation": [
+      "arith",
+      "intv"
+    ],
+    "variance-and-the-bell-curve": [
+      "prob",
+      "intv"
+    ],
+    "order-books": [
+      "ob"
+    ],
+    "inventory-and-skew": [
+      "ob"
+    ]
+  }
+}
