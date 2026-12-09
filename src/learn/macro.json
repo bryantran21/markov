@@ -1,0 +1,440 @@
+{
+  "id": "macro",
+  "title": "Macro and rates",
+  "blurb": "How the whole economy works and why it moves markets. Five core ideas (growth, inflation, central banks, rates and jobs), then three lines: rates and bonds, currencies and trade, and how economic cycles hit markets.",
+  "trunk": "core",
+  "tracks": {
+    "core": { "name": "Core", "blurb": "Five ideas behind every economic headline.", "color": "ink" },
+    "rates": { "name": "Rates & bonds", "blurb": "The price of money across time.", "color": "blue" },
+    "global": { "name": "Currencies & trade", "blurb": "Exchange rates, trade and money crossing borders.", "color": "green" },
+    "cycles": { "name": "Cycles & markets", "blurb": "Recessions, shocks and what they do to asset prices.", "color": "red" }
+  },
+  "stops": [
+    {
+      "id": "gdp-and-growth",
+      "track": "core",
+      "title": "GDP and growth",
+      "tagline": "The size of the economy",
+      "short": "GDP",
+      "plain": "GDP (gross domestic product) is the value of everything an economy produces in a period. It's usually reported as growth: the percentage change after adjusting for inflation (real GDP). By spending, it is households + business investment + government + exports − imports.",
+      "terms": [
+        { "term": "GDP", "def": "total output of an economy" },
+        { "term": "Real vs nominal", "def": "adjusted for inflation, or not" },
+        { "term": "C + I + G + (X − M)", "def": "GDP by type of spending" },
+        { "term": "Per capita", "def": "per person" }
+      ],
+      "moments": [
+        {
+          "question": "Nominal GDP grew 6% and inflation was 4%. Roughly what was real growth?",
+          "source": "Real vs nominal",
+          "move": "Real ≈ nominal − inflation.",
+          "walkthrough": "6% − 4% ≈ 2%. Most of the headline growth was just higher prices.",
+          "answer": "≈ 2%"
+        },
+        {
+          "question": "Consumption $14T, investment $4T, government $4T, exports $3T, imports $4T. GDP?",
+          "source": "Expenditure approach",
+          "move": "C + I + G + (X − M).",
+          "walkthrough": "14 + 4 + 4 + (3 − 4) = $21T.",
+          "answer": "$21T"
+        }
+      ],
+      "practice": "BEA GDP data; Khan Academy macroeconomics"
+    },
+    {
+      "id": "inflation",
+      "track": "core",
+      "title": "Inflation",
+      "tagline": "When prices rise across the board",
+      "short": "Inflation",
+      "plain": "Inflation is the rate at which the general price level rises, usually measured by a consumer price index (CPI). A little is normal (many central banks target about 2%); high inflation erodes savings and wages. Core inflation strips out volatile food and energy prices to show the trend.",
+      "terms": [
+        { "term": "CPI", "def": "price index of a typical basket of goods" },
+        { "term": "Core inflation", "def": "inflation excluding food and energy" },
+        { "term": "Inflation target", "def": "central bank goal, often 2%" },
+        { "term": "Deflation", "def": "falling prices" }
+      ],
+      "moments": [
+        {
+          "question": "A price index goes from 300 to 312 in a year. What's the inflation rate?",
+          "source": "Measuring inflation",
+          "move": "(new − old) ÷ old.",
+          "walkthrough": "(312 − 300) ÷ 300 = 4%.",
+          "answer": "4%"
+        },
+        {
+          "question": "Your pay rises 3% while inflation is 5%. What happened to your real pay?",
+          "source": "Real wages",
+          "move": "Real change ≈ pay growth − inflation.",
+          "walkthrough": "3% − 5% ≈ −2%: you can buy about 2% less than last year (exactly 1.03 ÷ 1.05 − 1 ≈ −1.9%).",
+          "answer": "≈ −2%"
+        }
+      ],
+      "practice": "BLS CPI pages; FRED (CPI series)"
+    },
+    {
+      "id": "central-banks",
+      "track": "core",
+      "title": "Central banks",
+      "tagline": "Setting the price of money",
+      "short": "Central banks",
+      "plain": "A central bank (in the US, the Federal Reserve) sets a short-term policy interest rate to keep inflation near target and employment high. Raising rates cools borrowing and spending; cutting rates encourages them. Its decisions ripple through mortgage rates, bond yields and stock prices.",
+      "terms": [
+        { "term": "Policy rate", "def": "the short-term rate a central bank sets" },
+        { "term": "Federal funds rate", "def": "the US policy rate" },
+        { "term": "Hawkish / dovish", "def": "leaning towards raising / cutting rates" },
+        { "term": "Dual mandate", "def": "the Fed's goals: stable prices and maximum employment" }
+      ],
+      "moments": [
+        {
+          "question": "Inflation is 5% against a 2% target and unemployment is low. Which way is the central bank likely to move rates?",
+          "source": "Reading policy",
+          "move": "High inflation plus a strong job market means cool things down.",
+          "walkthrough": "It's likely to raise rates, or hold them high, to slow borrowing and bring inflation back toward 2%.",
+          "answer": "Raise"
+        },
+        {
+          "question": "The policy rate is 5% and inflation is 3%. What's the real policy rate, and is policy tight or loose?",
+          "source": "Real rates",
+          "move": "Real rate ≈ nominal − inflation.",
+          "walkthrough": "5% − 3% = 2% real. A clearly positive real rate is generally restrictive: it rewards saving and slows borrowing.",
+          "answer": "≈ 2%, fairly tight"
+        }
+      ],
+      "practice": "Federal Reserve monetary policy pages; Khan Academy macroeconomics"
+    },
+    {
+      "id": "interest-rates-and-yields",
+      "track": "core",
+      "title": "Interest rates and bond yields",
+      "tagline": "What it costs to borrow, by length",
+      "short": "Yields",
+      "plain": "Interest rates are the price of borrowing money. Government bond yields set the base rate for each length of loan: the 10-year Treasury yield anchors mortgages and company borrowing. Yields rise when investors expect higher inflation or policy rates, and bond prices fall when yields rise.",
+      "terms": [
+        { "term": "Yield", "def": "annual return from holding a bond" },
+        { "term": "Basis point", "def": "0.01 percentage points" },
+        { "term": "10-year yield", "def": "benchmark long-term US rate" },
+        { "term": "Term premium", "def": "extra yield for lending for longer" }
+      ],
+      "moments": [
+        {
+          "question": "The 10-year yield goes from 4.10% to 4.35%. How many basis points did it move?",
+          "source": "Basis points",
+          "move": "1 percentage point = 100 basis points.",
+          "walkthrough": "4.35 − 4.10 = 0.25 percentage points = 25 bp.",
+          "answer": "25 bp"
+        },
+        {
+          "question": "Mortgage rates rise from 6% to 7% on a $400,000, 30-year loan. Rough change in the monthly payment?",
+          "source": "Rates and the real economy",
+          "move": "Payment = P·r ÷ (1 − (1 + r)⁻ⁿ), with monthly r.",
+          "walkthrough": "At 6%: about $2,398 a month. At 7%: about $2,661. Roughly $263 more a month, about $95,000 over the life of the loan.",
+          "answer": "≈ +$263 a month"
+        }
+      ],
+      "practice": "FRED (Treasury yields, mortgage rates); US Treasury interest rate statistics"
+    },
+    {
+      "id": "jobs-and-unemployment",
+      "track": "core",
+      "title": "Jobs and unemployment",
+      "tagline": "The other half of the Fed's job",
+      "short": "Jobs",
+      "plain": "The unemployment rate is the share of people looking for work who can't find it. Payrolls count jobs added each month. A very tight job market pushes wages up, which can feed inflation; rising unemployment is one of the clearest recession signals.",
+      "terms": [
+        { "term": "Unemployment rate", "def": "unemployed ÷ labour force" },
+        { "term": "Labour force", "def": "people working or looking for work" },
+        { "term": "Nonfarm payrolls", "def": "the monthly US jobs count" },
+        { "term": "Participation rate", "def": "labour force ÷ working-age population" }
+      ],
+      "moments": [
+        {
+          "question": "Labour force 168M, unemployed 6.7M. Unemployment rate?",
+          "source": "Measuring jobs",
+          "move": "Unemployed ÷ labour force.",
+          "walkthrough": "6.7 ÷ 168 ≈ 4.0%.",
+          "answer": "≈ 4.0%"
+        },
+        {
+          "question": "Unemployment falls because many people stopped looking for work. Good news?",
+          "source": "Reading the jobs report",
+          "move": "Check participation, not just the rate.",
+          "walkthrough": "People who stop looking leave the labour force, so the rate falls without anyone finding a job. Check the participation rate and payrolls before celebrating.",
+          "answer": "Not necessarily"
+        }
+      ],
+      "practice": "FRED (unemployment, payrolls); Khan Academy macroeconomics"
+    },
+    {
+      "id": "yield-curve",
+      "track": "rates",
+      "title": "The yield curve",
+      "tagline": "Short rates vs long rates",
+      "plain": "The yield curve plots government bond yields from short to long maturities. It normally slopes up, because lending for longer carries more risk. When short yields rise above long ones (an inverted curve), markets expect rate cuts ahead; inversions have often come before US recessions, though with long and variable delays.",
+      "terms": [
+        { "term": "Yield curve", "def": "yields plotted by maturity" },
+        { "term": "Inversion", "def": "short yields above long yields" },
+        { "term": "2s10s spread", "def": "10-year yield − 2-year yield" },
+        { "term": "Steepening", "def": "long yields rising relative to short" }
+      ],
+      "moments": [
+        {
+          "question": "The 2-year yields 4.8% and the 10-year yields 4.2%. What's the 2s10s spread, and what shape is the curve?",
+          "source": "Reading the curve",
+          "move": "Spread = 10-year − 2-year.",
+          "walkthrough": "4.2 − 4.8 = −0.6 points, or −60 bp: the curve is inverted.",
+          "answer": "−60 bp, inverted"
+        },
+        {
+          "question": "Why might long yields sit below short yields?",
+          "source": "Expectations",
+          "move": "Long yields roughly average the short rates expected over their life.",
+          "walkthrough": "If markets expect the central bank to cut rates later (often because they expect a slowdown), the average short rate over 10 years is below today's, pulling the 10-year yield under the 2-year.",
+          "answer": "Markets expect future rate cuts"
+        }
+      ],
+      "practice": "US Treasury interest rate statistics; FRED (10-year minus 2-year series)"
+    },
+    {
+      "id": "real-vs-nominal-rates",
+      "track": "rates",
+      "title": "Real vs nominal rates",
+      "tagline": "Rates after inflation",
+      "plain": "A nominal rate is the headline rate; the real rate subtracts expected inflation. Inflation-protected bonds (TIPS in the US) pay a real yield, and the gap between a normal Treasury yield and a TIPS yield of the same maturity is the market's breakeven inflation rate.",
+      "terms": [
+        { "term": "Real rate", "def": "nominal rate − inflation" },
+        { "term": "TIPS", "def": "Treasury Inflation-Protected Securities" },
+        { "term": "Breakeven inflation", "def": "nominal yield − real yield" }
+      ],
+      "moments": [
+        {
+          "question": "The 10-year Treasury yields 4.3% and the 10-year TIPS yields 2.0%. What inflation is the market pricing in?",
+          "source": "Breakeven inflation",
+          "move": "Breakeven ≈ nominal yield − real yield.",
+          "walkthrough": "4.3% − 2.0% = 2.3% a year, on average, over the next decade.",
+          "answer": "≈ 2.3%"
+        },
+        {
+          "question": "You lock in a 5% one-year CD and inflation turns out to be 6%. Real return?",
+          "source": "Inflation surprises",
+          "move": "Real ≈ nominal − inflation.",
+          "walkthrough": "5% − 6% ≈ −1%. Fixed nominal returns lose when inflation surprises upward; TIPS are designed to avoid that.",
+          "answer": "≈ −1%"
+        }
+      ],
+      "practice": "TreasuryDirect (TIPS); FRED (breakeven inflation series)"
+    },
+    {
+      "id": "qe-and-qt",
+      "track": "rates",
+      "title": "QE and the central bank balance sheet",
+      "tagline": "When cutting rates isn't enough",
+      "plain": "When the policy rate is near zero, a central bank can still push long-term rates down by buying bonds with newly created reserves: quantitative easing (QE). Quantitative tightening (QT) is the reverse, letting those bonds mature without replacing them or selling them. Both work through bond prices and yields.",
+      "terms": [
+        { "term": "QE", "def": "central bank buys bonds to lower long-term rates" },
+        { "term": "QT", "def": "shrinking those bond holdings" },
+        { "term": "Reserves", "def": "money banks hold at the central bank" }
+      ],
+      "moments": [
+        {
+          "question": "The central bank buys large amounts of 10-year bonds. Which way do bond prices and yields move?",
+          "source": "How QE works",
+          "move": "More demand means higher prices; higher prices mean lower yields.",
+          "walkthrough": "Heavy buying pushes prices up and yields down, which lowers long-term borrowing costs such as mortgage rates.",
+          "answer": "Prices up, yields down"
+        }
+      ],
+      "practice": "Federal Reserve monetary policy pages; Marginal Revolution University"
+    },
+    {
+      "id": "exchange-rates",
+      "track": "global",
+      "title": "Exchange rates",
+      "tagline": "The price of one currency in another",
+      "plain": "An exchange rate is the price of one currency in another. A stronger dollar makes imports cheaper for Americans and US exports pricier abroad. Rates move with interest-rate gaps, inflation, trade flows and investors' appetite for risk.",
+      "terms": [
+        { "term": "Appreciation", "def": "a currency gets stronger" },
+        { "term": "Depreciation", "def": "a currency gets weaker" },
+        { "term": "EUR/USD", "def": "dollars per euro: 1.10 means €1 = $1.10" }
+      ],
+      "moments": [
+        {
+          "question": "EUR/USD goes from 1.10 to 1.00. Did the dollar strengthen or weaken, and what does a €100 item now cost in dollars?",
+          "source": "Reading quotes",
+          "move": "EUR/USD is dollars per euro.",
+          "walkthrough": "Fewer dollars per euro means the dollar strengthened. The €100 item now costs $100 instead of $110.",
+          "answer": "Dollar stronger; $100 (was $110)"
+        },
+        {
+          "question": "A US company earns €50M abroad. EUR/USD falls from 1.10 to 1.00. Effect on its dollar earnings?",
+          "source": "Currency translation",
+          "move": "Convert at the new rate.",
+          "walkthrough": "Before: 50 × 1.10 = $55M. Now: 50 × 1.00 = $50M. A stronger dollar cuts reported overseas profit by about 9%.",
+          "answer": "$55M → $50M"
+        }
+      ],
+      "practice": "FRED (exchange rate series); Khan Academy macroeconomics"
+    },
+    {
+      "id": "carry-and-rate-gaps",
+      "track": "global",
+      "title": "Interest-rate gaps and carry",
+      "tagline": "Why money chases yield across borders",
+      "plain": "If one country pays higher interest, investors may borrow in a low-rate currency and invest in a high-rate one: a carry trade. Higher relative rates tend to support a currency, but the profit disappears if the high-yield currency falls by more than the rate gap.",
+      "terms": [
+        { "term": "Carry trade", "def": "borrow at a low rate, invest at a high one" },
+        { "term": "Rate differential", "def": "gap between two countries' rates" },
+        { "term": "Covered interest parity", "def": "forward rates offset the rate gap" }
+      ],
+      "moments": [
+        {
+          "question": "You borrow yen at 0.5% and invest in dollars at 5% for a year. The dollar falls 6% against the yen. Rough result?",
+          "source": "Carry trade",
+          "move": "Carry gain minus currency loss.",
+          "walkthrough": "Rate gap = 5% − 0.5% = 4.5%. Currency loss = 6%. Net ≈ 4.5% − 6% = −1.5%.",
+          "answer": "≈ −1.5%"
+        },
+        {
+          "question": "US rates are 5% and euro rates are 3%. Under covered interest parity, is the 1-year forward EUR/USD above or below spot?",
+          "source": "Covered interest parity",
+          "move": "The higher-rate currency trades at a forward discount.",
+          "walkthrough": "Holding dollars earns about 2% more, so the forward rate must make the dollar about 2% weaker: forward ≈ spot × 1.05 ÷ 1.03, above spot.",
+          "answer": "Above spot"
+        }
+      ],
+      "practice": "Marginal Revolution University; Khan Academy macroeconomics"
+    },
+    {
+      "id": "trade-balance",
+      "track": "global",
+      "title": "Trade and the current account",
+      "tagline": "What a trade deficit really means",
+      "plain": "The trade balance is exports minus imports. A country that imports more than it exports runs a deficit, financed by foreign money coming in. A deficit isn't automatically bad: it can reflect strong domestic demand or attractive investment opportunities.",
+      "terms": [
+        { "term": "Trade balance", "def": "exports − imports" },
+        { "term": "Current account", "def": "trade balance plus income flows" },
+        { "term": "Tariff", "def": "a tax on imports" }
+      ],
+      "moments": [
+        {
+          "question": "Exports $250B, imports $310B. Trade balance?",
+          "source": "Trade balance",
+          "move": "Exports − imports.",
+          "walkthrough": "250 − 310 = −$60B: a $60B deficit.",
+          "answer": "−$60B"
+        },
+        {
+          "question": "A 10% tariff is put on a $50 imported item. Who pays it?",
+          "source": "Tariff incidence",
+          "move": "The importer pays first; who ends up bearing it depends on prices.",
+          "walkthrough": "The importer pays $5 at the border, then often passes much of it on as higher prices, so domestic buyers bear a lot of it. Foreign sellers sometimes cut prices to absorb part.",
+          "answer": "Largely domestic buyers, via higher prices"
+        }
+      ],
+      "practice": "BEA (trade data); Marginal Revolution University"
+    },
+    {
+      "id": "business-cycle",
+      "track": "cycles",
+      "title": "The business cycle",
+      "tagline": "Expansion, peak, recession, recovery",
+      "plain": "Economies grow in waves: expansion, a peak, a contraction, then recovery. A common shorthand for a recession is two quarters of falling real GDP, but the official US call (by the NBER) looks at a broad set of data. Unemployment usually rises during recessions and keeps rising into the recovery.",
+      "terms": [
+        { "term": "Expansion", "def": "output and jobs growing" },
+        { "term": "Recession", "def": "a broad, lasting decline in activity" },
+        { "term": "Leading indicator", "def": "moves before the economy" },
+        { "term": "Lagging indicator", "def": "moves after the economy" }
+      ],
+      "moments": [
+        {
+          "question": "Quarterly real GDP growth is +0.5%, −0.3%, −0.2%, +0.4%. Does that meet the two-negative-quarters rule of thumb?",
+          "source": "Recession rule of thumb",
+          "move": "Look for two declines in a row.",
+          "walkthrough": "Quarters 2 and 3 are both negative, so it meets the rule of thumb, though the official call depends on much more data.",
+          "answer": "Yes, by the rule of thumb"
+        },
+        {
+          "question": "In a downturn, which tends to move first: stock prices or unemployment?",
+          "source": "Leading vs lagging",
+          "move": "Markets look ahead; jobs data looks back.",
+          "walkthrough": "Stocks usually fall before a recession is confirmed, since they price future earnings. Unemployment tends to keep rising even after the economy starts to recover.",
+          "answer": "Stocks lead, unemployment lags"
+        }
+      ],
+      "practice": "FRED (recession shading on any chart); Khan Academy macroeconomics"
+    },
+    {
+      "id": "rates-and-stocks",
+      "track": "cycles",
+      "title": "How rates move stocks",
+      "tagline": "The discount rate on everything",
+      "plain": "A stock's value is its future earnings discounted back to today. Higher interest rates raise the discount rate and make safe bonds more competitive, which tends to lower stock valuations, especially for companies whose profits are far in the future.",
+      "terms": [
+        { "term": "Discount rate", "def": "return investors require" },
+        { "term": "Equity risk premium", "def": "stock return above the safe rate" },
+        { "term": "Growth vs value", "def": "far-off profits vs profits now" }
+      ],
+      "moments": [
+        {
+          "question": "A stock is worth next year's $5 earnings ÷ (r − g), with growth g = 4%. If r rises from 8% to 9%, what happens to its value?",
+          "source": "Growing perpetuity",
+          "move": "Value = earnings ÷ (r − g).",
+          "walkthrough": "At 8%: 5 ÷ 0.04 = $125. At 9%: 5 ÷ 0.05 = $100. A 1-point rise in rates cuts the value by 20%.",
+          "answer": "$125 → $100"
+        },
+        {
+          "question": "Why do rate rises tend to hit unprofitable tech stocks harder than utilities?",
+          "source": "Duration of equities",
+          "move": "Far-off cash flows are discounted more heavily.",
+          "walkthrough": "Their value rests on profits many years away, and a higher discount rate shrinks distant cash far more than near-term cash. Utilities earn steady profits now.",
+          "answer": "Their cash flows are further away"
+        }
+      ],
+      "practice": "Damodaran Online (equity risk premium); FRED"
+    },
+    {
+      "id": "commodities-and-shocks",
+      "track": "cycles",
+      "title": "Commodities and supply shocks",
+      "tagline": "When oil moves, everything moves",
+      "plain": "Commodities such as oil, metals and grain feed into almost every price. A supply shock (a war, a failed harvest, a production cut) can push inflation up while slowing growth, the hardest mix for a central bank. Many commodities are priced in dollars, so they also move with the dollar.",
+      "terms": [
+        { "term": "Commodity", "def": "a raw material traded in bulk" },
+        { "term": "Supply shock", "def": "a sudden change in supply" },
+        { "term": "Stagflation", "def": "high inflation with weak growth" }
+      ],
+      "moments": [
+        {
+          "question": "Energy makes up about 7% of a CPI basket and energy prices jump 30%. Rough direct effect on headline inflation?",
+          "source": "Weights in the CPI",
+          "move": "Weight × price change.",
+          "walkthrough": "0.07 × 30% = 2.1 percentage points, before any knock-on effects through transport and goods prices.",
+          "answer": "≈ +2.1 points"
+        },
+        {
+          "question": "Why is an oil shock harder for a central bank than a demand boom?",
+          "source": "Policy trade-offs",
+          "move": "Check which way growth and inflation move.",
+          "walkthrough": "A demand boom raises growth and inflation together, so raising rates helps with both. An oil shock raises inflation while cutting growth, so raising rates fights inflation but deepens the slowdown.",
+          "answer": "Inflation rises while growth falls"
+        }
+      ],
+      "practice": "FRED (oil prices, CPI energy); CME Group education"
+    }
+  ],
+  "projects": [
+    { "title": "FRED dashboard", "track": "core", "blurb": "Chart CPI, unemployment, the fed funds rate and real GDP growth on one page from FRED, and update it every month." },
+    { "title": "Yield curve tracker", "track": "rates", "blurb": "Plot the Treasury curve each week and the 2s10s spread over decades; mark past inversions and recessions." },
+    { "title": "Currency effect on earnings", "track": "global", "blurb": "Pick a US multinational, find its foreign sales share in its 10-K, and estimate how a 10% dollar move changes its earnings." }
+  ],
+  "resources": [
+    { "name": "FRED (St. Louis Fed)", "url": "https://fred.stlouisfed.org/", "for": "Free charts of almost every economic series" },
+    { "name": "Federal Reserve: Monetary policy", "url": "https://www.federalreserve.gov/monetarypolicy.htm", "for": "How the Fed sets rates, with statements and minutes" },
+    { "name": "BLS: Consumer Price Index", "url": "https://www.bls.gov/cpi/", "for": "Official US inflation data and explainers" },
+    { "name": "BEA: Gross Domestic Product", "url": "https://www.bea.gov/data/gdp/gross-domestic-product", "for": "Official US GDP data" },
+    { "name": "US Treasury: Interest rate statistics", "url": "https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics", "for": "Daily Treasury yield curve rates" },
+    { "name": "Khan Academy: Macroeconomics", "url": "https://www.khanacademy.org/economics-finance-domain/macroeconomics", "for": "Free course on GDP, inflation, money and policy" },
+    { "name": "Marginal Revolution University", "url": "https://mru.org/", "for": "Free short videos on economics" }
+  ],
+  "drillLinks": {}
+}

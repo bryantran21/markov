@@ -1,0 +1,423 @@
+{
+  "id": "money",
+  "title": "Money basics",
+  "blurb": "How money grows, shrinks and gets taxed. Five core ideas behind almost every money decision, then two lines: growing it (investing) and protecting it (accounts, taxes, insurance and big loans). US-focused where accounts and taxes come up; rules and limits change, so check current figures.",
+  "trunk": "core",
+  "tracks": {
+    "core": { "name": "Core", "blurb": "Five ideas behind almost every money decision.", "color": "ink" },
+    "invest": { "name": "Invest", "blurb": "Growing money over decades without paying too much for it.", "color": "green" },
+    "protect": { "name": "Protect & plan", "blurb": "Accounts, taxes, insurance and big loans.", "color": "blue" }
+  },
+  "stops": [
+    {
+      "id": "compound-interest",
+      "track": "core",
+      "title": "Compound interest",
+      "tagline": "Interest on your interest",
+      "short": "Compounding",
+      "plain": "Compound interest means the interest you earn starts earning interest too, so growth speeds up over time. After n years at rate r, money grows by a factor of (1 + r)ⁿ. Time matters more than almost anything: starting ten years earlier can beat saving three times as much.",
+      "terms": [
+        { "term": "Principal", "def": "the money you start with" },
+        { "term": "Compounding", "def": "earning returns on past returns" },
+        { "term": "Rule of 72", "def": "years to double ≈ 72 ÷ rate in %" }
+      ],
+      "moments": [
+        {
+          "question": "$1,000 grows at 6% a year for 10 years. Roughly how much do you end with?",
+          "source": "Classic",
+          "move": "Multiply by (1 + r) once per year.",
+          "walkthrough": "1.06¹⁰ ≈ 1.79, so $1,000 becomes about $1,791. Simple interest would give only $1,600; the extra $191 is interest earned on interest.",
+          "answer": "≈ $1,791"
+        },
+        {
+          "question": "At 8% a year, about how long does money take to double?",
+          "source": "Rule of 72",
+          "move": "Divide 72 by the rate in percent.",
+          "walkthrough": "72 ÷ 8 = 9 years. Check: 1.08⁹ ≈ 2.0. The rule is a mental shortcut that is close for rates between about 4% and 12%.",
+          "answer": "≈ 9 years"
+        },
+        {
+          "question": "Ana saves $2,400 a year from age 25 to 34, then stops. Ben saves $2,400 a year from 35 to 64. Both earn 7%. Who has more at 65?",
+          "source": "Classic start-early example",
+          "move": "Early money gets decades more compounding.",
+          "walkthrough": "Ana's 10 deposits grow to about $33,000 by 35, then compound untouched for 30 years to roughly $252,000. Ben's 30 deposits reach about $227,000. Ana put in $24,000; Ben put in $72,000.",
+          "answer": "Ana (≈ $252k vs ≈ $227k)"
+        }
+      ],
+      "practice": "Investor.gov compound interest calculator; Khan Academy personal finance"
+    },
+    {
+      "id": "apr-and-apy",
+      "track": "core",
+      "title": "Interest rates: APR vs APY",
+      "tagline": "The same rate can look cheaper than it is",
+      "short": "APR / APY",
+      "plain": "APR is a yearly rate before compounding; APY (the effective rate) includes compounding, so it is the true yearly cost or return. Banks tend to advertise APY on savings (the bigger number) and APR on loans (the smaller number). Always compare like with like.",
+      "terms": [
+        { "term": "APR", "def": "annual rate, ignoring compounding" },
+        { "term": "APY", "def": "effective yearly rate, including compounding" },
+        { "term": "Compounding period", "def": "how often interest is added" }
+      ],
+      "moments": [
+        {
+          "question": "A credit card charges 24% APR, compounded monthly. What is the effective yearly rate?",
+          "source": "Classic",
+          "move": "Convert to the per-period rate, compound it, subtract 1.",
+          "walkthrough": "Monthly rate = 24% ÷ 12 = 2%. 1.02¹² ≈ 1.268, so the effective rate is about 26.8%.",
+          "answer": "≈ 26.8%"
+        },
+        {
+          "question": "Account A pays 4.50% APY. Account B pays 4.45% APR, compounded daily. Which pays more?",
+          "source": "Comparing savings accounts",
+          "move": "Turn both into APY.",
+          "walkthrough": "B: (1 + 0.0445 ÷ 365)³⁶⁵ − 1 ≈ 4.55%. B pays slightly more, even though its headline number is smaller.",
+          "answer": "B (≈ 4.55% APY)"
+        }
+      ],
+      "practice": "CFPB guides on credit cards and loans; Investor.gov"
+    },
+    {
+      "id": "budgeting-and-emergency-fund",
+      "track": "core",
+      "title": "Budgeting and an emergency fund",
+      "tagline": "Know where it goes before it's gone",
+      "short": "Budget",
+      "plain": "A budget is a plan for where income goes before you spend it. A common starting split is 50/30/20: needs, wants, and saving or paying off debt. Before investing, keep an emergency fund of roughly 3 to 6 months of essential costs in cash, so a surprise bill doesn't turn into debt.",
+      "terms": [
+        { "term": "Take-home pay", "def": "income after tax and deductions" },
+        { "term": "50/30/20", "def": "needs / wants / saving" },
+        { "term": "Emergency fund", "def": "cash for surprises, 3–6 months of essentials" },
+        { "term": "Fixed vs variable costs", "def": "rent vs groceries and fun" }
+      ],
+      "moments": [
+        {
+          "question": "Take-home pay is $3,600 a month. What does a 50/30/20 split look like?",
+          "source": "Budget rule of thumb",
+          "move": "Multiply by each share.",
+          "walkthrough": "Needs: 0.5 × 3,600 = $1,800. Wants: 0.3 × 3,600 = $1,080. Saving or debt payoff: 0.2 × 3,600 = $720.",
+          "answer": "$1,800 / $1,080 / $720"
+        },
+        {
+          "question": "Essentials cost $2,200 a month. How big should the emergency fund be, and how long does the first 3 months take at $400 a month?",
+          "source": "Emergency fund sizing",
+          "move": "Months of essentials × target, then divide by monthly saving.",
+          "walkthrough": "3–6 months is $6,600 to $13,200. At $400 a month the 3-month target takes 6,600 ÷ 400 = 16.5 months.",
+          "answer": "$6,600–$13,200; ≈ 17 months"
+        }
+      ],
+      "practice": "Khan Academy personal finance (budgeting); CFPB"
+    },
+    {
+      "id": "debt-and-credit",
+      "track": "core",
+      "title": "Debt and credit scores",
+      "tagline": "Borrowing costs more than the price tag",
+      "short": "Debt",
+      "plain": "High-interest debt, especially credit cards, grows faster than most investments, so paying it off is a guaranteed return equal to its rate. A credit score summarises how reliably you have borrowed; paying on time and using a small share of your limits matter most.",
+      "terms": [
+        { "term": "Minimum payment", "def": "smallest amount that avoids a late fee" },
+        { "term": "Utilisation", "def": "balance ÷ credit limit (lower is better)" },
+        { "term": "Avalanche", "def": "pay the highest rate first" },
+        { "term": "Snowball", "def": "pay the smallest balance first" }
+      ],
+      "moments": [
+        {
+          "question": "You have $1,000 spare. Invest it expecting 7% a year, or pay down a card charging 22% APR?",
+          "source": "Classic",
+          "move": "Paying off debt is a risk-free return at the debt's rate.",
+          "walkthrough": "Paying the card earns 22% for certain; investing hopes for 7% with risk attached. Pay the card first.",
+          "answer": "Pay the card"
+        },
+        {
+          "question": "A $5,000 card balance at 20% APR. If you pay $100 a month, how long until it's gone, and what does it cost?",
+          "source": "Minimum-payment trap",
+          "move": "Early on, interest eats most of a small payment.",
+          "walkthrough": "Month one's interest is 5,000 × 20% ÷ 12 ≈ $83, so only $17 of the first $100 cuts the balance. It takes about 108 months (9 years) and roughly $10,800 in total, about $5,800 of it interest.",
+          "answer": "≈ 9 years, ≈ $5,800 interest"
+        },
+        {
+          "question": "Two cards: $3,000 at 25% and $800 at 15%. Which does each payoff method pay first?",
+          "source": "Avalanche vs snowball",
+          "move": "Avalanche sorts by rate; snowball sorts by balance.",
+          "walkthrough": "Avalanche pays the 25% card first, which saves the most interest. Snowball pays the $800 card first for a quick win. Both keep paying minimums on everything else.",
+          "answer": "Avalanche: 25% card; snowball: $800 card"
+        }
+      ],
+      "practice": "CFPB credit and debt guides; Khan Academy personal finance (credit)"
+    },
+    {
+      "id": "inflation-and-real-returns",
+      "track": "core",
+      "title": "Inflation and real returns",
+      "tagline": "A dollar next year buys less",
+      "short": "Inflation",
+      "plain": "Inflation is the general rise in prices, so cash slowly loses buying power. What matters is the real return: roughly your return minus inflation. A savings account paying 2% while prices rise 3% is losing about 1% a year in buying power.",
+      "terms": [
+        { "term": "Nominal return", "def": "the headline number" },
+        { "term": "Real return", "def": "return after inflation" },
+        { "term": "Purchasing power", "def": "what money can actually buy" }
+      ],
+      "moments": [
+        {
+          "question": "Your investments return 7% in a year when inflation is 3%. What is your real return?",
+          "source": "Classic",
+          "move": "Real ≈ nominal − inflation; exactly (1 + n) ÷ (1 + i) − 1.",
+          "walkthrough": "Shortcut: 7% − 3% = 4%. Exact: 1.07 ÷ 1.03 − 1 ≈ 3.9%.",
+          "answer": "≈ 3.9%"
+        },
+        {
+          "question": "At 3% inflation, what will $100 buy in 20 years, in today's money?",
+          "source": "Purchasing power",
+          "move": "Divide by (1 + inflation)ⁿ.",
+          "walkthrough": "1.03²⁰ ≈ 1.81, so $100 ÷ 1.81 ≈ $55. Cash kept for 20 years loses almost half its buying power.",
+          "answer": "≈ $55"
+        }
+      ],
+      "practice": "Investor.gov; BLS CPI inflation calculator"
+    },
+    {
+      "id": "index-funds-and-fees",
+      "track": "invest",
+      "title": "Index funds and fees",
+      "tagline": "Own the market, keep more of the return",
+      "plain": "An index fund buys every company in an index (like the S&P 500) instead of trying to pick winners. Most stock-picking funds trail their index over long periods once fees are counted. Fees compound against you, so a small-sounding 1% a year can eat a large share of a lifetime's growth.",
+      "terms": [
+        { "term": "Expense ratio", "def": "yearly fee as a % of what you hold" },
+        { "term": "Active vs passive", "def": "picking stocks vs tracking an index" },
+        { "term": "ETF", "def": "a fund that trades like a stock" }
+      ],
+      "moments": [
+        {
+          "question": "$10,000 grows at 7% a year for 30 years. How much does a 1% yearly fee cost versus a 0.05% fee?",
+          "source": "Fee drag",
+          "move": "Subtract the fee from the return, then compound.",
+          "walkthrough": "At 6.95%: 10,000 × 1.0695³⁰ ≈ $75,100. At 6%: 10,000 × 1.06³⁰ ≈ $57,400. The 1% fee costs about $17,600, almost a quarter of the final balance.",
+          "answer": "≈ $17,600 less"
+        },
+        {
+          "question": "Why must the average actively managed dollar trail the index after fees?",
+          "source": "Sharpe, 'The Arithmetic of Active Management'",
+          "move": "Before costs, all investors together own the market.",
+          "walkthrough": "Every share is owned by someone, so the average dollar earns the market return before costs. Active funds charge more and trade more, so after costs the average active dollar must trail the average passive one.",
+          "answer": "Costs, by arithmetic"
+        }
+      ],
+      "practice": "Investor.gov (mutual funds and ETFs); FINRA fund analyzer"
+    },
+    {
+      "id": "diversification",
+      "track": "invest",
+      "title": "Diversification and risk",
+      "tagline": "Don't bet everything on one company",
+      "plain": "Risk is how much returns swing around. Holding many investments that don't move together cuts the swings without cutting the average return much. One company can go to zero; a whole market rarely does.",
+      "terms": [
+        { "term": "Volatility", "def": "how much returns swing" },
+        { "term": "Correlation", "def": "how closely two investments move together" },
+        { "term": "Concentration risk", "def": "too much in one thing" },
+        { "term": "Asset class", "def": "stocks, bonds, cash, property" }
+      ],
+      "moments": [
+        {
+          "question": "A stock falls 60%. What gain does it need to get back to even?",
+          "source": "Classic",
+          "move": "Losses and gains aren't symmetric.",
+          "walkthrough": "After −60% you have 40% left. Getting back to 100% needs 100 ÷ 40 = 2.5×, a 150% gain. Big drops are hard to recover from, which is why spreading risk matters.",
+          "answer": "+150%"
+        },
+        {
+          "question": "Stocks have earned more than bonds over long periods but can fall 30% or more in a year. Why hold bonds at all?",
+          "source": "Asset mix",
+          "move": "Match the money to when you'll need it.",
+          "walkthrough": "Money needed within a few years can't wait out a crash. Bonds and cash swing less, so they cover near-term needs while stocks handle long-term growth.",
+          "answer": "Bonds cover money you need soon"
+        }
+      ],
+      "practice": "Investor.gov (asset allocation); Khan Academy finance and capital markets"
+    },
+    {
+      "id": "investing-regularly",
+      "track": "invest",
+      "title": "Investing regularly",
+      "tagline": "Time in the market, not timing it",
+      "plain": "Investing a fixed amount on a schedule (dollar-cost averaging) means you automatically buy more shares when prices are low and fewer when they're high. It removes the urge to time the market, which even professionals do badly. If you already have a lump sum, investing it at once has historically come out ahead more often, because markets rise more often than they fall.",
+      "terms": [
+        { "term": "Dollar-cost averaging", "def": "a fixed amount on a schedule" },
+        { "term": "Lump sum", "def": "investing all at once" },
+        { "term": "Market timing", "def": "trying to buy low and sell high" }
+      ],
+      "moments": [
+        {
+          "question": "You invest $300 a month. The price is $10, then $5, then $10. What average price did you pay?",
+          "source": "Dollar-cost averaging",
+          "move": "Count shares, not prices.",
+          "walkthrough": "You buy 30 + 60 + 30 = 120 shares for $900, an average of $7.50 a share, below the $8.33 average of the three prices.",
+          "answer": "$7.50 a share"
+        },
+        {
+          "question": "Why is selling to 'wait out' a crash often costly?",
+          "source": "Market timing",
+          "move": "Big gains cluster near big losses.",
+          "walkthrough": "The market's best days tend to come shortly after its worst ones. Selling during the fall often means missing the rebound, so staying invested usually beats trying to dodge drops.",
+          "answer": "You miss the rebound"
+        }
+      ],
+      "practice": "Investor.gov; FINRA investor insights"
+    },
+    {
+      "id": "asset-allocation",
+      "track": "invest",
+      "title": "Asset allocation and rebalancing",
+      "tagline": "The mix matters more than the picks",
+      "plain": "Asset allocation is how you split money between stocks, bonds and cash, and it drives most of a portfolio's risk. Over time winners grow into a bigger share, so rebalancing means trimming what grew and topping up what lagged to get back to your target.",
+      "terms": [
+        { "term": "Target allocation", "def": "e.g. 80% stocks / 20% bonds" },
+        { "term": "Rebalancing", "def": "trim winners, top up laggards" },
+        { "term": "Risk tolerance", "def": "how big a drop you can live with" }
+      ],
+      "moments": [
+        {
+          "question": "Target is 60/40 stocks/bonds on $100,000. Stocks grow to $75,000; bonds stay at $40,000. How do you rebalance?",
+          "source": "Rebalancing",
+          "move": "Recompute the targets on the new total.",
+          "walkthrough": "New total $115,000. Targets: 60% = $69,000 in stocks, 40% = $46,000 in bonds. Sell $6,000 of stocks and buy $6,000 of bonds.",
+          "answer": "Move $6,000 from stocks to bonds"
+        }
+      ],
+      "practice": "Investor.gov (asset allocation and rebalancing)"
+    },
+    {
+      "id": "retirement-accounts",
+      "track": "protect",
+      "title": "Retirement accounts",
+      "tagline": "Free money and tax breaks first",
+      "plain": "In the US, workplace plans (401(k)) and personal accounts (IRA) let investments grow without yearly tax. Traditional accounts give a tax break now and are taxed when you withdraw; Roth accounts are taxed now and grow tax-free. An employer match is an instant return, so capturing the full match usually comes first. Contribution limits change every year, so check current IRS figures.",
+      "terms": [
+        { "term": "401(k)", "def": "workplace retirement plan" },
+        { "term": "IRA", "def": "individual retirement account" },
+        { "term": "Employer match", "def": "employer adds money when you contribute" },
+        { "term": "Roth vs traditional", "def": "pay tax now vs later" }
+      ],
+      "moments": [
+        {
+          "question": "Your employer matches 50% of what you contribute, up to 6% of a $60,000 salary. How much free money if you contribute 6%?",
+          "source": "Employer match",
+          "move": "Match = match rate × your contribution, up to the cap.",
+          "walkthrough": "You put in 6% × 60,000 = $3,600. The match is 50% of that: $1,800 a year, an instant 50% return before any investment growth.",
+          "answer": "$1,800 a year"
+        },
+        {
+          "question": "You expect a higher tax rate in retirement than now. Roth or traditional?",
+          "source": "Roth vs traditional",
+          "move": "Pay the tax when your rate is lowest.",
+          "walkthrough": "Roth taxes the money now, at today's lower rate, and later withdrawals are tax-free. Traditional delays the tax to when you expect it to be higher. Roth fits.",
+          "answer": "Roth"
+        }
+      ],
+      "practice": "IRS retirement plans pages; Investor.gov"
+    },
+    {
+      "id": "taxes-on-investing",
+      "track": "protect",
+      "title": "Taxes on investing",
+      "tagline": "Keep what you earn",
+      "plain": "In the US, profit from selling an investment is a capital gain. Holding for more than a year usually qualifies for lower long-term rates; selling sooner is taxed like ordinary income. Gains are only taxed when you sell, and losses can offset gains. Rates depend on your income, so treat the numbers here as illustrations.",
+      "terms": [
+        { "term": "Capital gain", "def": "profit when you sell" },
+        { "term": "Short vs long term", "def": "held 1 year or less vs more than 1 year" },
+        { "term": "Cost basis", "def": "what you paid" },
+        { "term": "Tax-loss harvesting", "def": "selling losers to offset gains" }
+      ],
+      "moments": [
+        {
+          "question": "You bought shares for $4,000 and sell them for $6,500 after two years. Gain? Tax at a 15% long-term rate?",
+          "source": "Capital gains",
+          "move": "Gain = sale price − cost basis.",
+          "walkthrough": "Gain = 6,500 − 4,000 = $2,500. At 15%: $375 of tax.",
+          "answer": "$2,500 gain, $375 tax"
+        },
+        {
+          "question": "You have a $3,000 long-term gain on one stock and a $2,000 long-term loss on another. What is taxed?",
+          "source": "Offsetting losses",
+          "move": "Losses offset gains.",
+          "walkthrough": "Net gain = 3,000 − 2,000 = $1,000, so tax is due on $1,000 only.",
+          "answer": "$1,000 net gain"
+        }
+      ],
+      "practice": "IRS capital gains topic pages; Investor.gov"
+    },
+    {
+      "id": "insurance-basics",
+      "track": "protect",
+      "title": "Insurance basics",
+      "tagline": "Pay a little to avoid a disaster",
+      "plain": "Insurance trades a small certain cost (the premium) for protection against a large, unlikely loss. It loses money on average, since insurers profit, so insure what you couldn't afford to lose: health, liability, a car you depend on, a home. Higher deductibles lower premiums if you have savings to cover them.",
+      "terms": [
+        { "term": "Premium", "def": "what you pay for coverage" },
+        { "term": "Deductible", "def": "what you pay before insurance pays" },
+        { "term": "Expected loss", "def": "probability × cost" }
+      ],
+      "moments": [
+        {
+          "question": "Phone insurance costs $10 a month. There is a 10% chance each year of a $600 repair. Worth it on expected value?",
+          "source": "Expected value",
+          "move": "Compare the yearly cost to the expected loss.",
+          "walkthrough": "Cost = $120 a year. Expected loss = 0.10 × 600 = $60. You pay $60 more than you expect to lose, so skip it if you could cover a $600 repair from savings.",
+          "answer": "No: $120 cost vs $60 expected loss"
+        },
+        {
+          "question": "Plan A: $150/month, $200 deductible. Plan B: $90/month, $1,500 deductible. Assume each pays everything after the deductible. When is B cheaper?",
+          "source": "Choosing a deductible",
+          "move": "Find the yearly bills where the totals cross.",
+          "walkthrough": "Premiums: A $1,800 a year, B $1,080. Once bills pass $200, A costs $2,000 in total. B costs $1,080 plus your bills up to $1,500. B is cheaper until bills reach $920; above that A wins, by at most $580.",
+          "answer": "B, unless yearly bills top $920"
+        }
+      ],
+      "practice": "CFPB; Khan Academy personal finance (insurance)"
+    },
+    {
+      "id": "loans-and-mortgages",
+      "track": "protect",
+      "title": "Loans and mortgages",
+      "tagline": "How a payment splits between interest and principal",
+      "plain": "A fixed-rate loan has the same payment every month, but early payments are mostly interest and later ones mostly principal (amortisation). Longer terms mean smaller payments but far more total interest, and extra payments early save the most.",
+      "terms": [
+        { "term": "Amortisation", "def": "paying a loan down on a schedule" },
+        { "term": "Term", "def": "length of the loan" },
+        { "term": "Down payment", "def": "cash paid upfront" }
+      ],
+      "moments": [
+        {
+          "question": "$300,000 mortgage at 6% over 30 years. Monthly payment and total interest?",
+          "source": "Amortisation",
+          "move": "Payment = P·r ÷ (1 − (1 + r)⁻ⁿ), with monthly r and n.",
+          "walkthrough": "r = 0.5% a month, n = 360. Payment ≈ $1,799. Total paid ≈ 360 × 1,799 ≈ $647,500, so about $347,500 is interest, more than the amount borrowed.",
+          "answer": "≈ $1,799/mo, ≈ $347,500 interest"
+        },
+        {
+          "question": "Same loan over 15 years instead. Payment and total interest?",
+          "source": "Loan term",
+          "move": "Same formula with n = 180.",
+          "walkthrough": "Payment ≈ $2,532, about $730 more a month, but total interest falls to roughly $155,700, saving over $190,000.",
+          "answer": "≈ $2,532/mo, ≈ $155,700 interest"
+        }
+      ],
+      "practice": "CFPB mortgage guides; Khan Academy personal finance (housing)"
+    }
+  ],
+  "projects": [
+    { "title": "Budget and net-worth tracker", "track": "core", "blurb": "A spreadsheet that logs income, spending by category and net worth each month, with a chart of where the money goes." },
+    { "title": "Fee and compounding calculator", "track": "invest", "blurb": "Plot a balance over 40 years at different returns and fees, to see what 1% a year really costs." },
+    { "title": "Debt payoff planner", "track": "protect", "blurb": "Compare avalanche and snowball on a set of debts: months to debt-free and total interest for each." }
+  ],
+  "resources": [
+    { "name": "Investor.gov (SEC)", "url": "https://www.investor.gov/", "for": "Unbiased investing basics, fees, and a compound interest calculator" },
+    { "name": "Consumer Financial Protection Bureau", "url": "https://www.consumerfinance.gov/", "for": "Credit cards, debt, loans and mortgages, from the US regulator" },
+    { "name": "Khan Academy: Personal finance", "url": "https://www.khanacademy.org/college-careers-more/personal-finance", "for": "Free course on budgeting, credit, taxes and investing" },
+    { "name": "IRS: Retirement plans", "url": "https://www.irs.gov/retirement-plans", "for": "Current rules and contribution limits for 401(k)s and IRAs" },
+    { "name": "FINRA for investors", "url": "https://www.finra.org/investors", "for": "Investing basics, fund fee tools, and broker checks" }
+  ],
+  "drillLinks": {
+    "compound-interest": ["arith"],
+    "insurance-basics": ["prob"]
+  }
+}

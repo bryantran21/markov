@@ -1,8 +1,25 @@
 import quant from './quant.json'
+import money from './money.json'
+import markets from './markets.json'
+import company from './company.json'
+import macro from './macro.json'
 import type { Pathway, Stop } from './types'
 
-/** All pathways, in display order. Add a JSON file and list it here to ship a new one. */
-export const PATHWAYS: Pathway[] = [quant as Pathway]
+/**
+ * All pathways, in display order. Add a JSON file and list it here to ship a new
+ * one. Stop ids must be unique across every pathway, since #learn/<id> links
+ * name only the stop.
+ */
+export const PATHWAYS = [quant, money, markets, company, macro] as Pathway[]
+
+/** The pathway and stop a stop id belongs to. */
+export function findStop(id: string): { pathway: Pathway; stop: Stop } | null {
+  for (const pathway of PATHWAYS) {
+    const stop = pathway.stops.find((s) => s.id === id)
+    if (stop) return { pathway, stop }
+  }
+  return null
+}
 
 /** CSS colour for a track's line (themed via --line-* variables). */
 export const lineVar = (p: Pathway, track: string) => `var(--line-${p.tracks[track].color})`
@@ -19,6 +36,7 @@ export const stopNumber = (p: Pathway, stop: Stop): number =>
   p.stops.filter((s) => s.track === stop.track).indexOf(stop) + 1
 
 export interface GlossaryEntry {
+  pathwayId: string
   term: string
   def: string
   stopId: string
@@ -32,7 +50,7 @@ const sortKey = (s: string) => s.toLocaleLowerCase('en').replace(/^[^\p{L}\p{N}]
 export function glossary(p: Pathway): GlossaryEntry[] {
   return p.stops
     .flatMap((s) =>
-      s.terms.map((t) => ({ ...t, stopId: s.id, stopTitle: s.title, track: s.track })),
+      s.terms.map((t) => ({ ...t, pathwayId: p.id, stopId: s.id, stopTitle: s.title, track: s.track })),
     )
     .sort((a, b) => {
       // non-A–Z terms (2 SD rule, α, β) form one '#' group at the top
@@ -47,16 +65,21 @@ export const glossaryLetter = (term: string): string => {
   return /[A-Z]/.test(c) ? c : '#'
 }
 
+export interface StopHit {
+  pathway: Pathway
+  stop: Stop
+}
+
 export interface SearchResults {
-  stops: Stop[]
+  stops: StopHit[]
   terms: GlossaryEntry[]
 }
 
 /**
- * Find stops and key terms for a query. Every word must appear somewhere; title
- * and term matches rank above matches buried in body text.
+ * Find stops and key terms across every pathway. Every word must appear
+ * somewhere; title and term matches rank above matches buried in body text.
  */
-export function search(p: Pathway, query: string, limit = 8): SearchResults {
+export function search(query: string, pathways: Pathway[] = PATHWAYS, limit = 8): SearchResults {
   const words = query.toLocaleLowerCase('en').split(/\s+/).filter(Boolean)
   if (!words.length) return { stops: [], terms: [] }
   const has = (text: string) => {
@@ -64,25 +87,27 @@ export function search(p: Pathway, query: string, limit = 8): SearchResults {
     return words.every((w) => t.includes(w))
   }
 
-  const scored = p.stops
-    .map((s) => {
-      const head = `${s.title} ${s.tagline} ${s.terms.map((t) => t.term).join(' ')}`
-      const body = `${s.plain} ${s.terms.map((t) => t.def).join(' ')} ${s.moments
-        .map((m) => `${m.question} ${m.move}`)
-        .join(' ')}`
-      const score = has(head) ? 2 : has(`${head} ${body}`) ? 1 : 0
-      return { s, score }
-    })
+  const stops = pathways
+    .flatMap((pathway) =>
+      pathway.stops.map((stop) => {
+        const head = `${stop.title} ${stop.tagline} ${stop.terms.map((t) => t.term).join(' ')}`
+        const body = `${stop.plain} ${stop.terms.map((t) => t.def).join(' ')} ${stop.moments
+          .map((m) => `${m.question} ${m.move}`)
+          .join(' ')}`
+        return { hit: { pathway, stop }, score: has(head) ? 2 : has(`${head} ${body}`) ? 1 : 0 }
+      }),
+    )
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
-    .map((x) => x.s)
+    .map((x) => x.hit)
 
-  const terms = glossary(p)
+  const terms = pathways
+    .flatMap(glossary)
     .filter((g) => has(`${g.term} ${g.def}`))
     .slice(0, limit)
 
-  return { stops: scored, terms }
+  return { stops, terms }
 }
 
 /* ---------- progress (localStorage, same qd- namespace as stats) ---------- */

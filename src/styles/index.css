@@ -441,3 +441,11 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--accent);
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* learn — pathway picker */
+.ln-pathways { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.ln-pathways .chip { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 7px 12px; }
+.ln-pw-count { font-size: 10.5px; color: var(--muted); }
+.ln-pathways .chip.on .ln-pw-count { color: var(--accent); opacity: 0.8; }
+.ln-pw-title { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; margin-top: 18px; }
+.ln-pw-blurb { color: var(--muted); font-size: 13.5px; max-width: 72ch; margin-top: 4px; }

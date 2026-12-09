@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import {
   branchesOf,
+  findStop,
   glossary,
   glossaryLetter,
   lineVar,
@@ -36,14 +37,25 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
 
   const shown = visibleStops(p, filter)
   const doneCount = shown.filter((s) => done[progressKey(p.id, s.id)]).length
-  const results = useMemo(() => search(p, query), [p, query])
+  const results = useMemo(() => search(query), [query])
+  const titleOf = (id: string) => PATHWAYS.find((x) => x.id === id)?.title ?? id
+  const doneIn = (x: (typeof PATHWAYS)[number]) => x.stops.filter((s) => done[progressKey(x.id, s.id)]).length
   const terms = useMemo(() => glossary(p), [p])
 
-  /** Show a stop: widen the filter if it's hidden, scroll to it, and make the URL shareable. */
+  /**
+   * Show a stop from any pathway: switch pathway if needed, widen the track
+   * filter if the stop is hidden, scroll to it, and make the URL shareable.
+   */
   const goTo = (id: string) => {
-    const stop = p.stops.find((s) => s.id === id)
-    if (!stop) return
-    if (filter !== 'all' && stop.track !== p.trunk && stop.track !== filter) setFilter(stop.track)
+    const found = findStop(id)
+    if (!found) return
+    const { pathway, stop } = found
+    if (pathway.id !== p.id) {
+      setPathwayId(pathway.id)
+      setFilter('all')
+    } else if (filter !== 'all' && stop.track !== p.trunk && stop.track !== filter) {
+      setFilter(stop.track)
+    }
     setPending(id)
     history.replaceState(null, '', `#learn/${id}`)
   }
@@ -58,7 +70,7 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
     if (!pending || !active) return
     document.getElementById(`stop-${pending}`)?.scrollIntoView({ block: 'start' })
     setPending(null)
-  }, [pending, active, filter])
+  }, [pending, active, filter, pathwayId])
 
   const toggleDone = (s: Stop) =>
     setDone((d) => {
@@ -76,11 +88,13 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
         </div>
       </div>
       <div className="panel-sub ln-lede">
-        {p.blurb} Free resources only.
+        Learning is easy now; knowing what to learn isn't. Each pathway breaks a big subject into
+        small stops, with the key terms worth looking up. Search across all of them, or pick one.
+        Free resources only.
       </div>
 
       {PATHWAYS.length > 1 && (
-        <div className="toggle-group ln-pathways">
+        <div className="ln-pathways" role="group" aria-label="Choose a pathway">
           {PATHWAYS.map((x) => (
             <button
               key={x.id}
@@ -90,9 +104,13 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
               onClick={() => {
                 setPathwayId(x.id)
                 setFilter('all')
+                history.replaceState(null, '', '#learn')
               }}
             >
               {x.title}
+              <span className="ln-pw-count">
+                {doneIn(x)}/{x.stops.length}
+              </span>
             </button>
           ))}
         </div>
@@ -114,12 +132,12 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
             {results.stops.length > 0 && (
               <div>
                 <div className="ln-results-h">Topics</div>
-                {results.stops.map((s) => (
+                {results.stops.map(({ pathway, stop: s }) => (
                   <button
                     key={s.id}
                     type="button"
                     className="ln-hit"
-                    style={{ '--c': lineVar(p, s.track) } as CSSProperties}
+                    style={{ '--c': lineVar(pathway, s.track) } as CSSProperties}
                     onClick={() => {
                       setQuery('')
                       goTo(s.id)
@@ -127,7 +145,7 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
                   >
                     <b>{s.title}</b>
                     <span>
-                      {p.tracks[s.track].name} · {s.tagline}
+                      {pathway.title} · {pathway.tracks[s.track].name} · {s.tagline}
                     </span>
                   </button>
                 ))}
@@ -141,7 +159,9 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
                     key={`${t.stopId}:${t.term}`}
                     type="button"
                     className="ln-hit"
-                    style={{ '--c': lineVar(p, t.track) } as CSSProperties}
+                    style={
+                      { '--c': lineVar(findStop(t.stopId)!.pathway, t.track) } as CSSProperties
+                    }
                     onClick={() => {
                       setQuery('')
                       goTo(t.stopId)
@@ -149,7 +169,7 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
                   >
                     <b>{t.term}</b>
                     <span>
-                      {t.def} · in {t.stopTitle}
+                      {t.def} · in {t.stopTitle} ({titleOf(t.pathwayId)})
                     </span>
                   </button>
                 ))}
@@ -158,6 +178,9 @@ export default function Learn({ active, target, onOpen }: LearnProps) {
           </div>
         )}
       </div>
+
+      <h2 className="ln-pw-title">{p.title}</h2>
+      <p className="ln-pw-blurb">{p.blurb}</p>
 
       <RouteMap pathway={p} done={done} filter={filter} onSelect={goTo} />
 

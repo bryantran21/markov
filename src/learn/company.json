@@ -1,0 +1,391 @@
+{
+  "id": "company",
+  "title": "Reading a company",
+  "blurb": "How to read a company's numbers and judge what it's worth. Five stops on the three financial statements, then two lines: ratios that diagnose a business, and valuation.",
+  "trunk": "core",
+  "tracks": {
+    "core": { "name": "Statements", "blurb": "The three reports every public company publishes.", "color": "ink" },
+    "ratios": { "name": "Ratios", "blurb": "Diagnosing a business in a few numbers.", "color": "green" },
+    "valuation": { "name": "Valuation", "blurb": "Turning the numbers into a price.", "color": "violet" }
+  },
+  "stops": [
+    {
+      "id": "income-statement",
+      "track": "core",
+      "title": "The income statement",
+      "tagline": "Did it make a profit?",
+      "short": "Income",
+      "plain": "The income statement shows revenue over a period and subtracts costs in layers: cost of goods sold gives gross profit, operating expenses give operating income, then interest and tax give net income. Read it top to bottom to see where the money goes.",
+      "terms": [
+        { "term": "Revenue", "def": "sales, the 'top line'" },
+        { "term": "Gross profit", "def": "revenue − cost of goods sold" },
+        { "term": "Operating income", "def": "profit from the core business" },
+        { "term": "Net income", "def": "profit after everything, the 'bottom line'" }
+      ],
+      "moments": [
+        {
+          "question": "Revenue $500M, cost of goods sold $300M, operating expenses $120M, interest $10M, tax rate 25%. Net income?",
+          "source": "Classic",
+          "move": "Subtract layer by layer.",
+          "walkthrough": "Gross profit = 500 − 300 = 200. Operating income = 200 − 120 = 80. Pre-tax income = 80 − 10 = 70. Tax = 25% × 70 = 17.5. Net income = 70 − 17.5 = $52.5M.",
+          "answer": "$52.5M"
+        }
+      ],
+      "practice": "SEC Beginners' Guide to Financial Statements; Khan Academy finance and capital markets"
+    },
+    {
+      "id": "balance-sheet",
+      "track": "core",
+      "title": "The balance sheet",
+      "tagline": "What it owns and what it owes",
+      "short": "Balance",
+      "plain": "The balance sheet is a snapshot on one date: assets (what the company owns) equal liabilities (what it owes) plus shareholders' equity (what's left for the owners). It always balances, because every asset was paid for either by borrowing or by owners.",
+      "terms": [
+        { "term": "Assets", "def": "what the company owns" },
+        { "term": "Liabilities", "def": "what it owes" },
+        { "term": "Shareholders' equity", "def": "assets − liabilities" },
+        { "term": "Working capital", "def": "current assets − current liabilities" }
+      ],
+      "moments": [
+        {
+          "question": "A company has $800M of assets and $500M of liabilities. Shareholders' equity?",
+          "source": "The accounting equation",
+          "move": "Assets = liabilities + equity.",
+          "walkthrough": "Equity = 800 − 500 = $300M.",
+          "answer": "$300M"
+        },
+        {
+          "question": "The company borrows $100M in cash. What changes on the balance sheet?",
+          "source": "Double entry",
+          "move": "Every entry has two sides.",
+          "walkthrough": "Cash (an asset) rises by $100M and debt (a liability) rises by $100M. Equity is unchanged, and the sheet still balances.",
+          "answer": "Assets and liabilities both +$100M"
+        }
+      ],
+      "practice": "SEC Beginners' Guide to Financial Statements"
+    },
+    {
+      "id": "cash-flow-statement",
+      "track": "core",
+      "title": "The cash flow statement",
+      "tagline": "Where the cash actually went",
+      "short": "Cash flow",
+      "plain": "The cash flow statement tracks real cash in three buckets: operating (running the business), investing (buying equipment or other companies) and financing (borrowing, repaying, dividends, buybacks). Free cash flow, operating cash flow minus capital spending, is the cash the business produces for its owners.",
+      "terms": [
+        { "term": "Operating cash flow", "def": "cash from the core business" },
+        { "term": "Capex", "def": "spending on long-lived assets" },
+        { "term": "Free cash flow", "def": "operating cash flow − capex" }
+      ],
+      "moments": [
+        {
+          "question": "Operating cash flow $120M, capital expenditure $45M, dividends $30M. Free cash flow?",
+          "source": "Free cash flow",
+          "move": "FCF = operating cash flow − capex; dividends are paid out of it.",
+          "walkthrough": "120 − 45 = $75M. Dividends are one use of that free cash flow, so they don't reduce it.",
+          "answer": "$75M"
+        }
+      ],
+      "practice": "SEC Beginners' Guide to Financial Statements; Damodaran Online"
+    },
+    {
+      "id": "how-the-statements-link",
+      "track": "core",
+      "title": "How the three statements link",
+      "tagline": "One story told three ways",
+      "short": "Links",
+      "plain": "Net income from the income statement starts the cash flow statement and adds to retained earnings in equity on the balance sheet. The cash flow statement explains how the cash balance changed between two balance sheets. Follow one number through all three and the statements click.",
+      "terms": [
+        { "term": "Retained earnings", "def": "past profits kept in the business" },
+        { "term": "Depreciation", "def": "spreading an asset's cost over its life" },
+        { "term": "Non-cash expense", "def": "a cost that uses no cash this period" }
+      ],
+      "moments": [
+        {
+          "question": "Net income is $50M and the company pays $20M in dividends. How do retained earnings change?",
+          "source": "Linking the statements",
+          "move": "Retained earnings grow by profit not paid out.",
+          "walkthrough": "50 − 20 = +$30M.",
+          "answer": "+$30M"
+        },
+        {
+          "question": "Depreciation is $15M. Why is it added back on the cash flow statement?",
+          "source": "Non-cash items",
+          "move": "Depreciation lowers profit, but no cash leaves this year.",
+          "walkthrough": "The cash left when the equipment was bought (as capex). Depreciation spreads that cost over years on the income statement, so it's added back to get operating cash flow.",
+          "answer": "It's a non-cash expense"
+        }
+      ],
+      "practice": "Corporate Finance Institute free guides; Khan Academy finance and capital markets"
+    },
+    {
+      "id": "profit-vs-cash",
+      "track": "core",
+      "title": "Profit vs cash",
+      "tagline": "Profitable companies still run out of cash",
+      "short": "Profit vs cash",
+      "plain": "Accounting profit counts a sale when it's made, not when the cash arrives. A fast-growing company selling on credit can report profits while running out of cash, because customers haven't paid yet and inventory has to be bought first. Watch receivables and inventory, not just net income.",
+      "terms": [
+        { "term": "Accrual accounting", "def": "record sales when made, not when paid" },
+        { "term": "Accounts receivable", "def": "money customers owe" },
+        { "term": "Inventory", "def": "goods waiting to be sold" }
+      ],
+      "moments": [
+        {
+          "question": "Net income is $10M, but receivables rose $8M and inventory rose $6M. Roughly what is operating cash flow, ignoring other items?",
+          "source": "Working capital",
+          "move": "Growth in receivables and inventory ties up cash.",
+          "walkthrough": "10 − 8 − 6 = −$4M. Profitable on paper, but more cash went out than came in.",
+          "answer": "≈ −$4M"
+        }
+      ],
+      "practice": "SEC Beginners' Guide to Financial Statements"
+    },
+    {
+      "id": "margins",
+      "track": "ratios",
+      "title": "Margins",
+      "tagline": "How much of each sale it keeps",
+      "plain": "Margins divide profit by revenue. Gross margin shows pricing power over direct costs, operating margin shows how efficiently the whole business runs, and net margin is what's left after everything. Compare margins within an industry: a supermarket and a software firm look nothing alike.",
+      "terms": [
+        { "term": "Gross margin", "def": "gross profit ÷ revenue" },
+        { "term": "Operating margin", "def": "operating income ÷ revenue" },
+        { "term": "Net margin", "def": "net income ÷ revenue" }
+      ],
+      "moments": [
+        {
+          "question": "Revenue $500M, gross profit $200M, operating income $80M, net income $52.5M. What are the margins?",
+          "source": "Margins",
+          "move": "Divide each profit line by revenue.",
+          "walkthrough": "Gross: 200 ÷ 500 = 40%. Operating: 80 ÷ 500 = 16%. Net: 52.5 ÷ 500 = 10.5%.",
+          "answer": "40% / 16% / 10.5%"
+        },
+        {
+          "question": "Revenue grows 20% but operating income grows only 5%. What happened?",
+          "source": "Margin trends",
+          "move": "Compare cost growth with sales growth.",
+          "walkthrough": "Costs grew faster than sales, so operating margin shrank. Growth that eats margin may be buying sales with discounts or heavy spending.",
+          "answer": "Margins are shrinking"
+        }
+      ],
+      "practice": "Corporate Finance Institute free guides; SEC EDGAR filings"
+    },
+    {
+      "id": "roe-and-roa",
+      "track": "ratios",
+      "title": "ROE and ROA",
+      "tagline": "How well it uses money",
+      "plain": "Return on equity (ROE) is net income ÷ shareholders' equity: profit per dollar the owners put in. Return on assets (ROA) is net income ÷ total assets. Debt can push ROE up without the business getting any better, so read ROE alongside leverage.",
+      "terms": [
+        { "term": "ROE", "def": "net income ÷ equity" },
+        { "term": "ROA", "def": "net income ÷ assets" },
+        { "term": "Equity multiplier", "def": "assets ÷ equity, a measure of leverage" }
+      ],
+      "moments": [
+        {
+          "question": "Net income $52.5M, equity $300M, assets $800M. ROE and ROA?",
+          "source": "Returns",
+          "move": "Divide net income by each base.",
+          "walkthrough": "ROE = 52.5 ÷ 300 = 17.5%. ROA = 52.5 ÷ 800 ≈ 6.6%.",
+          "answer": "17.5% and ≈ 6.6%"
+        },
+        {
+          "question": "Company X: ROA 5%, assets 4× equity. Company Y: ROA 10%, assets 1.5× equity. Which has the higher ROE, and which is the better business?",
+          "source": "DuPont analysis",
+          "move": "ROE = ROA × (assets ÷ equity).",
+          "walkthrough": "X: 5% × 4 = 20%. Y: 10% × 1.5 = 15%. X's ROE is higher only because of debt; Y earns twice as much on its assets.",
+          "answer": "X has higher ROE; Y is the stronger business"
+        }
+      ],
+      "practice": "Corporate Finance Institute free guides; Damodaran Online"
+    },
+    {
+      "id": "debt-and-liquidity",
+      "track": "ratios",
+      "title": "Debt and liquidity",
+      "tagline": "Can it pay its bills?",
+      "plain": "Leverage ratios show how much a company relies on debt; liquidity ratios show whether it can pay bills due soon. Interest coverage (operating income ÷ interest) shows how comfortably profits cover interest. A good business can still fail if debt comes due when cash is short.",
+      "terms": [
+        { "term": "Debt-to-equity", "def": "debt ÷ equity" },
+        { "term": "Current ratio", "def": "current assets ÷ current liabilities" },
+        { "term": "Interest coverage", "def": "operating income ÷ interest expense" }
+      ],
+      "moments": [
+        {
+          "question": "Operating income $80M, interest expense $10M. Interest coverage?",
+          "source": "Interest coverage",
+          "move": "Operating income ÷ interest.",
+          "walkthrough": "80 ÷ 10 = 8×. Operating income could fall by seven-eighths before interest went uncovered.",
+          "answer": "8×"
+        },
+        {
+          "question": "Current assets $90M, current liabilities $120M. Current ratio, and why care?",
+          "source": "Liquidity",
+          "move": "Current assets ÷ current liabilities.",
+          "walkthrough": "90 ÷ 120 = 0.75. Below 1 means bills due within a year exceed assets that turn into cash within a year, so the company may need to borrow.",
+          "answer": "0.75, a liquidity warning"
+        }
+      ],
+      "practice": "Corporate Finance Institute free guides"
+    },
+    {
+      "id": "working-capital-efficiency",
+      "track": "ratios",
+      "title": "Working capital efficiency",
+      "tagline": "How fast the cash goes round",
+      "plain": "Efficiency ratios measure how quickly a company turns stock and invoices back into cash. Days sales outstanding (DSO) is how long customers take to pay; days inventory is how long goods sit on the shelf. Longer means more cash tied up.",
+      "terms": [
+        { "term": "DSO", "def": "receivables ÷ revenue × 365" },
+        { "term": "Inventory turnover", "def": "cost of goods sold ÷ inventory" },
+        { "term": "Cash conversion cycle", "def": "days from paying suppliers to getting paid" }
+      ],
+      "moments": [
+        {
+          "question": "Revenue $365M, receivables $60M. DSO?",
+          "source": "Days sales outstanding",
+          "move": "Receivables ÷ revenue × 365.",
+          "walkthrough": "60 ÷ 365 × 365 = 60 days. On average customers take two months to pay.",
+          "answer": "60 days"
+        },
+        {
+          "question": "Cost of goods sold $300M, average inventory $50M. Inventory turnover and days on the shelf?",
+          "source": "Inventory turnover",
+          "move": "Turnover = COGS ÷ inventory; days = 365 ÷ turnover.",
+          "walkthrough": "300 ÷ 50 = 6 times a year, so goods sit about 365 ÷ 6 ≈ 61 days.",
+          "answer": "6×, ≈ 61 days"
+        }
+      ],
+      "practice": "Corporate Finance Institute free guides"
+    },
+    {
+      "id": "time-value-of-money",
+      "track": "valuation",
+      "title": "Time value of money",
+      "tagline": "A dollar today beats a dollar later",
+      "plain": "Money now is worth more than the same amount later, because it could be invested in the meantime. Present value discounts a future amount: PV = future value ÷ (1 + r)ⁿ. Every valuation method is a version of this one idea.",
+      "terms": [
+        { "term": "Present value", "def": "today's worth of future cash" },
+        { "term": "Discount rate", "def": "return required for waiting" },
+        { "term": "Perpetuity", "def": "a payment that goes on forever" }
+      ],
+      "moments": [
+        {
+          "question": "You'll receive $1,000 in 3 years. At a 10% discount rate, what is it worth today?",
+          "source": "Present value",
+          "move": "Divide by (1 + r)ⁿ.",
+          "walkthrough": "1,000 ÷ 1.1³ = 1,000 ÷ 1.331 ≈ $751.",
+          "answer": "≈ $751"
+        },
+        {
+          "question": "An investment pays $100 a year forever. At a 5% rate, what is it worth?",
+          "source": "Perpetuity",
+          "move": "A perpetuity is worth payment ÷ rate.",
+          "walkthrough": "100 ÷ 0.05 = $2,000.",
+          "answer": "$2,000"
+        }
+      ],
+      "practice": "Khan Academy finance and capital markets (present value); Damodaran Online"
+    },
+    {
+      "id": "enterprise-value",
+      "track": "valuation",
+      "title": "Enterprise value vs equity value",
+      "tagline": "The price of the whole business",
+      "plain": "Market cap is the price of the shares. Enterprise value (EV) is the price of the whole business: market cap plus debt minus cash, because a buyer takes on the debt and gets the cash. Pair EV with measures that belong to all investors (like EBITDA) and market cap with measures that belong to shareholders (like net income).",
+      "terms": [
+        { "term": "Enterprise value", "def": "market cap + debt − cash" },
+        { "term": "Equity value", "def": "market cap" },
+        { "term": "EBITDA", "def": "earnings before interest, tax, depreciation and amortisation" },
+        { "term": "Net debt", "def": "debt − cash" }
+      ],
+      "moments": [
+        {
+          "question": "Market cap $2B, debt $500M, cash $300M. Enterprise value?",
+          "source": "Enterprise value",
+          "move": "EV = equity value + debt − cash.",
+          "walkthrough": "2,000 + 500 − 300 = $2.2B.",
+          "answer": "$2.2B"
+        },
+        {
+          "question": "Two companies each have a $1B market cap. One has $1B of debt and no cash; the other has no debt and $200M of cash. Which costs more as a business?",
+          "source": "Enterprise value",
+          "move": "Compare enterprise values.",
+          "walkthrough": "First: EV = 1 + 1 = $2B. Second: EV = 1 − 0.2 = $0.8B. The first business costs more than twice as much, despite equal market caps.",
+          "answer": "The indebted one ($2B vs $0.8B)"
+        }
+      ],
+      "practice": "Corporate Finance Institute free guides; Damodaran Online"
+    },
+    {
+      "id": "valuation-multiples",
+      "track": "valuation",
+      "title": "Valuation multiples",
+      "tagline": "Pricing by comparison",
+      "plain": "A multiple compares price to a measure of the business: P/E = share price ÷ earnings per share; EV/EBITDA = enterprise value ÷ EBITDA. Comparing a company's multiples with similar companies gives a quick valuation, but a 'cheap' multiple can mean the market expects decline.",
+      "terms": [
+        { "term": "P/E", "def": "price ÷ earnings per share" },
+        { "term": "EV/EBITDA", "def": "enterprise value ÷ EBITDA" },
+        { "term": "Comparables", "def": "similar firms used as a benchmark" },
+        { "term": "Earnings yield", "def": "earnings ÷ price, or 1 ÷ P/E" }
+      ],
+      "moments": [
+        {
+          "question": "Similar companies trade at 15× earnings. Yours earns $4 a share. Implied share price?",
+          "source": "Comparable companies",
+          "move": "Price = multiple × earnings.",
+          "walkthrough": "15 × 4 = $60.",
+          "answer": "$60"
+        },
+        {
+          "question": "EBITDA is $300M and peers trade at 8× EV/EBITDA. Net debt is $600M and there are 100M shares. Implied share price?",
+          "source": "EV multiples",
+          "move": "The multiple gives EV; subtract net debt for equity; divide by shares.",
+          "walkthrough": "EV = 8 × 300 = $2.4B. Equity = 2,400 − 600 = $1.8B. Per share = 1,800 ÷ 100 = $18.",
+          "answer": "$18"
+        }
+      ],
+      "practice": "Damodaran Online (multiples data); Corporate Finance Institute"
+    },
+    {
+      "id": "dcf",
+      "track": "valuation",
+      "title": "Discounted cash flow (DCF)",
+      "tagline": "What its future cash is worth today",
+      "plain": "A DCF forecasts the free cash flow a business will produce and discounts it back to today. Beyond the forecast, a terminal value captures everything after, often next year's cash flow ÷ (r − g). The answer is very sensitive to the discount rate and growth, so treat it as a range.",
+      "terms": [
+        { "term": "Terminal value", "def": "value of everything after the forecast" },
+        { "term": "WACC", "def": "blended required return on debt and equity" },
+        { "term": "Perpetual growth", "def": "long-run growth rate, g" }
+      ],
+      "moments": [
+        {
+          "question": "A company will produce $100M of free cash flow next year, growing 3% a year forever. At a 9% discount rate, what is it worth?",
+          "source": "Growing perpetuity",
+          "move": "Value = next year's cash flow ÷ (r − g).",
+          "walkthrough": "100 ÷ (0.09 − 0.03) = 100 ÷ 0.06 ≈ $1.67B.",
+          "answer": "≈ $1.67B"
+        },
+        {
+          "question": "Same company, but the discount rate is 8% instead of 9%. New value?",
+          "source": "Sensitivity",
+          "move": "Small changes in r − g swing the answer.",
+          "walkthrough": "100 ÷ (0.08 − 0.03) = $2.0B, 20% higher from a 1-point change. That's why DCFs are best read as ranges.",
+          "answer": "$2.0B (+20%)"
+        }
+      ],
+      "practice": "Damodaran Online (free valuation lectures and spreadsheets)"
+    }
+  ],
+  "projects": [
+    { "title": "Rebuild a 10-K", "track": "core", "blurb": "Download one company's annual report from EDGAR and rebuild its three statements in a spreadsheet, linking net income through to cash." },
+    { "title": "Industry comparison", "track": "ratios", "blurb": "Compute margins, ROE, debt ratios and DSO for three competitors, then write one paragraph on which runs the best business." },
+    { "title": "One-company DCF", "track": "valuation", "blurb": "Build a five-year DCF with a terminal value and a table of values across discount and growth rates, next to the actual market cap." }
+  ],
+  "resources": [
+    { "name": "SEC: Beginners' Guide to Financial Statements", "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements", "for": "The three statements, explained by the SEC" },
+    { "name": "SEC EDGAR full-text search", "url": "https://www.sec.gov/edgar/search/", "for": "Every US public company's filings (10-K, 10-Q), free" },
+    { "name": "Damodaran Online (NYU Stern)", "url": "https://pages.stern.nyu.edu/~adamodar/", "for": "Free valuation lectures, spreadsheets and industry data" },
+    { "name": "Corporate Finance Institute free resources", "url": "https://corporatefinanceinstitute.com/resources/", "for": "Free guides to ratios, accounting and valuation" },
+    { "name": "Khan Academy: Finance and capital markets", "url": "https://www.khanacademy.org/economics-finance-domain/core-finance", "for": "Free videos on accounting and present value" }
+  ],
+  "drillLinks": {}
+}

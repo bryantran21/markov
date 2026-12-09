@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { branchesOf, glossary, glossaryLetter, PATHWAYS, search, stopNumber, visibleStops } from './data'
+import { branchesOf, findStop, glossary, glossaryLetter, PATHWAYS, search, stopNumber, visibleStops } from './data'
 import { DRILL_IDS } from '../tabs'
 
 const LINE_COLORS = ['ink', 'red', 'blue', 'green', 'amber', 'violet']
@@ -76,11 +76,35 @@ describe('quant pathway helpers', () => {
   })
 
   it('search ranks title/term hits first and needs every word', () => {
-    const r = search(p, 'kelly')
-    expect(r.stops[0].id).toBe('bet-sizing-and-kelly')
+    const r = search('kelly')
+    expect(r.stops[0].stop.id).toBe('bet-sizing-and-kelly')
     expect(r.terms.some((t) => t.term === 'Kelly fraction')).toBe(true)
-    expect(search(p, 'market making').stops.map((s) => s.id)).toContain('making-a-market')
-    expect(search(p, 'zzzz nothing').stops).toHaveLength(0)
-    expect(search(p, '   ').terms).toHaveLength(0)
+    expect(search('market making').stops.map((h) => h.stop.id)).toContain('making-a-market')
+    expect(search('zzzz nothing').stops).toHaveLength(0)
+    expect(search('   ').terms).toHaveLength(0)
+  })
+})
+
+describe('all pathways', () => {
+  it('stop ids are unique across every pathway, so #learn/<id> links are unambiguous', () => {
+    const ids = PATHWAYS.flatMap((p) => p.stops.map((s) => s.id))
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(new Set(PATHWAYS.map((p) => p.id)).size).toBe(PATHWAYS.length)
+  })
+
+  it('findStop resolves a stop to its pathway', () => {
+    expect(findStop('dcf')?.pathway.id).toBe('company')
+    expect(findStop('yield-curve')?.pathway.id).toBe('macro')
+    expect(findStop('nope')).toBeNull()
+  })
+
+  it('search spans pathways: one query finds topics in several', () => {
+    const r = search('inflation')
+    const pathways = new Set(r.stops.map((h) => h.pathway.id))
+    expect(pathways.has('money')).toBe(true)
+    expect(pathways.has('macro')).toBe(true)
+    expect(search('basis point').terms.map((t) => t.pathwayId)).toEqual(
+      expect.arrayContaining(['markets', 'macro']),
+    )
   })
 })

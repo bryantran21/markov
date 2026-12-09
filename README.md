@@ -32,17 +32,29 @@ Firm mappings are unofficial and change over time. Firm logos are trademarks of 
 
 ## Learn
 
-A free study pathway, drawn as a transit map: **8 Foundations stops** everyone shares, then three
-lines: **Trader** (4), **Researcher** (6) and **Developer** (5). Each stop explains one idea in plain
-words, lists its key terms, and walks through classic interview questions as worked examples (the
-key move, the walkthrough, the answer). Where a drill trains that skill, **Drill this →** jumps
+Learning is easy now; knowing *what* to learn isn't. Learn breaks big subjects into small stops,
+each with the key terms worth looking up. Every pathway is drawn as a transit map: a core trunk
+that splits into specialised lines.
+
+| Pathway | Lines | What it covers |
+| --- | --- | --- |
+| **Quant interview** | Foundations → Trader, Researcher, Developer | EV, Bayes, counting, Kelly, making markets, options, regression, order books, C++ and latency |
+| **Money basics** | Core → Invest, Protect & plan | Compounding, APR vs APY, budgeting, debt, inflation, index funds and fees, retirement accounts, taxes, insurance, mortgages |
+| **How markets work** | Core → Stocks, Bonds, Derivatives | Stocks and bonds, bid/ask and order types, indexes and ETFs, dividends, earnings, shorting, yields, duration, credit, futures, options, leverage |
+| **Reading a company** | Statements → Ratios, Valuation | The three financial statements, profit vs cash, margins, ROE, liquidity, present value, enterprise value, multiples, DCF |
+| **Macro and rates** | Core → Rates & bonds, Currencies & trade, Cycles & markets | GDP, inflation, central banks, yields, jobs, the yield curve, real rates, QE, exchange rates, carry, trade, recessions, oil shocks |
+
+Each stop explains one idea in plain words, lists its key terms, and walks through worked examples
+(the key move, the walkthrough, the answer). Where a drill trains that skill, **Drill this →** jumps
 straight to it.
 
-- **Search** any topic or key term, or browse all 70+ terms in the **Key terms A–Z** list.
+- **Search across every pathway** at once: one query finds a topic wherever it lives. Each pathway
+  also has a **Key terms A–Z** list.
 - Tick **Done** to fill in your map; progress stays on your device.
-- Every topic has a shareable link, e.g. `quant.bhtran.com/#learn/bet-sizing-and-kelly`.
-- Free resources only. Questions are classic problems in our own words; source labels mean
-  "in the style of", not quotes.
+- Every topic has a shareable link, e.g. `quant.bhtran.com/#learn/dcf`.
+- Free resources only, with every link checked. Questions are classic problems in our own words;
+  source labels mean "in the style of", not quotes. Money topics are US-focused and rules change,
+  so check current figures.
 
 ## Drills
 

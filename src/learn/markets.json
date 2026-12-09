@@ -1,0 +1,447 @@
+{
+  "id": "markets",
+  "title": "How markets work",
+  "blurb": "What stocks, bonds and funds actually are, how a trade happens, and what moves prices. Five core ideas, then three lines: stocks, bonds, and derivatives.",
+  "trunk": "core",
+  "tracks": {
+    "core": { "name": "Core", "blurb": "Five ideas behind every market.", "color": "ink" },
+    "stocks": { "name": "Stocks", "blurb": "Owning companies: returns, earnings and what moves prices.", "color": "red" },
+    "bonds": { "name": "Bonds", "blurb": "Lending money: yields, interest rates and credit risk.", "color": "blue" },
+    "derivatives": { "name": "Derivatives", "blurb": "Futures, options and leverage.", "color": "amber" }
+  },
+  "stops": [
+    {
+      "id": "what-a-stock-is",
+      "track": "core",
+      "title": "What a stock is",
+      "tagline": "A slice of a company",
+      "short": "Stocks",
+      "plain": "A share is a small piece of ownership in a company: a claim on its future profits. Market capitalisation is share price × shares outstanding, the market's price tag on the whole company. A higher share price doesn't mean a bigger company; only market cap compares sizes.",
+      "terms": [
+        { "term": "Share", "def": "a unit of ownership" },
+        { "term": "Market cap", "def": "share price × shares outstanding" },
+        { "term": "Shares outstanding", "def": "total shares that exist" }
+      ],
+      "moments": [
+        {
+          "question": "Company A trades at $500 with 10 million shares. Company B trades at $50 with 400 million shares. Which is bigger?",
+          "source": "Classic",
+          "move": "Compare market caps, not prices.",
+          "walkthrough": "A: 500 × 10M = $5 billion. B: 50 × 400M = $20 billion. B is four times bigger despite the lower price.",
+          "answer": "B ($20B vs $5B)"
+        },
+        {
+          "question": "A company does a 2-for-1 stock split. What happens to its value?",
+          "source": "Stock splits",
+          "move": "A split cuts the same pie into more slices.",
+          "walkthrough": "Each share becomes two at half the price, so a $100 share becomes two $50 shares. Market cap and your stake are unchanged.",
+          "answer": "Nothing changes"
+        }
+      ],
+      "practice": "Investor.gov (stocks); Khan Academy finance and capital markets"
+    },
+    {
+      "id": "what-a-bond-is",
+      "track": "core",
+      "title": "What a bond is",
+      "tagline": "Lending money for interest",
+      "short": "Bonds",
+      "plain": "A bond is a loan you make to a government or company. It pays fixed interest (the coupon) and returns the face value at maturity. Bonds usually swing less than stocks, but their prices move when interest rates change, and the borrower can default.",
+      "terms": [
+        { "term": "Face value", "def": "amount repaid at maturity, often $1,000" },
+        { "term": "Coupon", "def": "the fixed interest payment" },
+        { "term": "Maturity", "def": "when the loan ends" },
+        { "term": "Default", "def": "the borrower fails to pay" }
+      ],
+      "moments": [
+        {
+          "question": "A $1,000 bond pays a 5% coupon once a year for 3 years. How much cash do you receive in total?",
+          "source": "Bond cash flows",
+          "move": "List each payment.",
+          "walkthrough": "$50 a year for 3 years, plus the $1,000 back at the end: 50 + 50 + 1,050 = $1,150.",
+          "answer": "$1,150"
+        },
+        {
+          "question": "Why does a 10-year US Treasury usually yield less than a company bond of the same length?",
+          "source": "Credit spreads",
+          "move": "Extra yield pays for extra risk.",
+          "walkthrough": "The US government is very unlikely to default, so investors accept less. A company can go bust, so its bonds have to offer more; the gap is the credit spread.",
+          "answer": "Lower default risk"
+        }
+      ],
+      "practice": "TreasuryDirect; Investor.gov (bonds)"
+    },
+    {
+      "id": "how-a-trade-happens",
+      "track": "core",
+      "title": "How a trade happens",
+      "tagline": "Bids, asks and order types",
+      "short": "Trading",
+      "plain": "Exchanges match buyers and sellers. The bid is the highest price anyone will pay; the ask is the lowest price anyone will sell at; the gap is the spread. A market order trades immediately at the best available price; a limit order trades only at your price or better, but might not fill.",
+      "terms": [
+        { "term": "Bid / ask", "def": "best buy / sell prices on offer" },
+        { "term": "Spread", "def": "ask minus bid" },
+        { "term": "Market order", "def": "trade now at the best price" },
+        { "term": "Limit order", "def": "trade only at your price or better" }
+      ],
+      "moments": [
+        {
+          "question": "A stock shows bid $49.98, ask $50.02. You buy 100 shares with a market order and sell them straight back. What does it cost?",
+          "source": "The spread",
+          "move": "You buy at the ask and sell at the bid.",
+          "walkthrough": "Buy at $50.02, sell at $49.98: you lose $0.04 × 100 = $4 to the spread, before any fees.",
+          "answer": "$4"
+        },
+        {
+          "question": "A stock is at $20 and you only want it at $19 or less. Which order?",
+          "source": "Order types",
+          "move": "Limit orders set the price; market orders set the speed.",
+          "walkthrough": "Place a limit buy at $19. It fills only if the price falls to $19 or lower, and may never fill.",
+          "answer": "Limit buy at $19"
+        }
+      ],
+      "practice": "Investor.gov (types of orders); QuantDrill Orderbooks drill"
+    },
+    {
+      "id": "indexes-and-etfs",
+      "track": "core",
+      "title": "Indexes, funds and ETFs",
+      "tagline": "Buying the whole basket",
+      "short": "Indexes",
+      "plain": "An index tracks a group of stocks, like the S&P 500 (about 500 large US companies, weighted by market cap). Mutual funds and ETFs pool money to buy baskets like these. ETFs trade on an exchange all day like a stock; mutual funds price once a day.",
+      "terms": [
+        { "term": "Index", "def": "a tracked basket of securities" },
+        { "term": "Cap-weighted", "def": "bigger companies count more" },
+        { "term": "NAV", "def": "a fund's value per share" }
+      ],
+      "moments": [
+        {
+          "question": "An index holds two stocks: A worth $900B and B worth $100B. A rises 10% and B falls 10%. What does the cap-weighted index do?",
+          "source": "Index weighting",
+          "move": "Weight each return by its share of total market cap.",
+          "walkthrough": "Weights are 90% and 10%: 0.9 × 10% + 0.1 × (−10%) = +8%.",
+          "answer": "+8%"
+        },
+        {
+          "question": "Same two stocks, but the index is equal-weighted. Now what?",
+          "source": "Index weighting",
+          "move": "Each stock counts the same.",
+          "walkthrough": "0.5 × 10% + 0.5 × (−10%) = 0%. How an index is weighted changes what it measures.",
+          "answer": "0%"
+        }
+      ],
+      "practice": "Investor.gov (index funds and ETFs); Khan Academy finance and capital markets"
+    },
+    {
+      "id": "risk-and-return",
+      "track": "core",
+      "title": "Risk and return",
+      "tagline": "Higher expected return comes with bigger swings",
+      "short": "Risk",
+      "plain": "Investments that can lose more must offer more expected return to attract buyers. Cash is safest and earns least; stocks swing most and have earned most over long periods. Volatility measures the swings: over short periods it dominates, over decades the average return does.",
+      "terms": [
+        { "term": "Expected return", "def": "the average outcome" },
+        { "term": "Risk premium", "def": "extra return for taking risk" },
+        { "term": "Drawdown", "def": "fall from a peak" }
+      ],
+      "moments": [
+        {
+          "question": "An investment gains 50% one year and loses 50% the next. Where does it end up?",
+          "source": "Classic",
+          "move": "Returns multiply; they don't add.",
+          "walkthrough": "1.5 × 0.5 = 0.75, so you're down 25%, even though the average of +50% and −50% is 0%.",
+          "answer": "−25%"
+        },
+        {
+          "question": "A stock has an expected return of 8% and volatility of 20%. In a typical year, what range is plausible?",
+          "source": "Reading volatility",
+          "move": "About two-thirds of years land within ±1 volatility of the average.",
+          "walkthrough": "8% ± 20% gives roughly −12% to +28% in about two years out of three, and something worse or better in the rest. That's why money needed soon shouldn't sit in stocks.",
+          "answer": "≈ −12% to +28%"
+        }
+      ],
+      "practice": "Khan Academy finance and capital markets; Investor.gov"
+    },
+    {
+      "id": "dividends-and-total-return",
+      "track": "stocks",
+      "title": "Dividends and total return",
+      "tagline": "Price change isn't the whole return",
+      "plain": "Some companies pay out part of their profit as dividends. Total return is price change plus dividends, and reinvesting dividends compounds over time. A very high dividend yield can be a warning sign: the price may have fallen because the business is struggling.",
+      "terms": [
+        { "term": "Dividend yield", "def": "yearly dividend ÷ share price" },
+        { "term": "Total return", "def": "price change + dividends" },
+        { "term": "Payout ratio", "def": "dividends ÷ earnings" }
+      ],
+      "moments": [
+        {
+          "question": "You buy at $40. A year later the price is $42 and you've received $1.20 in dividends. Total return?",
+          "source": "Total return",
+          "move": "Add the price gain and dividends, then divide by what you paid.",
+          "walkthrough": "(42 − 40 + 1.20) ÷ 40 = 3.20 ÷ 40 = 8%. The price alone gave only 5%.",
+          "answer": "8%"
+        },
+        {
+          "question": "A stock pays $2 a year and its price drops from $50 to $25. What happens to the yield, and why be careful?",
+          "source": "Yield traps",
+          "move": "Yield = dividend ÷ price.",
+          "walkthrough": "The yield jumps from 4% to 8%. But the price probably fell because the market expects trouble, and the dividend may be cut.",
+          "answer": "4% → 8%, possibly a trap"
+        }
+      ],
+      "practice": "Investor.gov; Khan Academy finance and capital markets"
+    },
+    {
+      "id": "earnings-and-prices",
+      "track": "stocks",
+      "title": "Earnings and what moves prices",
+      "tagline": "Prices move on surprises, not on news",
+      "plain": "A stock's price reflects what investors expect a company to earn in the future. Each quarter companies report earnings, and prices move on the gap between results and expectations. Good news that was already expected can still send a stock down.",
+      "terms": [
+        { "term": "EPS", "def": "earnings per share" },
+        { "term": "P/E ratio", "def": "price ÷ earnings per share" },
+        { "term": "Consensus", "def": "analysts' average forecast" },
+        { "term": "Guidance", "def": "the company's own forecast" }
+      ],
+      "moments": [
+        {
+          "question": "A stock is $60 and earned $3 per share last year. What is its P/E, and what does it tell you?",
+          "source": "Valuation basics",
+          "move": "P/E = price ÷ EPS.",
+          "walkthrough": "60 ÷ 3 = 20. Investors pay $20 for each $1 of yearly earnings, which suggests they expect earnings to grow.",
+          "answer": "P/E of 20"
+        },
+        {
+          "question": "Analysts expect EPS of $1.10. The company reports $1.05, up 20% on last year. Why might the stock fall?",
+          "source": "Earnings surprises",
+          "move": "Compare with expectations, not with last year.",
+          "walkthrough": "Growth was strong, but $1.05 missed the $1.10 consensus. The price already assumed $1.10, so it can drop on a 'good' result.",
+          "answer": "It missed expectations"
+        }
+      ],
+      "practice": "SEC EDGAR (company filings); Investor.gov"
+    },
+    {
+      "id": "short-selling",
+      "track": "stocks",
+      "title": "Short selling",
+      "tagline": "Profiting when prices fall",
+      "plain": "Short selling means borrowing shares, selling them now, and buying them back later to return them. You profit if the price falls. Because a price can rise without limit, a short's possible loss is unlimited, and you pay a fee to borrow the shares.",
+      "terms": [
+        { "term": "Short", "def": "a bet that the price falls" },
+        { "term": "Cover", "def": "buy back to close a short" },
+        { "term": "Short squeeze", "def": "shorts forced to buy, pushing the price up" }
+      ],
+      "moments": [
+        {
+          "question": "You short 100 shares at $50 and cover at $38. Profit, ignoring fees?",
+          "source": "Short selling",
+          "move": "Profit = (sell price − buy price) × shares.",
+          "walkthrough": "(50 − 38) × 100 = $1,200.",
+          "answer": "$1,200"
+        },
+        {
+          "question": "Same short, but the stock rises to $90 before you cover. Result?",
+          "source": "Short selling risk",
+          "move": "Same formula; the sign flips.",
+          "walkthrough": "(50 − 90) × 100 = −$4,000. A short can lose more than the $5,000 the shares were worth when you sold them.",
+          "answer": "−$4,000"
+        }
+      ],
+      "practice": "Investor.gov (short sales); FINRA"
+    },
+    {
+      "id": "bond-prices-and-yields",
+      "track": "bonds",
+      "title": "Bond prices and yields",
+      "tagline": "Why bonds fall when rates rise",
+      "plain": "A bond's coupon is fixed, so when new bonds pay more, old ones must get cheaper to compete. Price and yield move in opposite directions. The yield to maturity is the single rate that makes a bond's future payments worth its price today.",
+      "terms": [
+        { "term": "Yield to maturity", "def": "total return if held to the end" },
+        { "term": "Premium / discount", "def": "price above / below face value" },
+        { "term": "Current yield", "def": "coupon ÷ price" }
+      ],
+      "moments": [
+        {
+          "question": "A bond pays $1,050 in one year (the $1,000 face plus a $50 coupon). Market rates are now 8%. What should it cost?",
+          "source": "Bond pricing",
+          "move": "Discount the payment at the market rate.",
+          "walkthrough": "1,050 ÷ 1.08 ≈ $972. It trades below face because its 5% coupon is less than the 8% available elsewhere.",
+          "answer": "≈ $972"
+        },
+        {
+          "question": "A bond priced at $950 pays a $40 coupon. What is its current yield?",
+          "source": "Current yield",
+          "move": "Coupon ÷ price.",
+          "walkthrough": "40 ÷ 950 ≈ 4.2%, more than the 4% coupon rate because you paid less than face value.",
+          "answer": "≈ 4.2%"
+        }
+      ],
+      "practice": "TreasuryDirect; Khan Academy finance and capital markets (bonds)"
+    },
+    {
+      "id": "duration",
+      "track": "bonds",
+      "title": "Duration: interest-rate risk",
+      "tagline": "How much a bond moves when rates move",
+      "plain": "Duration measures how sensitive a bond's price is to interest rates. Roughly, price change ≈ −duration × change in rates. Long-term bonds have high duration and swing a lot when rates move; short-term bonds barely move.",
+      "terms": [
+        { "term": "Duration", "def": "rate sensitivity, in years" },
+        { "term": "Interest-rate risk", "def": "price loss when rates rise" },
+        { "term": "Reinvestment risk", "def": "reinvesting coupons at lower rates" }
+      ],
+      "moments": [
+        {
+          "question": "A bond fund has a duration of 7. Rates rise by 1 percentage point. Rough price change?",
+          "source": "Duration",
+          "move": "−duration × change in rates.",
+          "walkthrough": "−7 × 1% = −7%. If rates had fallen 1 point instead, the fund would gain about 7%.",
+          "answer": "≈ −7%"
+        },
+        {
+          "question": "Rates jump. Which falls more: a 2-year Treasury or a 30-year Treasury?",
+          "source": "Duration",
+          "move": "Longer maturity means higher duration.",
+          "walkthrough": "The 30-year's duration is far longer (often around 15–20 years, versus about 2), so it falls much more.",
+          "answer": "The 30-year"
+        }
+      ],
+      "practice": "Investor.gov (bonds); FINRA bond guides"
+    },
+    {
+      "id": "credit-risk",
+      "track": "bonds",
+      "title": "Credit risk and spreads",
+      "tagline": "Getting paid for the chance of default",
+      "plain": "Credit risk is the chance a borrower doesn't pay. Ratings agencies grade bonds from AAA down to junk (below BBB−). The extra yield over a safe government bond is the credit spread, and it widens when investors get nervous.",
+      "terms": [
+        { "term": "Credit rating", "def": "grade of default risk, AAA to D" },
+        { "term": "Investment grade", "def": "rated BBB− or better" },
+        { "term": "High yield", "def": "below investment grade ('junk')" },
+        { "term": "Basis point", "def": "0.01 percentage points" }
+      ],
+      "moments": [
+        {
+          "question": "A company bond yields 6.5%; a Treasury of the same length yields 4.2%. What is the spread?",
+          "source": "Credit spreads",
+          "move": "Spread = bond yield − Treasury yield.",
+          "walkthrough": "6.5% − 4.2% = 2.3 percentage points, or 230 basis points.",
+          "answer": "230 bp"
+        },
+        {
+          "question": "A bond has a 3% yearly chance of default and recovers 40% if it does. Roughly what spread covers the expected loss?",
+          "source": "Expected credit loss",
+          "move": "Expected loss ≈ default probability × loss given default.",
+          "walkthrough": "Loss given default = 100% − 40% = 60%. 3% × 60% = 1.8% a year, so the spread needs to be at least about 180 bp before paying anything extra for the risk.",
+          "answer": "≈ 180 bp"
+        }
+      ],
+      "practice": "FINRA bond guides; Investor.gov"
+    },
+    {
+      "id": "futures",
+      "track": "derivatives",
+      "title": "Futures",
+      "tagline": "Agreeing a price today for later",
+      "plain": "A future is a contract to buy or sell something at a set price on a future date. Farmers use them to lock in crop prices; investors use them to bet on or hedge oil, stock indexes and rates. Gains and losses settle daily, and only a margin deposit is needed upfront, which creates leverage.",
+      "terms": [
+        { "term": "Futures contract", "def": "buy or sell later at a price set now" },
+        { "term": "Hedge", "def": "offset a risk you already have" },
+        { "term": "Margin", "def": "deposit needed to hold a position" },
+        { "term": "Mark-to-market", "def": "settling gains and losses daily" }
+      ],
+      "moments": [
+        {
+          "question": "A farmer will harvest 5,000 bushels and sells futures at $5.00. At harvest the price is $4.20. How did the hedge do?",
+          "source": "Hedging",
+          "move": "The futures gain offsets the crop's lower price.",
+          "walkthrough": "The crop is worth $0.80 less a bushel: −$4,000. The short futures gain $0.80 × 5,000 = +$4,000. The farmer still effectively gets $5.00.",
+          "answer": "Locked in $5.00"
+        },
+        {
+          "question": "An oil future covers 1,000 barrels. The price moves from $80 to $83. Gain for the buyer?",
+          "source": "Contract size",
+          "move": "Price change × contract size.",
+          "walkthrough": "$3 × 1,000 = $3,000 per contract.",
+          "answer": "$3,000"
+        }
+      ],
+      "practice": "CME Group education; Khan Academy finance and capital markets"
+    },
+    {
+      "id": "options",
+      "track": "derivatives",
+      "title": "Options",
+      "tagline": "The right, not the obligation",
+      "plain": "A call option gives the right to buy at a set price (the strike) before a date; a put gives the right to sell. The buyer pays a premium and can lose only that; the seller collects the premium but takes on the risk. Options let you bet on moves or insure a position.",
+      "terms": [
+        { "term": "Call", "def": "right to buy at the strike" },
+        { "term": "Put", "def": "right to sell at the strike" },
+        { "term": "Strike", "def": "the agreed price" },
+        { "term": "Premium", "def": "the option's price" }
+      ],
+      "moments": [
+        {
+          "question": "You pay $3 for a call with a $50 strike. At expiry the stock is $58. Profit per share?",
+          "source": "Option payoffs",
+          "move": "Payoff = max(stock − strike, 0); profit = payoff − premium.",
+          "walkthrough": "Payoff = 58 − 50 = $8. Profit = 8 − 3 = $5 a share. Below $50 the call expires worthless and you lose the $3.",
+          "answer": "$5 a share"
+        },
+        {
+          "question": "You own a stock at $100 and buy a $90-strike put for $2. The stock crashes to $60. What are you left with per share?",
+          "source": "Protective put",
+          "move": "The put sets a floor at the strike.",
+          "walkthrough": "The stock is worth $60 and the put pays 90 − 60 = $30, so you hold $90 a share. After the $2 you paid, that's $88: you lost $12 instead of $40.",
+          "answer": "$90 (net $88)"
+        }
+      ],
+      "practice": "Options Industry Council courses; Investor.gov (options)"
+    },
+    {
+      "id": "leverage-and-margin",
+      "track": "derivatives",
+      "title": "Leverage and margin",
+      "tagline": "Bigger gains, bigger losses",
+      "plain": "Leverage means investing with borrowed money, so gains and losses are multiplied. Buying on margin borrows from your broker against your holdings. If losses shrink your own money too far, the broker issues a margin call and can sell your positions.",
+      "terms": [
+        { "term": "Leverage", "def": "exposure ÷ your own money" },
+        { "term": "Margin loan", "def": "borrowing from a broker" },
+        { "term": "Margin call", "def": "demand to add cash or sell" }
+      ],
+      "moments": [
+        {
+          "question": "You put in $10,000 and borrow $10,000 to buy $20,000 of stock. The stock falls 25%. What happens to your money?",
+          "source": "Leverage",
+          "move": "Losses hit your equity, not the loan.",
+          "walkthrough": "The position falls to $15,000 and you still owe $10,000, so your equity is $5,000: a 50% loss on a 25% drop. 2× leverage doubled the loss.",
+          "answer": "−50%"
+        },
+        {
+          "question": "At 2× leverage, how far can the stock fall before you're wiped out? At 5×?",
+          "source": "Leverage",
+          "move": "You're wiped out when the loss equals your own money.",
+          "walkthrough": "At 2×, a 50% drop turns $20,000 into $10,000, exactly the loan. At 5×, your money is a fifth of the position, so a 20% drop wipes it out.",
+          "answer": "50% and 20%"
+        }
+      ],
+      "practice": "Investor.gov (margin); FINRA"
+    }
+  ],
+  "projects": [
+    { "title": "Paper-trade portfolio", "track": "core", "blurb": "Pick five stocks and an index fund, track them in a spreadsheet for three months, and compare total returns including dividends." },
+    { "title": "Bond price calculator", "track": "bonds", "blurb": "Price a bond from its coupon, maturity and yield, then chart how 2-year and 30-year bonds move as rates change." },
+    { "title": "Option payoff plotter", "track": "derivatives", "blurb": "Plot profit at expiry for calls, puts and combinations like a protective put across a range of prices." }
+  ],
+  "resources": [
+    { "name": "Investor.gov: Introduction to investing", "url": "https://www.investor.gov/introduction-investing", "for": "Plain-English basics on stocks, bonds, funds and orders" },
+    { "name": "Khan Academy: Finance and capital markets", "url": "https://www.khanacademy.org/economics-finance-domain/core-finance", "for": "Free videos on stocks, bonds and derivatives" },
+    { "name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/", "for": "How US Treasury bills, notes and bonds work" },
+    { "name": "Options Industry Council", "url": "https://www.optionseducation.org/", "for": "Free options courses from the basics up" },
+    { "name": "CME Group education", "url": "https://www.cmegroup.com/education", "for": "Futures basics and free courses" },
+    { "name": "FINRA for investors", "url": "https://www.finra.org/investors", "for": "Investor guides, bond basics and broker checks" }
+  ],
+  "drillLinks": {
+    "how-a-trade-happens": ["ob"]
+  }
+}
