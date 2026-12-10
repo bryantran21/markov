@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { PATHWAYS } from './data'
 import { PathwayMark } from './PathwayMark'
+import { DATA_SOURCES } from './dataSources'
 
 interface ResourcesProps {
   active: boolean
@@ -11,12 +12,16 @@ interface ResourcesProps {
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '')
 
-/** Every pathway's free resources, grouped by pathway. */
+/** Filter value for the market-data group (not a pathway id). */
+const DATA = 'data'
+const isFilter = (id: string | null) => id === DATA || PATHWAYS.some((p) => p.id === id)
+
+/** Free market data to practise on, then every pathway's free resources. */
 export default function Resources({ active, target }: ResourcesProps) {
   const [pathway, setPathway] = useState<string | null>(null)
 
   useEffect(() => {
-    if (target) setPathway(target.pathway && PATHWAYS.some((p) => p.id === target.pathway) ? target.pathway : null)
+    if (target) setPathway(target.pathway && isFilter(target.pathway) ? target.pathway : null)
   }, [target])
 
   const choose = (id: string | null) => {
@@ -25,6 +30,7 @@ export default function Resources({ active, target }: ResourcesProps) {
   }
 
   const shown = pathway ? PATHWAYS.filter((p) => p.id === pathway) : PATHWAYS
+  const showData = pathway === null || pathway === DATA
 
   return (
     <section className={'panel res' + (active ? ' active' : '')} aria-hidden={!active}>
@@ -37,14 +43,38 @@ export default function Resources({ active, target }: ResourcesProps) {
       </div>
 
       <div className="ln-filters" role="group" aria-label="Pathway">
-        {[null, ...PATHWAYS.map((p) => p.id)].map((id) => (
+        {[null, DATA, ...PATHWAYS.map((p) => p.id)].map((id) => (
           <button key={id ?? 'all'} type="button" aria-pressed={pathway === id} onClick={() => choose(id)}>
-            {id ? PATHWAYS.find((p) => p.id === id)!.title : 'All pathways'}
+            {id === null ? 'Everything' : id === DATA ? 'Market data' : PATHWAYS.find((p) => p.id === id)!.title}
           </button>
         ))}
       </div>
 
-      {shown.map((p) => (
+      {showData && (
+        <section className="res-group">
+          <h2>Market data to practise on</h2>
+          <p className="res-group-sub">
+            Free or free-to-start data for your own projects: pull prices, compute returns, rebuild an
+            order book. Each is for personal use under its own licence, so sign up with your own
+            account.
+          </p>
+          <ul className="res-grid">
+            {DATA_SOURCES.map((d) => (
+              <li key={d.url}>
+                <a href={d.url} {...external} className="res-card">
+                  <b>{d.name}</b>
+                  <span className="res-for">{d.for}</span>
+                  <span className="res-free">{d.free}</span>
+                  {d.note && <span className="res-note">{d.note}</span>}
+                  <span className="res-host">{host(d.url)} ↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {pathway !== DATA && shown.map((p) => (
         <section key={p.id} className="res-group">
           <h2>
             <PathwayMark pathway={p} size={36} />
