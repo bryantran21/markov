@@ -17,6 +17,8 @@ import { PathwayMark } from './PathwayMark'
 import { Roadmap, type RoadRole } from './Roadmap'
 import type { RoadNode } from './roadmapData'
 import { RouteMap } from './RouteMap'
+import { SECTION_SETS } from './sectionSets'
+import { Stepped } from './Stepped'
 import type { Pathway, Stop } from './types'
 import type { Route } from '../route'
 import { drillLabel, type DrillId } from '../tabs'
@@ -277,6 +279,8 @@ export default function Learn({ active, target, onOpen, onRoute }: LearnProps) {
             const newTrack = i === 0 || shown[i - 1].track !== s.track
             const track = p.tracks[s.track]
             const drills = p.drillLinks[s.id] ?? []
+            const lastOfTrack = i === shown.length - 1 || shown[i + 1].track !== s.track
+            const set = lastOfTrack ? SECTION_SETS[`${p.id}/${s.track}`] : undefined
             return (
               <Fragment key={s.id}>
                 {newTrack && (
@@ -330,21 +334,16 @@ export default function Learn({ active, target, onOpen, onRoute }: LearnProps) {
                       ))}
                     </ul>
                     {s.moments.map((m, k) => (
-                      <details key={k} className="ln-moment" open={i === 0 && k === 0}>
-                        <summary>
-                          <span>
-                            {m.question}
-                            <span className="ln-src">{m.source}</span>
-                          </span>
-                        </summary>
-                        <div className="ln-body">
-                          <p className="ln-move">The move: {m.move}</p>
-                          <p>{m.walkthrough}</p>
-                          <p>
-                            Answer: <span className="ln-ans">{m.answer}</span>
-                          </p>
-                        </div>
-                      </details>
+                      <Stepped
+                        key={k}
+                        question={m.question}
+                        tags={[m.source]}
+                        steps={[
+                          { label: 'Hint', text: m.move },
+                          { label: 'Working', text: m.walkthrough },
+                        ]}
+                        answer={m.answer}
+                      />
                     ))}
                     <p className="ln-read">
                       Read more:{' '}
@@ -369,6 +368,32 @@ export default function Learn({ active, target, onOpen, onRoute }: LearnProps) {
                     )}
                   </div>
                 </article>
+                {set && (
+                  <section className="ln-set" style={{ '--c': lineVar(p, s.track) } as CSSProperties}>
+                    <h3>{track.name} · Interview set</h3>
+                    <p className="ln-set-cap">
+                      {set.length} questions in the style firms ask, with fresh numbers. Try each one before opening
+                      a hint.
+                    </p>
+                    {set.map((q) => (
+                      <Stepped
+                        key={q.question}
+                        question={q.question}
+                        tags={[q.level, q.role]}
+                        steps={[
+                          { label: 'Hint 1', text: q.hints[0] },
+                          { label: 'Hint 2', text: q.hints[1] },
+                        ]}
+                        answer={q.answer}
+                        uses={q.uses.flatMap((id) => {
+                          const f = findStop(id)
+                          return f ? [{ id, title: f.stop.title }] : []
+                        })}
+                        onGo={goTo}
+                      />
+                    ))}
+                  </section>
+                )}
               </Fragment>
             )
           })}

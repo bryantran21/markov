@@ -12,7 +12,7 @@ assessments trading firms actually use.
 No sign-up, no install, no backend. Everything runs in your browser and your progress stays on your
 device.
 
-- **6 study pathways**, **121 topics**, **546 key terms and named ideas**, **250 worked problems**
+- **6 study pathways**, **121 topics**, **546 key terms and named ideas**, **250 worked problems**, **56 interview-style questions**
 - **7 timed practice drills** with endless fresh questions
 - **3 quant roles** explained, **7 kinds of firm** mapped, **11 firms** with prep notes
 
@@ -49,12 +49,15 @@ time.
 - **The idea in plain words**, in a few sentences
 - **An everyday example** with small numbers
 - **Key terms** worth knowing, each in one line
-- **Worked problems**: the key move, the walkthrough, the answer
+- **Worked problems** that open one step at a time: a hint, the working, then the answer
 - **Read more** links to Wikipedia and Investopedia
 - **Drill this →** when one of the practice drills trains that skill
 
 Plus:
 
+- **Interview sets:** 12 sections (Calculus, Probability, Statistics, Linear algebra, every Quant interviews line,
+  Derivatives, Bonds, Rates and Valuation) end with 3–6 questions in the style firms ask, written fresh. Each opens
+  with two hints before the answer and links back to the topics it uses.
 - **Key terms A–Z:** every term from every pathway on one page, plus 109 named ideas worth knowing:
   theorems and laws (Markov property, central limit theorem, Kelly criterion), classic problems
   (Monty Hall, gambler's ruin), models (Black-Scholes, Q-learning), ratios (Sharpe, Sortino) and
