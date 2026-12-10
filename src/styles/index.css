@@ -641,6 +641,12 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--accent);
 .tm-where i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
 .tm-where span { color: var(--muted); }
 .tm-where:hover { color: var(--accent); }
+.tm-kind { margin-left: 8px; padding: 1px 7px; border-radius: 9px; border: 1px solid var(--line); font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); vertical-align: 2px; white-space: nowrap; }
+.tm-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin-top: 3px; }
+.tm-links .tm-where { margin-top: 0; }
+.tm-wiki { font-size: 12.5px; color: var(--muted); text-decoration: none; }
+.tm-wiki:hover { color: var(--text); text-decoration: underline; }
+.tm-types { margin-top: 0; }
 
 /* ---------- free resources ---------- */
 .res-group { margin-top: 30px; }

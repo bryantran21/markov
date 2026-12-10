@@ -5,6 +5,7 @@ import company from './company.json'
 import macro from './macro.json'
 import math from './math.json'
 import type { Pathway, Stop } from './types'
+import type { ConceptKind } from './conceptData'
 
 /**
  * All pathways, in display order: the suggested study route first, then the side
@@ -54,6 +55,10 @@ export interface GlossaryEntry {
   stopId: string
   stopTitle: string
   track: string
+  /** Set for named ideas (theorems, models, jargon) rather than a topic's own terms. */
+  kind?: ConceptKind
+  /** Outside reading for a named idea. */
+  url?: string
 }
 
 const sortKey = (s: string) => s.toLocaleLowerCase('en').replace(/^[^\p{L}\p{N}]+/u, '')
@@ -78,6 +83,9 @@ export const glossaryLetter = (term: string): string => {
   const c = sortKey(term).charAt(0).toUpperCase()
   return /[A-Z]/.test(c) ? c : '#'
 }
+
+/** Sort any glossary entries A–Z with the glossary's rules. */
+export const sortGlossary = (entries: GlossaryEntry[]): GlossaryEntry[] => [...entries].sort(byTerm)
 
 /** Every key term across several pathways, A–Z (same order rules as glossary). */
 export function allTerms(pathways: Pathway[] = PATHWAYS): GlossaryEntry[] {

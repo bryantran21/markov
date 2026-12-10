@@ -12,7 +12,7 @@ assessments trading firms actually use.
 No sign-up, no install, no backend. Everything runs in your browser and your progress stays on your
 device.
 
-- **6 study pathways**, **112 topics**, **397 key terms**, **225 worked problems**
+- **6 study pathways**, **112 topics**, **506 key terms and named ideas**, **225 worked problems**
 - **7 timed practice drills** with endless fresh questions
 - **3 quant roles** explained, **7 kinds of firm** mapped, **11 firms** with prep notes
 
@@ -55,8 +55,11 @@ time.
 
 Plus:
 
-- **Key terms A–Z:** every term from every pathway on one page, filterable, each linked to the topic
-  that explains it.
+- **Key terms A–Z:** every term from every pathway on one page, plus 109 named ideas worth knowing:
+  theorems and laws (Markov property, central limit theorem, Kelly criterion), classic problems
+  (Monty Hall, gambler's ruin), models (Black-Scholes, Q-learning), ratios (Sharpe, Sortino) and
+  market jargon (bull and bear markets, contango). Filter by pathway or type; each links to the
+  topic that explains it and to Wikipedia.
 - **Free resources:** hand-picked free courses, books, data and tools for each pathway.
 - **Done ticks** fill in your map, and every topic has a shareable link, such as
   `quant.bhtran.com/#learn/dcf`.
