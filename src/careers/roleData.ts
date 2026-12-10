@@ -84,7 +84,7 @@ export const ROLES: Role[] = [
         name: 'Options and derivatives',
         why: 'Much market making is in options, and the Greeks are the language of the desk.',
         core: false,
-        stops: ['options', 'options-intuition', 'black-scholes-and-parity', 'futures', 'swaps'],
+        stops: ['options', 'options-intuition', 'implied-volatility', 'black-scholes-and-parity', 'futures', 'swaps'],
         drills: [],
       },
       {
@@ -146,6 +146,7 @@ export const ROLES: Role[] = [
         stops: [
           'conditional-probability-and-bayes',
           'common-distributions',
+          'markov-chains',
           'estimation-and-confidence',
           'hypothesis-testing',
           'maximum-likelihood',
@@ -157,7 +158,7 @@ export const ROLES: Role[] = [
         name: 'Linear algebra and regression',
         why: 'Regressions, factor models and PCA are all matrix maths.',
         core: true,
-        stops: ['vectors-and-matrices', 'linear-algebra', 'regression-and-beta'],
+        stops: ['vectors-and-matrices', 'linear-algebra', 'linear-regression', 'regression-and-beta'],
         drills: [],
       },
       {
@@ -185,14 +186,14 @@ export const ROLES: Role[] = [
         name: 'Machine learning',
         why: 'Flexible models find patterns; knowing their failure modes keeps you honest.',
         core: true,
-        stops: ['machine-learning-basics', 'features-and-combining-signals'],
+        stops: ['machine-learning-basics', 'classification-and-evaluation', 'features-and-combining-signals', 'reinforcement-learning'],
         drills: [],
       },
       {
         name: 'Calculus and stochastic calculus',
         why: 'Optimisation, Greeks and continuous-time models all rest on it; derivatives desks test it hard.',
         core: false,
-        stops: ['optimisation', 'partial-derivatives', 'random-walks-and-martingales', 'stochastic-calculus-intro'],
+        stops: ['optimisation', 'partial-derivatives', 'differential-equations', 'random-walks-and-martingales', 'stochastic-calculus-intro'],
         drills: [],
       },
       {
@@ -206,7 +207,7 @@ export const ROLES: Role[] = [
         name: 'Pricing and derivatives',
         why: 'Needed on options and fixed-income desks.',
         core: false,
-        stops: ['no-arbitrage-pricing', 'black-scholes-and-parity', 'options-intuition', 'duration'],
+        stops: ['no-arbitrage-pricing', 'black-scholes-and-parity', 'monte-carlo-simulation', 'implied-volatility', 'duration'],
         drills: [],
       },
     ],

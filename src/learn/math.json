@@ -500,6 +500,71 @@
       "practice": "Khan Academy: Taylor and Maclaurin series"
     },
     {
+      "id": "differential-equations",
+      "track": "calc",
+      "title": "Differential equations",
+      "tagline": "Equations about how things change",
+      "short": "Differential eqs",
+      "plain": "A differential equation links a quantity to its own rate of change. The simplest, dy/dt = r·y, says growth is proportional to size, and its solution y = y₀·e^(rt) is continuous compounding. When there is no formula, you step forward numerically: Euler’s method nudges y by its slope over each small step. Equations in several variables (PDEs) work the same way on a grid; the Black-Scholes equation is one, and with a change of variables it becomes the heat equation physicists solve.",
+      "example": "$1,000 grows continuously at 5% a year, so dy/dt = 0.05·y. After 10 years it is 1,000 · e^0.5 ≈ $1,648.72.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Differential_equation"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Euler_method"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Finite_difference_method"
+        }
+      ],
+      "terms": [
+        {
+          "term": "ODE",
+          "def": "ordinary differential equation: one variable, like time"
+        },
+        {
+          "term": "PDE",
+          "def": "partial differential equation: several variables, like price and time"
+        },
+        {
+          "term": "Euler’s method",
+          "def": "step forward by slope × step size"
+        },
+        {
+          "term": "Finite differences",
+          "def": "replace derivatives with differences on a grid"
+        }
+      ],
+      "moments": [
+        {
+          "question": "dy/dt = −0.1·y and y(0) = 100. What is y(10)?",
+          "source": "Exponential decay",
+          "move": "The solution is y₀·e^(kt).",
+          "walkthrough": "100 · e^(−0.1 × 10) = 100 · e^(−1) ≈ 100 × 0.368.",
+          "answer": "≈ 36.8"
+        },
+        {
+          "question": "Use Euler’s method with step 0.5 on dy/dt = y, y(0) = 1, to estimate y(1).",
+          "source": "Numerical methods",
+          "move": "Each step: y ← y + step × slope.",
+          "walkthrough": "y(0.5) = 1 + 0.5 × 1 = 1.5. y(1) = 1.5 + 0.5 × 1.5 = 2.25. The true value is e ≈ 2.718, so big steps undershoot.",
+          "answer": "2.25"
+        },
+        {
+          "question": "Something decays at 7% a year, continuously. Roughly what is its half-life?",
+          "source": "Rule of 70",
+          "move": "Half-life = ln 2 ÷ rate ≈ 0.693 ÷ rate.",
+          "walkthrough": "0.693 ÷ 0.07 ≈ 9.9.",
+          "answer": "About 10 years"
+        }
+      ],
+      "practice": "MIT OCW 18.03 Differential Equations; 3Blue1Brown: Differential equations series"
+    },
+    {
       "id": "random-variables",
       "track": "prob",
       "title": "Random variables",
@@ -660,6 +725,71 @@
         }
       ],
       "practice": "Harvard Stat 110 (joint distributions)"
+    },
+    {
+      "id": "markov-chains",
+      "track": "prob",
+      "title": "Markov chains",
+      "tagline": "Where you go next depends only on where you are",
+      "short": "Markov chains",
+      "plain": "A Markov chain hops between states, and the chance of each next state depends only on the current one, not on the path that led there. A transition matrix holds those chances; multiplying by it n times gives the chances n steps ahead. Many chains settle into a stationary distribution, the long-run share of time spent in each state. When some states end the process (absorbing states), first-step analysis gives the chance of ending in each: write one equation per state for what happens after a single move.",
+      "example": "A sunny day is followed by sun 90% of the time; a rainy day is followed by rain 50% of the time. In the long run the flows balance: π_sun × 0.1 = π_rain × 0.5, so it is sunny 5/6 of days.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Markov_chain"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Stochastic_matrix"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/m/markov-analysis.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Transition matrix",
+          "def": "row i holds the chances of moving from state i to each state"
+        },
+        {
+          "term": "Stationary distribution",
+          "def": "long-run share of time in each state; unchanged by one more step"
+        },
+        {
+          "term": "Absorbing state",
+          "def": "a state you never leave"
+        },
+        {
+          "term": "First-step analysis",
+          "def": "condition on the first move to set up equations"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Using the weather chain above (sun→sun 0.9, rain→rain 0.5), it is sunny today. Chance it is sunny in two days?",
+          "source": "Two-step transition",
+          "move": "Add up both paths: sun→sun→sun and sun→rain→sun.",
+          "walkthrough": "0.9 × 0.9 + 0.1 × 0.5 = 0.81 + 0.05.",
+          "answer": "0.86"
+        },
+        {
+          "question": "What fraction of days are sunny in the long run?",
+          "source": "Stationary distribution",
+          "move": "Balance the flow out of sun with the flow into it.",
+          "walkthrough": "π_sun × 0.1 = π_rain × 0.5, so π_sun = 5 π_rain. With π_sun + π_rain = 1, π_sun = 5/6.",
+          "answer": "5/6 ≈ 83%"
+        },
+        {
+          "question": "You have $2 and bet $1 on a fair coin each round, stopping at $0 or $4. Chance you reach $4, and expected number of rounds?",
+          "source": "Gambler’s ruin",
+          "move": "Fair game: P(reach N from i) = i/N; expected rounds = i(N − i).",
+          "walkthrough": "P = 2/4. Rounds = 2 × (4 − 2).",
+          "answer": "½, and 4 rounds on average"
+        }
+      ],
+      "practice": "Harvard Stat 110 (Markov chains lectures); Setosa “Markov Chains” visual explainer"
     },
     {
       "id": "describing-data",
@@ -826,6 +956,75 @@
         }
       ],
       "practice": "OpenIntro Statistics, inference chapters"
+    },
+    {
+      "id": "linear-regression",
+      "track": "stats",
+      "title": "Linear regression and its pitfalls",
+      "tagline": "Fitting a line, and the ways it lies",
+      "short": "Regression",
+      "plain": "Ordinary least squares (OLS) fits the line that minimises the sum of squared errors; with one input, the slope is Cov(x, y) ÷ Var(x). The estimates are trustworthy only if the errors average zero, are unrelated to the inputs and have constant spread. The usual ways it goes wrong: a missing variable that drives both x and y (omitted-variable bias), inputs so correlated the model can’t separate them (multicollinearity), and a few outliers dragging the line.",
+      "example": "Ice-cream sales and drownings rise together. Regress one on the other and you get a strong slope, but temperature drives both. Add temperature and the ice-cream effect disappears.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ordinary_least_squares"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Omitted-variable_bias"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/m/multicollinearity.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "OLS",
+          "def": "the line minimising squared errors"
+        },
+        {
+          "term": "Residual",
+          "def": "actual minus fitted value"
+        },
+        {
+          "term": "Omitted-variable bias",
+          "def": "a missing driver distorts the slope"
+        },
+        {
+          "term": "Multicollinearity",
+          "def": "inputs so correlated their effects can’t be separated"
+        },
+        {
+          "term": "Heteroskedasticity",
+          "def": "error spread that changes with the input"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Cov(x, y) = 6, Var(x) = 4, Var(y) = 25. What is the slope of y on x, and of x on y?",
+          "source": "Classic",
+          "move": "Slope = Cov ÷ variance of the input.",
+          "walkthrough": "y on x: 6 ÷ 4 = 1.5. x on y: 6 ÷ 25 = 0.24. They are not reciprocals; their product is the correlation squared (0.36, so ρ = 0.6).",
+          "answer": "1.5 and 0.24"
+        },
+        {
+          "question": "Two inputs are 99% correlated. Each looks insignificant alone, but together they explain a lot. Why?",
+          "source": "Interview style",
+          "move": "Ask whether the data can tell them apart.",
+          "walkthrough": "The model can’t tell which one deserves the credit, so each coefficient gets a huge standard error and can even flip sign. Test them jointly, drop one, or combine them.",
+          "answer": "Multicollinearity"
+        },
+        {
+          "question": "You regress salary on years of education and find a large effect. What could bias it?",
+          "source": "Omitted variables",
+          "move": "Look for something that drives both.",
+          "walkthrough": "Ability or family background raises both education and pay. Leaving it out loads its effect onto education, so the estimate is too high.",
+          "answer": "Omitted-variable bias, likely upward"
+        }
+      ],
+      "practice": "Penn State STAT 501 (free online notes); An Introduction to Statistical Learning, chapter 3 (free PDF)"
     },
     {
       "id": "maximum-likelihood",

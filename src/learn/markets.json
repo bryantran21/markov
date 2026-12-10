@@ -190,6 +190,43 @@
       "practice": "Khan Academy finance and capital markets; Investor.gov"
     },
     {
+      "id": "risk-aversion-and-utility",
+      "track": "core",
+      "title": "Risk aversion and utility",
+      "tagline": "Why a sure $40 can beat a coin flip for $100",
+      "short": "Risk aversion",
+      "plain": "Most people would rather have a certain amount than a gamble with the same average. Economists model this with a utility function that grows more slowly as you get richer: your second million matters less than your first. The sure amount you would accept instead of a gamble is its certainty equivalent; the gap between that and the gamble’s average is the risk premium. It is why investors demand higher returns from riskier assets.",
+      "example": "A coin flip pays $0 or $100, so it averages $50. If you would happily take $40 for certain instead, $40 is your certainty equivalent and the $10 gap is your risk premium.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Risk_aversion" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Expected_utility_hypothesis" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/r/riskaverse.asp" }
+      ],
+      "terms": [
+        { "term": "Utility", "def": "how much an outcome is worth to you, not in dollars" },
+        { "term": "Expected utility", "def": "probability-weighted average of utility" },
+        { "term": "Certainty equivalent", "def": "the sure amount you’d swap a gamble for" },
+        { "term": "Risk premium", "def": "average payoff minus certainty equivalent" }
+      ],
+      "moments": [
+        {
+          "question": "Your utility is √w. A gamble pays $0 or $100 with equal chance. What is its certainty equivalent?",
+          "source": "Classic",
+          "move": "Average the utilities, then undo the √.",
+          "walkthrough": "Expected utility = ½·√0 + ½·√100 = 5. The sure amount with utility 5 is 5² = 25.",
+          "answer": "$25"
+        },
+        {
+          "question": "A game pays $2 if the first head comes on flip 1, $4 on flip 2, $8 on flip 3, and so on. Its expected value is infinite. What is it worth to someone with log utility?",
+          "source": "St Petersburg paradox",
+          "move": "Take the expected log payoff, then exponentiate.",
+          "walkthrough": "With log₂ payoffs, flip k pays 2ᵏ with chance 2⁻ᵏ, so E[log₂ payoff] = Σ k/2ᵏ = 2. The certainty equivalent is 2² = $4.",
+          "answer": "About $4"
+        }
+      ],
+      "practice": "Khan Academy: Finance and capital markets; MIT OCW 14.01 (choice under uncertainty)"
+    },
+    {
       "id": "dividends-and-total-return",
       "track": "stocks",
       "title": "Dividends and total return",
@@ -377,7 +414,8 @@
       "terms": [
         { "term": "Duration", "def": "rate sensitivity, in years" },
         { "term": "Interest-rate risk", "def": "price loss when rates rise" },
-        { "term": "Reinvestment risk", "def": "reinvesting coupons at lower rates" }
+        { "term": "Reinvestment risk", "def": "reinvesting coupons at lower rates" },
+        { "term": "Convexity", "def": "duration’s curve: prices rise more than they fall for the same rate move" }
       ],
       "moments": [
         {
@@ -501,6 +539,50 @@
         }
       ],
       "practice": "Options Industry Council courses; Investor.gov (options)"
+    },
+    {
+      "id": "implied-volatility",
+      "track": "derivatives",
+      "title": "Implied volatility and the smile",
+      "tagline": "The one input to an option price you can’t look up",
+      "short": "Implied vol",
+      "plain": "Every input to Black-Scholes is known (price, strike, time, rates) except future volatility. So traders flip it around: take the option’s market price and solve for the volatility that produces it. That implied volatility is how options are quoted and compared. If the model were perfect, every strike would show the same implied vol; in practice, out-of-the-money puts on stock indexes trade at higher vols, because buyers pay up for crash protection. Plotted across strikes, that pattern is the smile, or skew.",
+      "example": "A 1-year at-the-money call on a $100 stock trades at $8. Using the shortcut price ≈ 0.4 × σ × S × √T, 8 = 0.4 × σ × 100, so the market is implying about 20% volatility.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Implied_volatility" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Volatility_smile" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/i/iv.asp" }
+      ],
+      "terms": [
+        { "term": "Implied vol", "def": "the volatility that makes the model match the market price" },
+        { "term": "Realised vol", "def": "how much the price actually moved" },
+        { "term": "Skew", "def": "downside strikes trading at higher implied vol" },
+        { "term": "Vol surface", "def": "implied vol across every strike and expiry" }
+      ],
+      "moments": [
+        {
+          "question": "A 1-year at-the-money call on a $50 stock costs $4. Rough implied volatility?",
+          "source": "Desk shortcut",
+          "move": "Price ≈ 0.4 · σ · S · √T; solve for σ.",
+          "walkthrough": "4 = 0.4 × σ × 50 × 1 = 20σ.",
+          "answer": "≈ 20%"
+        },
+        {
+          "question": "Implied vol is 32% a year. Roughly how big is a typical daily move?",
+          "source": "Classic",
+          "move": "Divide by √(trading days); √256 = 16 is a handy approximation.",
+          "walkthrough": "32% ÷ 16 = 2%.",
+          "answer": "≈ 2% a day"
+        },
+        {
+          "question": "Why do out-of-the-money S&P 500 puts trade at higher implied vol than at-the-money options?",
+          "source": "Interview style",
+          "move": "Think about what real returns look like and who buys puts.",
+          "walkthrough": "Markets fall faster than they rise, so big down moves are more likely than a bell curve says. Investors also buy puts as insurance, and that steady demand pushes their prices, and implied vols, up.",
+          "answer": "Crash risk plus demand for protection"
+        }
+      ],
+      "practice": "CBOE Options Institute (free education); MIT OCW 18.S096 options lectures"
     },
     {
       "id": "swaps",

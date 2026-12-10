@@ -13,6 +13,43 @@
   },
   "stops": [
     {
+      "id": "supply-and-demand",
+      "track": "core",
+      "title": "Supply, demand and elasticity",
+      "tagline": "Why prices end up where they do",
+      "short": "Supply & demand",
+      "plain": "Buyers want more of something when it is cheap; sellers offer more when it is expensive. The price settles where the two amounts match. When something shifts one side (a bad harvest, a new use for a product), the price moves until they match again. Elasticity says how strongly quantity reacts to price: petrol and medicine barely react (inelastic), restaurant meals and holidays react a lot (elastic).",
+      "example": "A coffee shop raises prices 10% and sells 5% fewer cups. Demand is inelastic (elasticity −0.5), so revenue goes up: 1.10 × 0.95 ≈ 1.045, about 4.5% more.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Supply_and_demand" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Price_elasticity_of_demand" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/p/priceelasticity.asp" }
+      ],
+      "terms": [
+        { "term": "Demand curve", "def": "how much buyers want at each price" },
+        { "term": "Supply curve", "def": "how much sellers offer at each price" },
+        { "term": "Market equilibrium", "def": "the price where supply equals demand" },
+        { "term": "Price elasticity", "def": "% change in quantity ÷ % change in price" }
+      ],
+      "moments": [
+        {
+          "question": "Price rises 10% and quantity sold falls 20%. What is the elasticity, and does revenue rise or fall?",
+          "source": "Classic",
+          "move": "Elasticity = %ΔQ ÷ %ΔP; revenue = price × quantity.",
+          "walkthrough": "−20% ÷ 10% = −2, so demand is elastic. Revenue becomes 1.10 × 0.80 = 0.88 of what it was.",
+          "answer": "−2; revenue falls about 12%"
+        },
+        {
+          "question": "A frost destroys a third of the orange crop. What happens to the price of orange juice?",
+          "source": "Interview style",
+          "move": "Supply shifts left; ask how elastic demand is.",
+          "walkthrough": "Less supply at every price pushes the price up. People keep buying juice even when it costs more (inelastic demand), so the price has to rise a lot before quantity falls enough to match the smaller crop.",
+          "answer": "It rises sharply"
+        }
+      ],
+      "practice": "Khan Academy: Microeconomics (supply, demand and elasticity)"
+    },
+    {
       "id": "gdp-and-growth",
       "track": "core",
       "title": "GDP and growth",

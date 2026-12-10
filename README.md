@@ -12,7 +12,7 @@ assessments trading firms actually use.
 No sign-up, no install, no backend. Everything runs in your browser and your progress stays on your
 device.
 
-- **6 study pathways**, **112 topics**, **506 key terms and named ideas**, **225 worked problems**
+- **6 study pathways**, **121 topics**, **546 key terms and named ideas**, **250 worked problems**
 - **7 timed practice drills** with endless fresh questions
 - **3 quant roles** explained, **7 kinds of firm** mapped, **11 firms** with prep notes
 

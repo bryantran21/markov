@@ -1321,6 +1321,71 @@
       "practice": "MIT OCW 18.S096 (Black-Scholes lecture); Options Industry Council"
     },
     {
+      "id": "monte-carlo-simulation",
+      "track": "research",
+      "title": "Monte Carlo simulation",
+      "tagline": "When the maths is hard, simulate it",
+      "short": "Monte Carlo",
+      "plain": "Monte Carlo estimates an average by simulating it many times. To price an option, simulate thousands of price paths under risk-neutral assumptions, average the discounted payoffs, and you have a price, even for payoffs with no formula. The catch is noise: the standard error shrinks like 1/√n, so 100× the paths buys only 10× the accuracy. Variance-reduction tricks, such as pairing each random draw with its mirror image or subtracting a similar quantity whose answer you know, get more accuracy from the same number of paths.",
+      "example": "Throw random darts at a unit square. The fraction landing inside the quarter circle of radius 1 approaches π/4, so 4 × that fraction estimates π.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Monte_Carlo_method"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Monte_Carlo_methods_in_finance"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/m/montecarlosimulation.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Standard error",
+          "def": "sample std ÷ √n: the noise in an average"
+        },
+        {
+          "term": "Antithetic variates",
+          "def": "pair each draw Z with −Z to cancel noise"
+        },
+        {
+          "term": "Control variate",
+          "def": "subtract a similar quantity with a known answer"
+        },
+        {
+          "term": "Path",
+          "def": "one simulated history of the price"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Your payoffs have a sample standard deviation of 20 over 400 paths. Standard error of the price estimate?",
+          "source": "Classic",
+          "move": "SE = σ ÷ √n.",
+          "walkthrough": "20 ÷ √400 = 20 ÷ 20.",
+          "answer": "1"
+        },
+        {
+          "question": "Your price has a standard error of 0.10 with 10,000 paths. How many paths for 0.01?",
+          "source": "Interview style",
+          "move": "Error ∝ 1/√n, so 10× less error needs 100× the paths.",
+          "walkthrough": "10,000 × 100.",
+          "answer": "1,000,000"
+        },
+        {
+          "question": "Why does using both Z and −Z (antithetic sampling) reduce the error?",
+          "source": "Variance reduction",
+          "move": "Think about the correlation between the two payoffs.",
+          "walkthrough": "For payoffs that rise with the price, a high draw and its mirror give one high and one low result. Their average is much less noisy than two independent draws.",
+          "answer": "The pair’s errors partly cancel"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 (Monte Carlo lecture); QuantStart Monte Carlo articles"
+    },
+    {
       "id": "machine-learning-basics",
       "track": "research",
       "title": "Machine learning basics",
@@ -1375,6 +1440,75 @@
       "practice": "An Introduction to Statistical Learning (free PDF); Google Machine Learning Crash Course"
     },
     {
+      "id": "classification-and-evaluation",
+      "track": "research",
+      "title": "Classification and model evaluation",
+      "tagline": "Predicting yes or no, and scoring it honestly",
+      "short": "Classification",
+      "plain": "Classification predicts a label (up or down, fraud or not) instead of a number. Logistic regression outputs a probability by squashing a linear score through the sigmoid, 1/(1 + e^(−z)); you then pick a threshold. Accuracy is misleading when one class is rare, so look at the confusion matrix: precision (of the flags, how many were right) and recall (of the real cases, how many you caught). AUC scores the ranking across every threshold: 0.5 is a coin flip, 1 is perfect.",
+      "example": "If 1% of trades are fraudulent, a model that never flags anything is 99% accurate and completely useless. Its recall is 0.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Logistic_regression"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Precision_and_recall"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Receiver_operating_characteristic"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Logistic regression",
+          "def": "linear score → sigmoid → probability"
+        },
+        {
+          "term": "Confusion matrix",
+          "def": "counts of true/false positives and negatives"
+        },
+        {
+          "term": "Precision",
+          "def": "true positives ÷ everything flagged"
+        },
+        {
+          "term": "Recall",
+          "def": "true positives ÷ all real positives"
+        },
+        {
+          "term": "AUC",
+          "def": "chance a random positive ranks above a random negative"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A model flags 50 trades, and 40 of them are truly bad. There were 100 bad trades in total. Precision and recall?",
+          "source": "Classic",
+          "move": "Precision divides by flags; recall divides by real cases.",
+          "walkthrough": "Precision = 40 ÷ 50. Recall = 40 ÷ 100.",
+          "answer": "80% and 40%"
+        },
+        {
+          "question": "A logistic model gives a log-odds score of ln 3. What probability is that?",
+          "source": "Logistic regression",
+          "move": "Odds = e^score; p = odds ÷ (1 + odds).",
+          "walkthrough": "Odds = 3, so p = 3 ÷ 4.",
+          "answer": "0.75"
+        },
+        {
+          "question": "Your model’s test AUC is 0.50. What does that tell you?",
+          "source": "Model evaluation",
+          "move": "Think of AUC as a ranking score.",
+          "walkthrough": "A random positive is no more likely to score above a random negative than a coin flip, so the model has no ranking skill on new data.",
+          "answer": "No better than random"
+        }
+      ],
+      "practice": "An Introduction to Statistical Learning, chapter 4 (free PDF); Google’s free Machine Learning Crash Course"
+    },
+    {
       "id": "features-and-combining-signals",
       "track": "research",
       "title": "Features and combining signals",
@@ -1427,6 +1561,75 @@
         }
       ],
       "practice": "ISLR (linear models and regularisation); OpenQuant study guide"
+    },
+    {
+      "id": "reinforcement-learning",
+      "track": "research",
+      "title": "Reinforcement learning basics",
+      "tagline": "Learning by trial, error and reward",
+      "short": "Reinforcement learning",
+      "plain": "In reinforcement learning an agent sees a state, takes an action and gets a reward, then learns which actions pay off over time. The Bellman equation says a state’s value is the reward now plus the discounted value of where you land. Q-learning learns the value of each state-action pair from experience, without a model of the world. The agent has to balance exploring new actions against exploiting the best one it knows. In trading it is hard to get right: market data is noisy, rewards are delayed and backtests are easy to fool.",
+      "example": "A trading agent’s state is a few binned indicators, its actions are buy, sell or hold, and its reward is the next day’s return minus trading costs. Over many simulated days it learns which action suits each state.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Reinforcement_learning"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Q-learning"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bellman_equation"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Policy",
+          "def": "the action chosen in each state"
+        },
+        {
+          "term": "Reward",
+          "def": "the score the environment hands back"
+        },
+        {
+          "term": "Discount factor (γ)",
+          "def": "how much future rewards count, 0 to 1"
+        },
+        {
+          "term": "Q-value",
+          "def": "expected long-run reward of an action in a state"
+        },
+        {
+          "term": "Exploration vs exploitation",
+          "def": "try something new or use the best known action"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Q(s, a) = 1, the reward is 2, γ = 0.5, the best Q in the next state is 4 and the learning rate is 0.5. What is the updated Q?",
+          "source": "Q-learning update",
+          "move": "Q ← Q + α [r + γ · max Q′ − Q].",
+          "walkthrough": "Target = 2 + 0.5 × 4 = 4. Q = 1 + 0.5 × (4 − 1) = 2.5.",
+          "answer": "2.5"
+        },
+        {
+          "question": "You earn a reward of 1 every step forever, with γ = 0.9. What is the value of the state?",
+          "source": "Discounting",
+          "move": "A geometric series: 1 + γ + γ² + … = 1 ÷ (1 − γ).",
+          "walkthrough": "1 ÷ 0.1.",
+          "answer": "10"
+        },
+        {
+          "question": "Why add random actions (ε-greedy) if you already know a good action?",
+          "source": "Exploration",
+          "move": "Ask how the agent could ever find something better.",
+          "walkthrough": "Without exploring, the agent never tries actions that look bad early on, so it can lock into a mediocre habit. A little randomness keeps learning going.",
+          "answer": "So it can find better actions"
+        }
+      ],
+      "practice": "David Silver’s RL course (UCL, free lectures); Sutton & Barto, Reinforcement Learning (free PDF)"
     },
     {
       "id": "order-books",
