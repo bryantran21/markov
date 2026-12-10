@@ -61,7 +61,7 @@ const ICONS: Record<SectionId, ReactNode> = {
 }
 
 const PAGE_TITLES: Record<PageId, string> = {
-  home: `${SITE_NAME} — learn finance & quant, then drill it`,
+  home: SITE_NAME,
   learn: `Roadmap · ${SITE_NAME}`,
   terms: `Key terms · ${SITE_NAME}`,
   resources: `Free resources · ${SITE_NAME}`,
