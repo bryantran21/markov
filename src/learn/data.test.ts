@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { branchesOf, findStop, glossary, glossaryLetter, PATHWAYS, search, stopNumber, visibleStops } from './data'
+import {
+  allTerms,
+  branchesOf,
+  doneIn,
+  filterTerms,
+  findStop,
+  glossary,
+  glossaryLetter,
+  nextStop,
+  PATHWAYS,
+  progressKey,
+  SIDE_LINES,
+  STUDY_ROUTE,
+  stopNumber,
+  visibleStops,
+} from './data'
 import { DRILL_IDS } from '../tabs'
 
 const LINE_COLORS = ['ink', 'red', 'blue', 'green', 'amber', 'violet']
@@ -21,6 +36,9 @@ describe.each(PATHWAYS.map((p) => [p.id, p] as const))('pathway %s', (_, p) => {
       expect(s.plain.length, s.id).toBeGreaterThan(20)
       expect(s.terms.length, s.id).toBeGreaterThan(0)
       expect(s.moments.length, s.id).toBeGreaterThan(0)
+      expect(s.example.length, s.id).toBeGreaterThan(40)
+      expect(s.links.length, s.id).toBeGreaterThan(0)
+      for (const l of s.links) expect(l.url, s.id).toMatch(/^https:\/\/[\w.-]+\//)
       for (const m of s.moments) {
         for (const f of ['question', 'source', 'move', 'walkthrough', 'answer'] as const) {
           expect(m[f].trim().length, `${s.id}: ${f}`).toBeGreaterThan(0)
@@ -74,15 +92,6 @@ describe('quant pathway helpers', () => {
     expect(new Set(letters).size).toBe(letters.length)
     expect(letters[0]).toBe('#')
   })
-
-  it('search ranks title/term hits first and needs every word', () => {
-    const r = search('kelly')
-    expect(r.stops[0].stop.id).toBe('bet-sizing-and-kelly')
-    expect(r.terms.some((t) => t.term === 'Kelly fraction')).toBe(true)
-    expect(search('market making').stops.map((h) => h.stop.id)).toContain('making-a-market')
-    expect(search('zzzz nothing').stops).toHaveLength(0)
-    expect(search('   ').terms).toHaveLength(0)
-  })
 })
 
 describe('all pathways', () => {
@@ -92,19 +101,43 @@ describe('all pathways', () => {
     expect(new Set(PATHWAYS.map((p) => p.id)).size).toBe(PATHWAYS.length)
   })
 
+  it('the study route and side lines name every pathway exactly once', () => {
+    const named = [...STUDY_ROUTE, ...SIDE_LINES]
+    expect(new Set(named).size).toBe(named.length)
+    expect([...named].sort()).toEqual(PATHWAYS.map((p) => p.id).sort())
+  })
+
+  it('every pathway has a card tagline and a level', () => {
+    for (const p of PATHWAYS) {
+      expect(p.tagline.length, p.id).toBeGreaterThan(10)
+      expect(['Beginner', 'Intermediate', 'Advanced']).toContain(p.level)
+    }
+  })
+
+  it('nextStop walks stops in order and doneIn counts ticks', () => {
+    const p = PATHWAYS[0]
+    expect(nextStop(p, {})).toBe(p.stops[0])
+    const done = { [progressKey(p.id, p.stops[0].id)]: true, 'other:x': true }
+    expect(nextStop(p, done)).toBe(p.stops[1])
+    expect(doneIn(p, done)).toBe(1)
+    const all = Object.fromEntries(p.stops.map((s) => [progressKey(p.id, s.id), true]))
+    expect(nextStop(p, all)).toBeNull()
+  })
+
   it('findStop resolves a stop to its pathway', () => {
     expect(findStop('dcf')?.pathway.id).toBe('company')
     expect(findStop('yield-curve')?.pathway.id).toBe('macro')
     expect(findStop('nope')).toBeNull()
   })
 
-  it('search spans pathways: one query finds topics in several', () => {
-    const r = search('inflation')
-    const pathways = new Set(r.stops.map((h) => h.pathway.id))
-    expect(pathways.has('money')).toBe(true)
-    expect(pathways.has('macro')).toBe(true)
-    expect(search('basis point').terms.map((t) => t.pathwayId)).toEqual(
+  it('allTerms merges every pathway A–Z and filterTerms needs every word', () => {
+    const all = allTerms()
+    expect(all).toHaveLength(PATHWAYS.reduce((n, p) => n + glossary(p).length, 0))
+    expect(filterTerms(all, 'basis point').map((t) => t.pathwayId)).toEqual(
       expect.arrayContaining(['markets', 'macro']),
     )
+    expect(filterTerms(all, 'kelly').some((t) => t.term === 'Kelly fraction')).toBe(true)
+    expect(filterTerms(all, 'zzzz nothing')).toHaveLength(0)
+    expect(filterTerms(all, '   ')).toBe(all)
   })
 })

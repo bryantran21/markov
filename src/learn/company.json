@@ -1,6 +1,8 @@
 {
   "id": "company",
   "title": "Reading a company",
+  "tagline": "Financial statements, ratios and valuation",
+  "level": "Intermediate",
   "blurb": "How to read a company's numbers and judge what it's worth. Five stops on the three financial statements, then two lines: ratios that diagnose a business, and valuation.",
   "trunk": "core",
   "tracks": {
@@ -16,6 +18,11 @@
       "tagline": "Did it make a profit?",
       "short": "Income",
       "plain": "The income statement shows revenue over a period and subtracts costs in layers: cost of goods sold gives gross profit, operating expenses give operating income, then interest and tax give net income. Read it top to bottom to see where the money goes.",
+      "example": "A café sells $500,000 of coffee and pays $200,000 for beans and cups (gross profit $300,000). Staff and rent cost $250,000 (operating income $50,000). After interest and tax, net income is $35,000.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Income_statement" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/i/incomestatement.asp" }
+      ],
       "terms": [
         { "term": "Revenue", "def": "sales, the 'top line'" },
         { "term": "Gross profit", "def": "revenue − cost of goods sold" },
@@ -40,6 +47,11 @@
       "tagline": "What it owns and what it owes",
       "short": "Balance",
       "plain": "The balance sheet is a snapshot on one date: assets (what the company owns) equal liabilities (what it owes) plus shareholders' equity (what's left for the owners). It always balances, because every asset was paid for either by borrowing or by owners.",
+      "example": "The café owns $150,000 of equipment and cash (assets) and owes $90,000 on a loan (liabilities), so the owners’ equity is $60,000. Assets always equal liabilities plus equity.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Balance_sheet" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/b/balancesheet.asp" }
+      ],
       "terms": [
         { "term": "Assets", "def": "what the company owns" },
         { "term": "Liabilities", "def": "what it owes" },
@@ -71,6 +83,11 @@
       "tagline": "Where the cash actually went",
       "short": "Cash flow",
       "plain": "The cash flow statement tracks real cash in three buckets: operating (running the business), investing (buying equipment or other companies) and financing (borrowing, repaying, dividends, buybacks). Free cash flow, operating cash flow minus capital spending, is the cash the business produces for its owners.",
+      "example": "The café’s day-to-day business brought in $70,000 of cash, and it spent $30,000 on a new espresso machine (capex). Free cash flow is $40,000.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cash_flow_statement" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/c/cashflowstatement.asp" }
+      ],
       "terms": [
         { "term": "Operating cash flow", "def": "cash from the core business" },
         { "term": "Capex", "def": "spending on long-lived assets" },
@@ -94,6 +111,11 @@
       "tagline": "One story told three ways",
       "short": "Links",
       "plain": "Net income from the income statement starts the cash flow statement and adds to retained earnings in equity on the balance sheet. The cash flow statement explains how the cash balance changed between two balance sheets. Follow one number through all three and the statements click.",
+      "example": "The café earns $35,000 of net income and pays out $10,000 in dividends. Retained earnings on the balance sheet rise by $25,000, and the cash flow statement explains how the cash balance moved.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Financial_statement" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/f/financial-statements.asp" }
+      ],
       "terms": [
         { "term": "Retained earnings", "def": "past profits kept in the business" },
         { "term": "Depreciation", "def": "spreading an asset's cost over its life" },
@@ -124,6 +146,11 @@
       "tagline": "Profitable companies still run out of cash",
       "short": "Profit vs cash",
       "plain": "Accounting profit counts a sale when it's made, not when the cash arrives. A fast-growing company selling on credit can report profits while running out of cash, because customers haven't paid yet and inventory has to be bought first. Watch receivables and inventory, not just net income.",
+      "example": "A firm sells $100,000 of goods on 60-day credit. The sale shows up as revenue now, but no cash arrives for two months. It can be profitable on paper and still run out of cash.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Accrual" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/a/accrualaccounting.asp" }
+      ],
       "terms": [
         { "term": "Accrual accounting", "def": "record sales when made, not when paid" },
         { "term": "Accounts receivable", "def": "money customers owe" },
@@ -146,6 +173,11 @@
       "title": "Margins",
       "tagline": "How much of each sale it keeps",
       "plain": "Margins divide profit by revenue. Gross margin shows pricing power over direct costs, operating margin shows how efficiently the whole business runs, and net margin is what's left after everything. Compare margins within an industry: a supermarket and a software firm look nothing alike.",
+      "example": "Two shops each sell $1 million. One keeps $100,000 as profit (a 10% net margin), the other $20,000 (2%). The first can survive a bad year far more easily.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Profit_margin" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/p/profitmargin.asp" }
+      ],
       "terms": [
         { "term": "Gross margin", "def": "gross profit ÷ revenue" },
         { "term": "Operating margin", "def": "operating income ÷ revenue" },
@@ -175,6 +207,11 @@
       "title": "ROE and ROA",
       "tagline": "How well it uses money",
       "plain": "Return on equity (ROE) is net income ÷ shareholders' equity: profit per dollar the owners put in. Return on assets (ROA) is net income ÷ total assets. Debt can push ROE up without the business getting any better, so read ROE alongside leverage.",
+      "example": "A bank earns $10 million on $1 billion of assets (ROA 1%), funded with $100 million of equity (ROE 10%). Borrowing turned a thin 1% into a 10% return for the owners.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Return_on_equity" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/r/returnonequity.asp" }
+      ],
       "terms": [
         { "term": "ROE", "def": "net income ÷ equity" },
         { "term": "ROA", "def": "net income ÷ assets" },
@@ -204,6 +241,11 @@
       "title": "Debt and liquidity",
       "tagline": "Can it pay its bills?",
       "plain": "Leverage ratios show how much a company relies on debt; liquidity ratios show whether it can pay bills due soon. Interest coverage (operating income ÷ interest) shows how comfortably profits cover interest. A good business can still fail if debt comes due when cash is short.",
+      "example": "A firm makes $50 million of operating income and pays $10 million of interest: interest coverage of 5×. If profit halves it can still pay; at 1.5× it would be in trouble.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Debt-to-equity_ratio" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/i/interestcoverageratio.asp" }
+      ],
       "terms": [
         { "term": "Debt-to-equity", "def": "debt ÷ equity" },
         { "term": "Current ratio", "def": "current assets ÷ current liabilities" },
@@ -233,6 +275,11 @@
       "title": "Working capital efficiency",
       "tagline": "How fast the cash goes round",
       "plain": "Efficiency ratios measure how quickly a company turns stock and invoices back into cash. Days sales outstanding (DSO) is how long customers take to pay; days inventory is how long goods sit on the shelf. Longer means more cash tied up.",
+      "example": "A shop holds stock for 60 days, gets paid 30 days after each sale, and pays its suppliers after 45 days. Its cash is tied up for 60 + 30 − 45 = 45 days.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Cash_conversion_cycle" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/c/cashconversioncycle.asp" }
+      ],
       "terms": [
         { "term": "DSO", "def": "receivables ÷ revenue × 365" },
         { "term": "Inventory turnover", "def": "cost of goods sold ÷ inventory" },
@@ -262,6 +309,11 @@
       "title": "Time value of money",
       "tagline": "A dollar today beats a dollar later",
       "plain": "Money now is worth more than the same amount later, because it could be invested in the meantime. Present value discounts a future amount: PV = future value ÷ (1 + r)ⁿ. Every valuation method is a version of this one idea.",
+      "example": "$100 today or $100 in a year? Today: at 5% you could turn it into $105. So $100 a year from now is worth only about $95.24 today.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Time_value_of_money" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/t/timevalueofmoney.asp" }
+      ],
       "terms": [
         { "term": "Present value", "def": "today's worth of future cash" },
         { "term": "Discount rate", "def": "return required for waiting" },
@@ -291,6 +343,11 @@
       "title": "Enterprise value vs equity value",
       "tagline": "The price of the whole business",
       "plain": "Market cap is the price of the shares. Enterprise value (EV) is the price of the whole business: market cap plus debt minus cash, because a buyer takes on the debt and gets the cash. Pair EV with measures that belong to all investors (like EBITDA) and market cap with measures that belong to shareholders (like net income).",
+      "example": "A company’s shares are worth $80 million in total. It has $30 million of debt and $10 million of cash. Buying the whole business costs about $80 + $30 − $10 = $100 million: its enterprise value.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Enterprise_value" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/e/enterprisevalue.asp" }
+      ],
       "terms": [
         { "term": "Enterprise value", "def": "market cap + debt − cash" },
         { "term": "Equity value", "def": "market cap" },
@@ -321,6 +378,11 @@
       "title": "Valuation multiples",
       "tagline": "Pricing by comparison",
       "plain": "A multiple compares price to a measure of the business: P/E = share price ÷ earnings per share; EV/EBITDA = enterprise value ÷ EBITDA. Comparing a company's multiples with similar companies gives a quick valuation, but a 'cheap' multiple can mean the market expects decline.",
+      "example": "Similar software companies trade at 10× EBITDA. A rival with $20 million of EBITDA might then be worth about $200 million in enterprise value.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Valuation_using_multiples" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/e/ev-ebitda.asp" }
+      ],
       "terms": [
         { "term": "P/E", "def": "price ÷ earnings per share" },
         { "term": "EV/EBITDA", "def": "enterprise value ÷ EBITDA" },
@@ -351,6 +413,11 @@
       "title": "Discounted cash flow (DCF)",
       "tagline": "What its future cash is worth today",
       "plain": "A DCF forecasts the free cash flow a business will produce and discounts it back to today. Beyond the forecast, a terminal value captures everything after, often next year's cash flow ÷ (r − g). The answer is very sensitive to the discount rate and growth, so treat it as a range.",
+      "example": "A business will pay you $10 a year forever and you want an 8% return. It is worth $10 ÷ 0.08 = $125 to you today. A DCF does the same thing year by year for messier cash flows.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Discounted_cash_flow" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/d/dcf.asp" }
+      ],
       "terms": [
         { "term": "Terminal value", "def": "value of everything after the forecast" },
         { "term": "WACC", "def": "blended required return on debt and equity" },

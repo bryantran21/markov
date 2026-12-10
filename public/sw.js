@@ -1,5 +1,5 @@
 /*
- * QuantDrill service worker — makes the installed app open instantly and work offline.
+ * Markov service worker — makes the installed app open instantly and work offline.
  *
  * - Page loads: network first, so a new deploy appears on the next launch; falls back
  *   to the cached app shell when offline.
@@ -14,7 +14,7 @@
  * Bump VERSION only when this file's caching logic changes.
  */
 const VERSION = 'v1'
-const CACHE = `quantdrill-${VERSION}`
+const CACHE = `markov-${VERSION}`
 const SHELL = new URL('./', self.registration.scope).href
 
 self.addEventListener('install', (event) => {
@@ -31,7 +31,8 @@ self.addEventListener('activate', (event) => {
     (async () => {
       const keys = await caches.keys()
       await Promise.all(
-        keys.filter((k) => k.startsWith('quantdrill-') && k !== CACHE).map((k) => caches.delete(k)),
+        // quantdrill- caches are from before the rename
+        keys.filter((k) => (k.startsWith('markov-') || k.startsWith('quantdrill-')) && k !== CACHE).map((k) => caches.delete(k)),
       )
       await self.clients.claim()
     })(),

@@ -1,4 +1,5 @@
 import type { DrillId } from '../tabs'
+import type { FirmTypeId } from './firmTypes'
 
 /**
  * Firm → drill mapping for the "Prep by firm" directory.
@@ -11,6 +12,10 @@ import type { DrillId } from '../tabs'
 export interface Firm {
   id: string
   name: string
+  /** Kind of firm (see firmTypes.ts); some firms are more than one. */
+  types: FirmTypeId[]
+  /** Names this firm goes by in the firm-types lists, when not exactly `name`. */
+  listedAs?: string[]
   /** 1-3 character monogram shown in the card icon. */
   mono: string
   /** Icon colour hue (0-360); spread with the golden angle so neighbours differ. */
@@ -37,6 +42,7 @@ export const FIRMS: Firm[] = [
   {
     id: 'optiver',
     name: 'Optiver',
+    types: ['market-maker'],
     mono: 'O',
     hue: 250,
     logo: { file: 'optiver.png', fit: 'mark' },
@@ -48,6 +54,7 @@ export const FIRMS: Firm[] = [
   {
     id: 'jane-street',
     name: 'Jane Street',
+    types: ['market-maker'],
     mono: 'JS',
     hue: 28,
     logo: { file: 'jane-street.svg', fit: 'tile' },
@@ -59,6 +66,8 @@ export const FIRMS: Firm[] = [
   {
     id: 'citadel',
     name: 'Citadel / Citadel Securities',
+    types: ['multi-manager', 'market-maker'],
+    listedAs: ['Citadel', 'Citadel Securities'],
     mono: 'C',
     hue: 165,
     logo: { file: 'citadel.png', fit: 'tile' },
@@ -69,6 +78,7 @@ export const FIRMS: Firm[] = [
   {
     id: 'two-sigma',
     name: 'Two Sigma',
+    types: ['systematic'],
     mono: '2σ',
     hue: 303,
     logo: { file: 'two-sigma.png', fit: 'mark' },
@@ -79,6 +89,7 @@ export const FIRMS: Firm[] = [
   {
     id: 'hrt',
     name: 'Hudson River Trading',
+    types: ['hft'],
     mono: 'HRT',
     hue: 80,
     logo: { file: 'hrt.png', fit: 'tile' },
@@ -89,6 +100,7 @@ export const FIRMS: Firm[] = [
   {
     id: 'jump',
     name: 'Jump Trading',
+    types: ['hft'],
     mono: 'J',
     hue: 218,
     logo: { file: 'jump.png', fit: 'tile' },
@@ -99,6 +111,7 @@ export const FIRMS: Firm[] = [
   {
     id: 'de-shaw',
     name: 'D. E. Shaw',
+    types: ['systematic'],
     mono: 'DE',
     hue: 355,
     focus: 'Quantitative aptitude: probability, sequences, and mental math.',
@@ -108,6 +121,8 @@ export const FIRMS: Firm[] = [
   {
     id: 'sig',
     name: 'SIG',
+    types: ['market-maker'],
+    listedAs: ['Susquehanna (SIG)'],
     mono: 'SIG',
     hue: 133,
     logo: { file: 'sig.png', fit: 'tile' },
@@ -118,6 +133,8 @@ export const FIRMS: Firm[] = [
   {
     id: 'imc',
     name: 'IMC',
+    types: ['market-maker'],
+    listedAs: ['IMC Trading'],
     mono: 'IMC',
     hue: 270,
     logo: { file: 'imc.png', fit: 'mark' },
@@ -127,6 +144,7 @@ export const FIRMS: Firm[] = [
   {
     id: 'akuna',
     name: 'Akuna Capital',
+    types: ['market-maker'],
     mono: 'A',
     hue: 48,
     logo: { file: 'akuna.png', fit: 'tile' },
@@ -137,6 +155,8 @@ export const FIRMS: Firm[] = [
   {
     id: 'virtu',
     name: 'Virtu',
+    types: ['hft'],
+    listedAs: ['Virtu Financial'],
     mono: 'V',
     hue: 185,
     logo: { file: 'virtu.png', fit: 'mark' },

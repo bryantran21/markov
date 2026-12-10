@@ -1,12 +1,14 @@
 {
   "id": "quant",
-  "title": "Quant interview pathway",
+  "title": "Quant interviews",
+  "tagline": "Probability, market making and code for trading interviews",
+  "level": "Advanced",
   "blurb": "One line of shared foundations, then three branches: trader, researcher, developer. Every stop explains one idea in plain words, then walks through classic interview questions as worked examples. Read the move, see the answer, then drill it.",
   "trunk": "base",
   "tracks": {
     "base": {
       "name": "Foundations",
-      "blurb": "Everyone starts here. These eight stops are most of every quant interview.",
+      "blurb": "Everyone starts here. These nine stops are most of every quant interview.",
       "color": "ink"
     },
     "trader": {
@@ -32,6 +34,17 @@
       "title": "Expected value",
       "tagline": "The trader's unit of thought",
       "plain": "Expected value (EV) is the long-run average: each outcome times its probability, added up. Almost every quant question is secretly \"what is this worth on average?\" The superpower: EV of a sum is the sum of EVs, even when the pieces depend on each other (linearity).",
+      "example": "A game pays $10 if a coin lands heads and nothing on tails. Its expected value is 0.5 × $10 = $5, so paying $4 to play is a good bet on average.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Expected_value"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/e/expectedreturn.asp"
+        }
+      ],
       "terms": [
         {
           "term": "EV",
@@ -78,6 +91,17 @@
       "title": "Conditional probability and Bayes",
       "tagline": "Updating on what you learn",
       "plain": "\"Given that\" means: throw away every world where the given thing did not happen, then re-measure inside what is left. Bayes is the same idea written as a formula. The classic trap is forgetting how rare something was to begin with (the base rate).",
+      "example": "1% of people have a disease. A test catches 90% of cases but also flags 9% of healthy people. A positive result means only about a 9% chance you’re sick, because healthy people vastly outnumber sick ones.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/b/bayes-theorem.asp"
+        }
+      ],
       "terms": [
         {
           "term": "P(A|B)",
@@ -124,6 +148,13 @@
       "title": "Counting",
       "tagline": "Combinatorics under every probability",
       "plain": "Probability with equally likely outcomes is just good ÷ total, so you need to count. Two tools cover most of it: \"choose\" counts unordered picks, C(n,k) = n! ÷ (k!(n−k)!), and \"fix the first, condition the rest\" avoids double counting.",
+      "example": "How many 3-person teams can you pick from 10 people? C(10,3) = (10 × 9 × 8) ÷ (3 × 2 × 1) = 120.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Combination"
+        }
+      ],
       "terms": [
         {
           "term": "C(n,k)",
@@ -170,6 +201,13 @@
       "title": "Symmetry and continuous puzzles",
       "tagline": "The fastest shortcut in the room",
       "plain": "When nothing distinguishes two outcomes, they are equally likely. Spotting that saves pages of algebra. For uniform random points, a handy fact: n random points on [0,1] split it into n+1 pieces of equal expected length.",
+      "example": "Drop two random points on a 1-metre stick. By symmetry each of the three pieces has the same expected length: one-third of a metre.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Order_statistic"
+        }
+      ],
       "terms": [
         {
           "term": "Uniform",
@@ -216,6 +254,13 @@
       "title": "States and recursion",
       "tagline": "Markov chains without the jargon",
       "plain": "When a game has memory of \"where you are\", write one equation per situation: value here = 1 step + average of values where you could go next. Solve the small system. That is all a Markov chain question asks.",
+      "example": "Flip a coin until it lands heads. Call the expected number of flips E: you flip once, and half the time you’re back where you started, so E = 1 + E/2, giving E = 2.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Markov_chain"
+        }
+      ],
       "terms": [
         {
           "term": "State",
@@ -255,6 +300,13 @@
       "title": "Mental math and estimation",
       "tagline": "Speed is a filter, not a skill test",
       "plain": "Trading firms screen with timed arithmetic (Optiver and Akuna's \"80 in 8\" style). It is pure practice: split numbers into friendly parts, know a few fractions cold, and for estimates break the unknown into pieces you can guess.",
+      "example": "48 × 25: halve one side and double the other to get 24 × 50 = 1,200. Fermi estimates work the same way: split a big unknown into small guesses you can multiply.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Fermi_problem"
+        }
+      ],
       "terms": [
         {
           "term": "Zetamac",
@@ -292,7 +344,7 @@
           "answer": "memorise"
         }
       ],
-      "practice": "Zetamac daily; QuantDrill's Arithmetic and Intervals drills",
+      "practice": "Zetamac daily; the Arithmetic and Intervals drills here",
       "short": "Mental math"
     },
     {
@@ -301,6 +353,17 @@
       "title": "Bet sizing and Kelly",
       "tagline": "Having an edge is not enough",
       "plain": "A good bet sized too big still ruins you. Kelly says: with even-money odds and win chance p, bet (p − q) of your bankroll, where q = 1 − p. More generally f = (bp − q) ÷ b for odds of b-to-1. It maximises long-run growth.",
+      "example": "A coin lands heads 60% of the time and pays even money. Kelly says bet 2 × 0.6 − 1 = 20% of your bankroll each flip: big enough to grow fast, small enough that a losing streak can’t wipe you out.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kelly_criterion"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/k/kellycriterion.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Edge",
@@ -340,6 +403,17 @@
       "title": "Variance, √n and the bell curve",
       "tagline": "How noisy is the answer?",
       "plain": "Variance measures spread. Independent variances add, so the spread of a sum grows like √n, not n. The Central Limit Theorem says sums of many small things look bell-shaped, which lets you judge \"is this surprising?\" in your head.",
+      "example": "Flip 100 fair coins. You expect 50 heads with a standard deviation of 5, so about 95% of the time you get between 40 and 60.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Central_limit_theorem"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/c/central_limit_theorem.asp"
+        }
+      ],
       "terms": [
         {
           "term": "SD",
@@ -374,11 +448,72 @@
       "short": "Variance"
     },
     {
+      "id": "brainteasers-and-logic",
+      "track": "base",
+      "title": "Brainteasers and logic",
+      "tagline": "Clever tricks, worked out loud",
+      "short": "Brainteasers",
+      "plain": "Many interviews include a puzzle with a neat trick: an invariant, working backwards, pairing things up, or the pigeonhole principle. The interviewer cares more about how you think than the answer, so talk through small cases, look for a quantity that never changes, and test the extremes. Most puzzles crack once you try n = 1, 2, 3 and spot the pattern.",
+      "example": "100 lockers, 100 students; student k toggles every kth locker. Locker n gets toggled once per divisor, and only perfect squares have an odd number of divisors, so lockers 1, 4, 9, …, 100 end open.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pigeonhole_principle"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Invariant",
+          "def": "a quantity that never changes as moves are made"
+        },
+        {
+          "term": "Pigeonhole principle",
+          "def": "n + 1 items in n boxes means one box holds two"
+        },
+        {
+          "term": "Work backwards",
+          "def": "solve from the end state"
+        },
+        {
+          "term": "Small cases",
+          "def": "try n = 1, 2, 3 to see the pattern"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Black and white socks in a dark drawer. How many must you pull to guarantee a matching pair?",
+          "source": "Classic",
+          "move": "Pigeonhole: two colours are two boxes.",
+          "walkthrough": "Two socks could differ; the third must match one of them.",
+          "answer": "3"
+        },
+        {
+          "question": "Players alternately take 1 to 3 coins from a pile of 21; whoever takes the last coin wins. Go first or second?",
+          "source": "Classic",
+          "move": "Work backwards: leave a multiple of 4.",
+          "walkthrough": "If your opponent faces a multiple of 4, answer their k with 4 − k. 21 is not a multiple of 4, so go first, take 1 to leave 20, and keep restoring multiples of 4.",
+          "answer": "Go first and take 1"
+        }
+      ],
+      "practice": "Brainstellar; Jane Street puzzle archive"
+    },
+    {
       "id": "making-a-market",
       "track": "trader",
       "title": "Making a market",
       "tagline": "The round that decides trader loops",
       "plain": "You quote a bid (price you buy at) and an ask (price you sell at) around your fair value. The gap is the spread, and it should be as wide as your uncertainty. Too wide and nobody trades; too narrow and you get picked off.",
+      "example": "Asked for a market on the sum of two dice, you might quote 6.5 bid, 7.5 ask: you’ll buy at 6.5 or sell at 7.5, earning the spread around the fair value of 7.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Market_maker"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/m/marketmaker.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Bid / ask",
@@ -424,6 +559,17 @@
       "title": "Adverse selection and updating",
       "tagline": "Why did they trade with me?",
       "plain": "Every trade against you is information. If someone keeps buying from you, they probably think your price is low. Move, but gradually: one trade is one data point. Not trading is also a signal that your range is about right.",
+      "example": "You quote 6.5 / 7.5 on two dice and someone buys at 7.5 instantly. Maybe they’ve seen one die. Raise your quote: their trade is information.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Adverse_selection"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/a/adverseselection.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Adverse selection",
@@ -462,6 +608,13 @@
       "title": "Inventory and skew",
       "tagline": "Get flat without giving it away",
       "plain": "Holding a big position is risk you are not paid for. When you are long, lower both your bid and ask a bit so people are more likely to buy from you and less likely to sell to you. That nudge is called skewing.",
+      "example": "You’ve bought 10 contracts and don’t want more. Shift both prices down (say 6.3 / 7.3) so sellers like you less and buyers more, nudging your position back towards flat.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bid%E2%80%93ask_spread"
+        }
+      ],
       "terms": [
         {
           "term": "Position",
@@ -492,7 +645,7 @@
           "answer": "−0.5"
         }
       ],
-      "practice": "QuantDrill orderbook drill; QuantVault free trading-game tutorials"
+      "practice": "the Orderbooks drill here; QuantVault free trading-game tutorials"
     },
     {
       "id": "options-intuition",
@@ -500,6 +653,17 @@
       "title": "Options intuition",
       "tagline": "Payoffs, parity and the Greeks",
       "plain": "A call pays max(S − K, 0); a put pays max(K − S, 0). You do not need Black-Scholes in your head, just a few anchors: put-call parity (C − P = S − K·e^(−rT)), an at-the-money call is worth about 0.4·σ·S·√T, and the Greeks say how the price moves.",
+      "example": "A call has a delta of 0.5: if the stock rises $1, the option gains about $0.50. As the stock keeps rising, delta grows towards 1; that change in delta is gamma.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Greeks_(finance)"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/g/greeks.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Delta",
@@ -544,11 +708,130 @@
       "practice": "MIT OCW 18.S096 options lectures; PuzzledQuant free tier (Options)"
     },
     {
+      "id": "game-theory-and-auctions",
+      "track": "trader",
+      "title": "Game theory and auctions",
+      "tagline": "Deciding while others decide too",
+      "short": "Game theory",
+      "plain": "When your best move depends on what others do, think in equilibria: a Nash equilibrium is where nobody gains by changing their strategy alone. Auctions are the trading version. In a sealed first-price auction you bid below your value, and when an item is worth the same to everyone, winning means you were the most optimistic bidder: the winner’s curse.",
+      "example": "Ten traders bid on a jar of coins worth $50. Their guesses average about $50, but the highest guess wins, maybe $70, so the winner overpays. That is the winner’s curse.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Game_theory"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/w/winnerscurse.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Nash equilibrium",
+          "def": "no player gains by changing strategy alone"
+        },
+        {
+          "term": "Dominant strategy",
+          "def": "best no matter what others do"
+        },
+        {
+          "term": "Winner’s curse",
+          "def": "winning a common-value auction is bad news about your estimate"
+        },
+        {
+          "term": "Second-price auction",
+          "def": "the highest bidder wins but pays the second-highest bid"
+        }
+      ],
+      "moments": [
+        {
+          "question": "In a second-price sealed-bid auction, what should you bid?",
+          "source": "Classic",
+          "move": "Bidding your true value is a dominant strategy.",
+          "walkthrough": "Your bid only decides whether you win, not what you pay. Bidding above your value risks winning at a loss; bidding below risks losing a profitable win.",
+          "answer": "Exactly your value"
+        },
+        {
+          "question": "Everyone picks a number from 0 to 100; closest to two-thirds of the average wins. What do you pick?",
+          "source": "Classic (beauty contest)",
+          "move": "Iterate: what if everyone thinks one step further?",
+          "walkthrough": "No rational pick exceeds 67, then 44, and so on down to an equilibrium of 0. Real players stop after a step or two, so winning picks often land around 20 to 30.",
+          "answer": "0 in theory; about 20–30 against real people"
+        }
+      ],
+      "practice": "Yale Open Courses: Game Theory (ECON 159); MIT OCW 14.12"
+    },
+    {
+      "id": "risk-limits-and-var",
+      "track": "trader",
+      "title": "Risk limits and VaR",
+      "tagline": "How much could we lose on a bad day?",
+      "short": "VaR",
+      "plain": "Value at risk (VaR) is a loss you expect to exceed only rarely: a 1-day 99% VaR of $1 million means a worse day should come about once in 100. It is easy to compute (about 2.33 standard deviations for a normal distribution) but says nothing about how bad the worst days get, so firms also track expected shortfall, stress tests and hard position limits.",
+      "example": "A $10 million portfolio has daily volatility of 1%, or $100,000. Its 1-day 95% VaR is about 1.65 × $100,000 = $165,000: a loss that size or worse roughly one day in 20.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Value_at_risk"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/v/var.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "VaR",
+          "def": "a loss exceeded with only small probability over a period"
+        },
+        {
+          "term": "Expected shortfall",
+          "def": "the average loss on days worse than VaR"
+        },
+        {
+          "term": "Stress test",
+          "def": "revalue the book under an extreme scenario"
+        },
+        {
+          "term": "Position limit",
+          "def": "a hard cap on the risk one trader can hold"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Daily VaR is $1M. Roughly what is the 10-day VaR?",
+          "source": "Classic",
+          "move": "Volatility scales with √time when days are independent.",
+          "walkthrough": "$1M × √10 ≈ $3.2M.",
+          "answer": "≈ $3.2M"
+        },
+        {
+          "question": "Two desks each have VaR of $1M. Is the firm’s VaR $2M?",
+          "source": "Risk manager style",
+          "move": "Risk adds like variances, not like dollars.",
+          "walkthrough": "Only if the desks are perfectly correlated. If uncorrelated it is about √2 × $1M ≈ $1.4M: diversification lowers total VaR.",
+          "answer": "Usually less; ≈ $1.4M if uncorrelated"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 (risk lectures)"
+    },
+    {
       "id": "regression-and-beta",
       "track": "research",
       "title": "Regression and beta",
       "tagline": "The workhorse model",
       "plain": "Regression fits a line: return = α + β·market + noise. Beta is how much the stock moves with the market; alpha is what is left over. In finance a low R² is normal, because most of any return is noise.",
+      "example": "A stock with a beta of 1.5 tends to move 1.5% when the market moves 1%. If the market falls 10%, expect it to fall about 15%, give or take its own news.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Beta_(finance)"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/b/beta.asp"
+        }
+      ],
       "terms": [
         {
           "term": "β",
@@ -591,6 +874,17 @@
       "title": "Signals, Sharpe and breadth",
       "tagline": "How good is a strategy?",
       "plain": "Sharpe = average return ÷ volatility. It scales with √time, so a small daily edge becomes a solid yearly one. The \"fundamental law\" says skill per bet (IC) times √(number of independent bets) gives you your information ratio.",
+      "example": "Strategy A returns 10% a year with 20% volatility (Sharpe 0.5). Strategy B returns 6% with 5% volatility (Sharpe 1.2). B is better: run it at 2× and it makes 12% with only 10% volatility.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sharpe_ratio"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/s/sharperatio.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Sharpe",
@@ -633,6 +927,17 @@
       "title": "Overfitting and honest testing",
       "tagline": "The skill firms actually hire for",
       "plain": "Try enough strategies and one will look brilliant by luck. Guard against it: decide the test before running it, keep data the model never saw, and walk forward through time instead of shuffling.",
+      "example": "Test 100 random trading rules on past data and the best one will look great by luck alone. Run it on data it never saw and it usually falls flat.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Overfitting"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/o/overfitting.asp"
+        }
+      ],
       "terms": [
         {
           "term": "In-sample",
@@ -675,6 +980,17 @@
       "title": "Time series and mean reversion",
       "tagline": "Does today predict tomorrow?",
       "plain": "Prices wander like a random walk, but some spreads snap back. An AR(1) model, xₜ = φ·xₜ₋₁ + noise, captures that: φ near 1 is slow to revert, near 0 is fast. Half-life tells you how long a typical gap takes to close halfway.",
+      "example": "Two oil companies’ shares usually trade at a steady ratio. When the gap widens unusually, a mean-reversion trade bets it will close again.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mean_reversion_(finance)"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/m/meanreversion.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Stationary",
@@ -701,11 +1017,76 @@
       "practice": "OpenQuant study guide; Forecasting: Principles and Practice (free online)"
     },
     {
+      "id": "volatility-models",
+      "track": "research",
+      "title": "Volatility models",
+      "tagline": "Calm and storms come in clusters",
+      "short": "Volatility",
+      "plain": "Returns are hard to predict, but their size is not: volatile days follow volatile days. GARCH models capture this by letting today’s variance depend on yesterday’s squared return and yesterday’s variance. Before modelling a series, check that it is stationary (its behaviour doesn’t drift over time). Prices usually aren’t, which is why we model returns; a unit-root test such as augmented Dickey-Fuller checks formally.",
+      "example": "After a 4% market drop, the next days’ moves tend to be bigger too. A GARCH model raises tomorrow’s volatility forecast, and option prices usually rise with it.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/g/garch.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Volatility clustering",
+          "def": "big moves tend to follow big moves"
+        },
+        {
+          "term": "GARCH(1,1)",
+          "def": "σ²ₜ = ω + α r²ₜ₋₁ + β σ²ₜ₋₁"
+        },
+        {
+          "term": "Unit root",
+          "def": "a random-walk-like series that never reverts"
+        },
+        {
+          "term": "Persistence",
+          "def": "α + β: how slowly a volatility shock fades"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A GARCH(1,1) has α = 0.1, β = 0.85 and ω = 0.000005. What is its long-run variance?",
+          "source": "Classic",
+          "move": "Long-run variance = ω ÷ (1 − α − β).",
+          "walkthrough": "0.000005 ÷ 0.05 = 0.0001, a daily volatility of √0.0001 = 1%.",
+          "answer": "0.0001, or 1% a day"
+        },
+        {
+          "question": "Why regress returns rather than prices on a signal?",
+          "source": "Researcher style",
+          "move": "Check stationarity first.",
+          "walkthrough": "Prices wander like random walks (a unit root), so two unrelated price series often look strongly correlated: a spurious regression. Returns are roughly stationary, so relationships between them mean something.",
+          "answer": "Prices aren’t stationary, so price regressions are spurious"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 (time series and volatility lectures)"
+    },
+    {
       "id": "portfolios-and-diversification",
       "track": "research",
       "title": "Portfolios and diversification",
       "tagline": "Why correlation is the whole game",
       "plain": "Combining assets that do not move together cuts risk without cutting return. With equal weights across N uncorrelated assets, variance falls like 1/N. Correlation puts a floor under it.",
+      "example": "Two assets each have 20% volatility. If they’re uncorrelated, a 50/50 mix has about 14% volatility: the same average return with less risk.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Modern_portfolio_theory"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/m/modernportfoliotheory.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Covariance matrix",
@@ -737,6 +1118,17 @@
       "title": "No-arbitrage pricing",
       "tagline": "Prices from replication, not opinion",
       "plain": "If you can build a portfolio that pays exactly what an option pays, the option must cost the same as that portfolio. This makes the real-world chance of going up irrelevant. Black-Scholes is this idea taken to continuous time.",
+      "example": "A stock costs $100 and a risk-free year earns 5%. A contract to buy it in a year must cost $105. At $108 you could borrow, buy the stock, sell the contract and pocket $3 risk-free.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rational_pricing"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/a/arbitrage.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Replication",
@@ -763,11 +1155,296 @@
       "practice": "MIT OCW 18.S096; OpenQuant study guide (Risk-Neutral Valuation)"
     },
     {
+      "id": "random-walks-and-martingales",
+      "track": "research",
+      "title": "Random walks and martingales",
+      "tagline": "Fair games and where they wander",
+      "short": "Random walks",
+      "plain": "A random walk adds up independent steps: a coin-flip score or, roughly, a log price. After n steps its typical distance from the start is about √n. A martingale is a fair game: the expected future value equals today’s. The optional stopping theorem says you cannot beat a fair game by choosing when to stop (under mild conditions), which cracks many hitting-probability puzzles.",
+      "example": "Flip a coin 100 times, +1 for heads and −1 for tails. You will usually finish within about 10 of zero (√100), even though each path wanders.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Random_walk"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Martingale_(probability_theory)"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Random walk",
+          "def": "a running sum of independent random steps"
+        },
+        {
+          "term": "Martingale",
+          "def": "a process whose expected next value is its current value"
+        },
+        {
+          "term": "Optional stopping",
+          "def": "stopping a fair game at a sensible time keeps it fair"
+        },
+        {
+          "term": "Hitting probability",
+          "def": "the chance of reaching one level before another"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Start with $3 and bet $1 on fair coin flips until you reach $10 or $0. P(reach $10)?",
+          "source": "Classic gambler’s ruin",
+          "move": "Wealth is a martingale, so its expected final value is still $3.",
+          "walkthrough": "If p is the chance of reaching $10, then 10p = 3.",
+          "answer": "0.3"
+        },
+        {
+          "question": "A simple random walk from 0 stops at +a or −b. Expected number of steps?",
+          "source": "Classic",
+          "move": "Sₙ² − n is also a martingale.",
+          "walkthrough": "At the end E[S²] = E[steps]. S² is a² with probability b/(a + b) and b² with probability a/(a + b), so E[S²] = a²b/(a + b) + ab²/(a + b) = ab.",
+          "answer": "ab"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 (stochastic processes); Harvard Stat 110 (Markov chains)"
+    },
+    {
+      "id": "stochastic-calculus-intro",
+      "track": "research",
+      "title": "Brownian motion and Itô",
+      "tagline": "Calculus for things that jiggle",
+      "short": "Stochastic calc",
+      "plain": "Brownian motion is a random walk with infinitely many tiny steps: continuous but jagged everywhere, with variance equal to elapsed time. Ordinary calculus breaks on it because (dW)² does not vanish; it equals dt. Itô’s lemma is the chain rule with that extra term, and it is how you get from \"prices are lognormal\" to the Black-Scholes equation.",
+      "example": "A stock with 20% annual volatility: after a year its log price has moved with SD 20%, after a quarter with SD 10% (√0.25 × 20%). Uncertainty grows with the square root of time.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Wiener_process"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/It%C3%B4%27s_lemma"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Brownian motion",
+          "def": "a continuous random walk; W(t) ~ Normal(0, t)"
+        },
+        {
+          "term": "Itô’s lemma",
+          "def": "the chain rule plus a ½f″ dt term"
+        },
+        {
+          "term": "Geometric Brownian motion",
+          "def": "dS = μS dt + σS dW; the log price is Brownian"
+        },
+        {
+          "term": "Drift",
+          "def": "the predictable part of the motion"
+        }
+      ],
+      "moments": [
+        {
+          "question": "S follows geometric Brownian motion with volatility σ and drift μ. What is the drift of ln S?",
+          "source": "Interview style",
+          "move": "Apply Itô’s lemma to f(S) = ln S.",
+          "walkthrough": "f′ = 1/S and f″ = −1/S², so d(ln S) = (μ − σ²/2) dt + σ dW. The −σ²/2 is the Itô correction.",
+          "answer": "μ − σ²/2"
+        },
+        {
+          "question": "W is a Brownian motion. What are E[W(t)²] and E[W(2)·W(3)]?",
+          "source": "Classic",
+          "move": "Var W(t) = t; only the overlapping part carries covariance.",
+          "walkthrough": "E[W(t)²] = t. Write W(3) = W(2) + (W(3) − W(2)); the second piece is independent of W(2), so E[W(2)W(3)] = E[W(2)²] = 2.",
+          "answer": "t, and 2"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 (Itô calculus lectures)"
+    },
+    {
+      "id": "black-scholes-and-parity",
+      "track": "research",
+      "title": "Black-Scholes and put-call parity",
+      "tagline": "Pricing options without predicting the stock",
+      "short": "Black-Scholes",
+      "plain": "Put-call parity links calls and puts with no model at all: call − put = stock − present value of the strike. Black-Scholes adds assumptions (lognormal prices, constant volatility, continuous hedging) and prices an option by building a hedge that removes risk, so the stock’s expected return drops out entirely. The one input you cannot observe is volatility, so traders quote options in implied volatility.",
+      "example": "A stock is $100, rates are zero, and the 100-strike call costs $8. Parity says the 100-strike put must also cost $8. If it costs $10, sell the put, buy the call and short the stock to lock in $2.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/b/blackscholes.asp"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/p/putcallparity.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Put-call parity",
+          "def": "C − P = S − K·e^(−rT)"
+        },
+        {
+          "term": "Implied volatility",
+          "def": "the volatility that makes Black-Scholes match the market price"
+        },
+        {
+          "term": "Risk-neutral pricing",
+          "def": "price as an average with the stock drifting at the risk-free rate"
+        },
+        {
+          "term": "At-the-money rule",
+          "def": "an ATM option ≈ 0.4 × S × σ × √T"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Stock $100, 1 year, volatility 20%, zero rates. Rough price of the at-the-money call?",
+          "source": "Trader style",
+          "move": "Use C ≈ 0.4 × S × σ × √T.",
+          "walkthrough": "0.4 × 100 × 0.2 × 1 = $8. Black-Scholes gives $7.97.",
+          "answer": "≈ $8"
+        },
+        {
+          "question": "Why does the stock’s expected return not appear in Black-Scholes?",
+          "source": "Interview classic",
+          "move": "Think about the hedge.",
+          "walkthrough": "Holding the option against delta shares makes the combination riskless over each instant. A riskless portfolio must earn the risk-free rate whatever the stock’s drift, so the drift cancels.",
+          "answer": "Because the option can be hedged"
+        }
+      ],
+      "practice": "MIT OCW 18.S096 (Black-Scholes lecture); Options Industry Council"
+    },
+    {
+      "id": "machine-learning-basics",
+      "track": "research",
+      "title": "Machine learning basics",
+      "tagline": "Prediction, and how not to fool yourself",
+      "short": "ML",
+      "plain": "Machine learning fits flexible models to predict an outcome from features. The core tension is bias versus variance: simple models miss patterns, flexible ones memorise noise. You manage it with regularisation (penalising complexity) and cross-validation (scoring on held-out data). In markets, add extreme suspicion: the signal is tiny, the data is noisy, and the patterns change over time.",
+      "example": "Predict house prices from size alone and you are often off (bias). Use 500 features on 1,000 houses and you fit past sales perfectly but predict new ones badly (variance).",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Machine_learning"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bias%E2%80%93variance_tradeoff"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Bias–variance trade-off",
+          "def": "too simple misses signal; too flexible fits noise"
+        },
+        {
+          "term": "Regularisation",
+          "def": "penalise large coefficients (ridge, lasso)"
+        },
+        {
+          "term": "Cross-validation",
+          "def": "train on part, score on the held-out rest, rotate"
+        },
+        {
+          "term": "Feature",
+          "def": "an input variable the model uses"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Training error keeps falling as you add features, but validation error rises. What is happening?",
+          "source": "Classic",
+          "move": "Compare in-sample and out-of-sample error.",
+          "walkthrough": "The model is learning noise specific to the training set. Cut features, regularise, or get more data.",
+          "answer": "Overfitting"
+        },
+        {
+          "question": "Why is random k-fold cross-validation risky on daily returns?",
+          "source": "Researcher style",
+          "move": "Check for leakage across time.",
+          "walkthrough": "Random folds put future days in the training set, and neighbouring days are correlated, so the score is too optimistic. Use walk-forward splits with a gap.",
+          "answer": "Time leakage: use walk-forward splits"
+        }
+      ],
+      "practice": "An Introduction to Statistical Learning (free PDF); Google Machine Learning Crash Course"
+    },
+    {
+      "id": "features-and-combining-signals",
+      "track": "research",
+      "title": "Features and combining signals",
+      "tagline": "Turning raw data into a forecast",
+      "short": "Features",
+      "plain": "Raw market data rarely predicts anything directly, so researchers build features: returns over different windows, volatility, volume against its normal level, order-book imbalance. Each weak signal is put on a common scale (often a z-score) and combined, frequently with a simple weighted average or regression, because many weak, uncorrelated signals add up to a stronger one. Comparing many stocks at once (cross-sectional) usually beats timing a single asset.",
+      "example": "Order-book imbalance: bids near the top total 900 shares and asks 300, so imbalance = (900 − 300) ÷ 1,200 = 0.5. A positive value hints the price may tick up next.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Feature_engineering"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Ensemble_learning"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Feature",
+          "def": "an input variable built from raw data"
+        },
+        {
+          "term": "z-score",
+          "def": "(value − mean) ÷ SD; puts signals on one scale"
+        },
+        {
+          "term": "Cross-sectional",
+          "def": "comparing many assets at the same moment"
+        },
+        {
+          "term": "Signal decay",
+          "def": "how quickly a signal’s predictive power fades"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Two signals each have an information coefficient of 0.05 and are uncorrelated. Roughly what IC does an equal-weight blend have?",
+          "source": "Researcher style",
+          "move": "Equal, uncorrelated signals combine with a √2 boost.",
+          "walkthrough": "The blend (a + b) ÷ √2 has correlation (0.05 + 0.05) ÷ √2 ≈ 0.07 with returns.",
+          "answer": "≈ 0.07"
+        },
+        {
+          "question": "A momentum feature uses the last 12 months of returns, including today’s close, to trade at today’s close. What’s wrong?",
+          "source": "Classic",
+          "move": "Every feature must be known before the trade.",
+          "walkthrough": "Today’s return isn’t known until the close you trade at, so it leaks the future. Lag the window; many skip the most recent month entirely, which also sidesteps short-term reversal.",
+          "answer": "Look-ahead: lag the window"
+        }
+      ],
+      "practice": "ISLR (linear models and regularisation); OpenQuant study guide"
+    },
+    {
       "id": "order-books",
       "track": "dev",
       "title": "Order books",
       "tagline": "The data structure behind every exchange",
       "plain": "An order book holds resting buy orders (bids) and sell orders (asks) by price. Incoming orders match against the best opposite price; within a price, earlier orders fill first (price-time priority). You will be asked to build one.",
+      "example": "The book shows buyers at $9.99 (500 shares) and sellers at $10.01 (300). A market order to buy 400 takes all 300 at $10.01 and the next 100 at the next price up.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Order_book"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/o/order-book.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Top of book",
@@ -798,7 +1475,122 @@
           "answer": "Heap + lazy delete"
         }
       ],
-      "practice": "QuantDrill orderbook drill; TraderMath free coding problems"
+      "practice": "the Orderbooks drill here; TraderMath free coding problems"
+    },
+    {
+      "id": "python-for-data",
+      "track": "dev",
+      "title": "Python for market data",
+      "tagline": "pandas, vectorising and honest timestamps",
+      "short": "Python & data",
+      "plain": "Researchers and developers both live in Python for data work: load prices, compute returns, join datasets, plot. The habits that matter are working on whole columns at once (vectorising) instead of looping, keeping timestamps and time zones straight, and never letting a row see data from its future.",
+      "example": "Prices go $100, $102, $99. Returns are 102/100 − 1 = 2% and 99/102 − 1 ≈ −2.9%. In pandas the whole column is one line: prices.pct_change().",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Pandas_(software)"
+        },
+        {
+          "name": "Python for Data Analysis (free online)",
+          "url": "https://wesmckinney.com/book/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "DataFrame",
+          "def": "a table with labelled columns and an index, usually time"
+        },
+        {
+          "term": "Vectorise",
+          "def": "one operation over a whole array instead of a Python loop"
+        },
+        {
+          "term": "Resample",
+          "def": "change frequency, e.g. ticks into 1-minute bars"
+        },
+        {
+          "term": "Shift",
+          "def": "move a series in time; shift(1) gives the previous value"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Given a pandas Series of daily closes, compute daily returns in one line.",
+          "source": "Coding round style",
+          "move": "Divide by yesterday's value.",
+          "walkthrough": "close / close.shift(1) − 1, which pandas also spells close.pct_change(). The first row is NaN because there is no previous day: drop it rather than filling it with 0.",
+          "answer": "close.pct_change()"
+        },
+        {
+          "question": "A signal uses today's close to decide a trade made at today's close. What's wrong?",
+          "source": "Research style",
+          "move": "Ask: could I have known this when I traded?",
+          "walkthrough": "You can't see the close and still trade at it. Lag the signal one bar (signal.shift(1)) so each trade only uses data from before it. This look-ahead bug makes many backtests look amazing.",
+          "answer": "Look-ahead: shift the signal one bar"
+        },
+        {
+          "question": "Summing 10 million numbers with a Python for-loop takes about a second. Why is numpy's sum around 100× faster?",
+          "source": "Developer style",
+          "move": "Ask where the loop actually runs.",
+          "walkthrough": "The Python loop handles every number as a separate object and interprets each step. numpy stores raw doubles side by side and runs the loop in compiled C, which is cache-friendly and uses the CPU’s vector instructions.",
+          "answer": "The loop runs in compiled code over contiguous memory"
+        }
+      ],
+      "practice": "Python for Data Analysis (free online edition); Kaggle Learn: Pandas"
+    },
+    {
+      "id": "data-structures-and-algorithms",
+      "track": "dev",
+      "title": "Data structures and algorithms",
+      "tagline": "The patterns behind most coding rounds",
+      "short": "DSA",
+      "plain": "Most coding questions reuse a dozen patterns: hash maps for lookups, two pointers and sliding windows for arrays, heaps for \"top k\" and running medians, BFS and DFS for graphs, binary search, and dynamic programming. State the time and space complexity (big-O) of every solution. In trading interviews, expect these patterns dressed up as orders, prices and order books.",
+      "example": "Find two prices in a list that sum to 100. Checking every pair is O(n²); keeping a hash set and asking \"have I seen 100 − p?\" is O(n).",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Big_O_notation"
+        },
+        {
+          "name": "NeetCode roadmap",
+          "url": "https://neetcode.io/roadmap"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Big-O",
+          "def": "how running time grows with input size"
+        },
+        {
+          "term": "Hash map",
+          "def": "average O(1) insert and lookup"
+        },
+        {
+          "term": "Heap",
+          "def": "O(log n) insert; instant access to the min or max"
+        },
+        {
+          "term": "Dynamic programming",
+          "def": "solve overlapping subproblems once and reuse them"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Given daily prices, find the best profit from one buy then one later sell.",
+          "source": "Classic",
+          "move": "Track the lowest price so far in one pass.",
+          "walkthrough": "For each price, profit = price − lowest so far; keep the best. O(n) time, O(1) space.",
+          "answer": "One pass with a running minimum"
+        },
+        {
+          "question": "Return the k most traded symbols from a stream of trades.",
+          "source": "Classic",
+          "move": "Count with a hash map, then keep a min-heap of size k.",
+          "walkthrough": "Counting is O(n). Each push into a heap capped at k costs O(log k), so O(n log k) overall.",
+          "answer": "Hash map + size-k heap, O(n log k)"
+        }
+      ],
+      "practice": "NeetCode roadmap; LeetCode (free problems)"
     },
     {
       "id": "cpp-that-runs-fast",
@@ -806,6 +1598,13 @@
       "title": "C++ that runs fast",
       "tagline": "Memory, caches and moves",
       "plain": "Speed comes mostly from memory, not clever math. Contiguous data (vectors, arrays) is fast because the CPU loads neighbours together. Avoid heap allocation and virtual calls on the hot path, and understand what moves and copies really do.",
+      "example": "Summing a million ints in a std::vector is far faster than in a linked list: the vector’s values sit side by side, so each 64-byte cache line fetched brings in 16 of them.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Locality_of_reference"
+        }
+      ],
       "terms": [
         {
           "term": "Cache line",
@@ -839,11 +1638,72 @@
       "practice": "learncpp.com; cppreference.com; CppCon talks on YouTube"
     },
     {
+      "id": "memory-and-allocators",
+      "track": "dev",
+      "title": "Memory, caches and allocators",
+      "tagline": "Where the nanoseconds go",
+      "short": "Memory",
+      "plain": "Fast code is mostly about memory. Reading from L1 cache takes about a nanosecond and from main memory about a hundred, so data laid out contiguously and read in order wins. Heap allocation (new, malloc) is slow and unpredictable on a hot path, so low-latency systems preallocate: object pools, arenas and fixed-size ring buffers.",
+      "example": "Orders stored as an array of structs vs a struct of arrays: if a loop only reads prices, keeping every price in one array means each cache line fetched is all useful data.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/CPU_cache"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Memory_pool"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Cache miss",
+          "def": "data not in cache, fetched from slower memory"
+        },
+        {
+          "term": "Memory pool",
+          "def": "preallocated objects reused instead of new/delete"
+        },
+        {
+          "term": "Struct of arrays",
+          "def": "one array per field, for cache-friendly scans"
+        },
+        {
+          "term": "Alignment",
+          "def": "placing data on boundaries the CPU reads efficiently"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Why can walking a large 2D array column by column be many times slower than row by row in C++?",
+          "source": "Classic",
+          "move": "C++ arrays are row-major.",
+          "walkthrough": "Row by row reads memory in order, so each cache line serves many reads. Column by column jumps a whole row each step and misses cache almost every time.",
+          "answer": "Cache misses from strided access"
+        },
+        {
+          "question": "An order handler calls new for every message and p99 latency spikes. Fix?",
+          "source": "Developer style",
+          "move": "Take allocation off the hot path.",
+          "walkthrough": "Preallocate a pool of message objects at startup and recycle them, or use an arena reset each cycle. Allocation becomes a free-list pop, with no system calls or lock contention.",
+          "answer": "Preallocate a pool"
+        }
+      ],
+      "practice": "What Every Programmer Should Know About Memory (Ulrich Drepper, free PDF); learncpp.com"
+    },
+    {
       "id": "concurrency",
       "track": "dev",
       "title": "Concurrency",
       "tagline": "Threads without locks where it matters",
       "plain": "Trading systems pass data between threads millions of times a second. Locks are slow under contention, so hot paths use atomics and lock-free queues. Watch for false sharing: two threads writing different variables on the same cache line still fight.",
+      "example": "Two threads each add 1 to a shared counter a million times. Without an atomic or a lock, the total often comes out below 2 million because increments overwrite each other.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Race_condition"
+        }
+      ],
       "terms": [
         {
           "term": "Atomic",
@@ -882,6 +1742,17 @@
       "title": "Systems and latency",
       "tagline": "Know your nanoseconds",
       "plain": "Know rough costs: L1 cache ~1 ns, main memory ~100 ns, a round trip inside a data centre ~0.5 ms. Market data usually arrives over UDP multicast with sequence numbers, so you detect gaps yourself instead of waiting on TCP.",
+      "example": "99 of 100 orders take 10 µs and one takes 1 ms. The average is about 20 µs, but that one slow order is the one that misses the trade. Trading systems watch tail latency, not the average.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/High-frequency_trading"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/h/high-frequency-trading.asp"
+        }
+      ],
       "terms": [
         {
           "term": "Kernel bypass",
@@ -908,11 +1779,76 @@
       "practice": "Latency Numbers Every Programmer Should Know; CppCon low-latency talks"
     },
     {
+      "id": "networking-basics",
+      "track": "dev",
+      "title": "Networking basics",
+      "tagline": "How market data and orders travel",
+      "short": "Networking",
+      "plain": "Exchanges and trading firms talk over networks. TCP is reliable and ordered (lost packets are resent) and usually carries orders. UDP is fire-and-forget and lighter, and market data often goes out over UDP multicast so one packet reaches every subscriber. Low-latency firms cut every hop: servers colocated at the exchange, kernel bypass, even FPGAs that parse packets in hardware.",
+      "example": "An exchange publishes a price update once over multicast and thousands of servers receive it together. If a packet drops, a receiver spots the gap in sequence numbers and asks for a resend.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+        },
+        {
+          "name": "Beej's Guide to Network Programming",
+          "url": "https://beej.us/guide/bgnet/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "TCP",
+          "def": "reliable, ordered byte stream; resends losses"
+        },
+        {
+          "term": "UDP",
+          "def": "unreliable datagrams with little overhead"
+        },
+        {
+          "term": "Multicast",
+          "def": "one sender, many receivers in a group"
+        },
+        {
+          "term": "Colocation",
+          "def": "servers placed inside the exchange’s data centre"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Why is market data usually UDP multicast while order entry uses TCP?",
+          "source": "Classic",
+          "move": "Match the protocol to what a lost packet costs.",
+          "walkthrough": "Market data goes to many receivers and a late packet is stale anyway, so speed and fan-out win, with gaps recovered by sequence number. An order must arrive exactly once and in order, so TCP’s reliability is worth the cost.",
+          "answer": "Fan-out and speed vs guaranteed delivery"
+        },
+        {
+          "question": "Light covers about 200 km per millisecond in fibre. Roughly the one-way delay from Chicago to New York, about 1,200 km?",
+          "source": "Estimation style",
+          "move": "Distance ÷ speed.",
+          "walkthrough": "1,200 ÷ 200 = 6 ms along a straight fibre path. Real cables wind, so more; microwave links get close to the straight-line limit, around 4 ms.",
+          "answer": "≈ 6 ms"
+        }
+      ],
+      "practice": "Beej's Guide to Network Programming (free)"
+    },
+    {
       "id": "coding-round",
       "track": "dev",
       "title": "Coding round with a trading flavour",
       "tagline": "LeetCode, plus market words",
       "plain": "The first screen is almost always a timed coding test. It is normal LeetCode in disguise: heaps, hash maps, sliding windows, intervals. A steady LeetCode or NeetCode habit is exactly the prep for this stop.",
+      "example": "Trades: 100 shares at $10, then 300 at $11. VWAP = (100 × 10 + 300 × 11) ÷ 400 = $10.75, the average price paid per share.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Volume-weighted_average_price"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/v/vwap.asp"
+        }
+      ],
       "terms": [
         {
           "term": "VWAP",

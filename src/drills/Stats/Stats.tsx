@@ -6,6 +6,9 @@ import {
   type Attempt,
   type Run,
 } from '../../lib/stats'
+import { doneIn, loadDone, PATHWAYS } from '../../learn/data'
+import { PathwayMark } from '../../learn/PathwayMark'
+import { DRILLS, type View } from '../../tabs'
 
 interface TypeAgg {
   drill: string
@@ -47,15 +50,23 @@ function aggregateRuns(runs: Run[]): RunAgg[] {
   return [...map.values()].sort((a, b) => a.mode.localeCompare(b.mode))
 }
 
-export default function Stats({ active }: { active: boolean }) {
+interface StatsProps {
+  active: boolean
+  onGo: (v: View) => void
+}
+
+/** Progress: pathway stops done, plus drill accuracy and timed-run scores. */
+export default function Stats({ active, onGo }: StatsProps) {
   const [attempts, setAttempts] = useState<Attempt[]>([])
   const [runs, setRuns] = useState<Run[]>([])
+  const [done, setDone] = useState<Record<string, boolean>>({})
 
   // refresh from localStorage every time the panel is opened
   useEffect(() => {
     if (active) {
       setAttempts(getAttempts())
       setRuns(getRuns())
+      setDone(loadDone())
     }
   }, [active])
 
@@ -71,19 +82,48 @@ export default function Stats({ active }: { active: boolean }) {
   const byRun = aggregateRuns(runs)
 
   return (
-    <section className={'panel' + (active ? ' active' : '')} aria-hidden={!active}>
-      <div className="panel-head">
-        <div className="panel-title">Stats</div>
-      </div>
-      <div className="panel-sub">
-        Accuracy by drill and question type, saved locally in your browser. Use it to find the
-        question types that need more reps.
+    <section className={'panel prog' + (active ? ' active' : '')} aria-hidden={!active}>
+      <div className="page-head">
+        <h1 className="page-title">Your progress</h1>
+        <p className="page-sub">
+          Saved only in this browser, on this device. Use it to see which pathways you've covered
+          and which question types need more reps.
+        </p>
       </div>
 
+      <h2 className="sub-h">Learning</h2>
+      <div className="prog-pathways">
+        {PATHWAYS.map((p) => {
+          const n = doneIn(p, done)
+          return (
+            <button
+              key={p.id}
+              type="button"
+              className="prog-pw"
+              onClick={() => onGo('learn')}
+              title={`Open ${p.title}`}
+            >
+              <PathwayMark pathway={p} size={40} />
+              <b>{p.title}</b>
+              <span className="pw-bar" aria-hidden>
+                <i style={{ width: `${Math.round((n / p.stops.length) * 100)}%` }} />
+              </span>
+              <span className="pw-count">
+                {n}/{p.stops.length}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+
+      <h2 className="sub-h">Drill accuracy</h2>
       <div className="card">
         {byType.length === 0 ? (
           <div className="hint" style={{ marginTop: 0 }}>
-            No attempts recorded yet — go answer some questions.
+            No attempts recorded yet.{' '}
+            <button type="button" className="link-btn" onClick={() => onGo(DRILLS[0].id)}>
+              Try a drill →
+            </button>
           </div>
         ) : (
           <table className="stats-table">
@@ -111,6 +151,7 @@ export default function Stats({ active }: { active: boolean }) {
         )}
       </div>
 
+      <h2 className="sub-h">Timed runs</h2>
       <div className="card">
         {byRun.length === 0 ? (
           <div className="hint" style={{ marginTop: 0 }}>

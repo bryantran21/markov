@@ -2,9 +2,10 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { FIRMS } from './firmData'
-import { TABS } from '../tabs'
+import { FIRM_TYPES } from './firmTypes'
+import { DRILL_IDS } from '../tabs'
 
-const drillIds = new Set<string>(TABS.map((t) => t.id).filter((id) => id !== 'firms' && id !== 'stats'))
+const drillIds = new Set<string>(DRILL_IDS)
 
 describe('FIRMS', () => {
   it('has unique ids', () => {
@@ -39,5 +40,16 @@ describe('FIRMS', () => {
     const optiver = FIRMS.find((f) => f.id === 'optiver')!
     expect(optiver.documented).toBe(true)
     expect(new Set(optiver.drills)).toEqual(new Set(['prob', 'seq', 'like', 'intv', 'ob', 'zap']))
+  })
+
+  it('every firm has a real type and appears under that type on the firm-types page', () => {
+    for (const f of FIRMS) {
+      expect(f.types.length, f.id).toBeGreaterThan(0)
+      for (const name of f.listedAs ?? [f.name]) {
+        const home = FIRM_TYPES.filter((t) => [...t.big, ...t.others].includes(name))
+        expect(home.length, name).toBe(1)
+        expect(f.types, name).toContain(home[0].id)
+      }
+    }
   })
 })

@@ -1,0 +1,1124 @@
+{
+  "id": "math",
+  "title": "Math foundations",
+  "tagline": "Algebra, calculus, probability, statistics and linear algebra",
+  "level": "Intermediate",
+  "blurb": "The maths underneath quant finance, from the ground up. Start with algebra, logs and series, then take any of four lines: calculus, probability, statistics and linear algebra. Each stop is the working knowledge interviews and research assume, with an everyday example before the harder problems. Do this before Quant interviews if your maths is rusty.",
+  "trunk": "core",
+  "tracks": {
+    "core": {
+      "name": "Algebra & functions",
+      "blurb": "The language everything else is written in.",
+      "color": "ink"
+    },
+    "calc": {
+      "name": "Calculus",
+      "blurb": "Rates of change, best points and areas.",
+      "color": "amber"
+    },
+    "prob": {
+      "name": "Probability",
+      "blurb": "Random variables and the distributions that describe them.",
+      "color": "violet"
+    },
+    "stats": {
+      "name": "Statistics",
+      "blurb": "Learning from data without fooling yourself.",
+      "color": "blue"
+    },
+    "linalg": {
+      "name": "Linear algebra",
+      "blurb": "Many variables handled at once.",
+      "color": "green"
+    }
+  },
+  "stops": [
+    {
+      "id": "functions-and-graphs",
+      "track": "core",
+      "title": "Functions and graphs",
+      "tagline": "Inputs, outputs and slopes",
+      "short": "Functions",
+      "plain": "A function turns an input into an output, like f(x) = 2x + 3, and its graph draws that relationship. The slope of a straight line is rise over run: how much the output changes per unit of input. Quadratics (x²) curve, and their lowest or highest point sits halfway between their roots.",
+      "example": "A phone plan costs $20 a month plus $0.10 per text, so cost = 20 + 0.1 × texts. The slope, 0.1, is the price of one more text; the intercept, 20, is what you pay for none.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Function_(mathematics)"
+        },
+        {
+          "name": "Khan Academy: Algebra",
+          "url": "https://www.khanacademy.org/math/algebra"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Function",
+          "def": "a rule giving one output for each input"
+        },
+        {
+          "term": "Slope",
+          "def": "change in output ÷ change in input"
+        },
+        {
+          "term": "Intercept",
+          "def": "the output when the input is zero"
+        },
+        {
+          "term": "Quadratic",
+          "def": "a curve of the form ax² + bx + c"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A line passes through (1, 5) and (3, 11). What is its equation?",
+          "source": "Classic",
+          "move": "Find the slope first, then solve for the intercept.",
+          "walkthrough": "Slope = (11 − 5) ÷ (3 − 1) = 3. Then 5 = 3 × 1 + b, so b = 2.",
+          "answer": "y = 3x + 2"
+        },
+        {
+          "question": "Where is y = x² − 6x + 5 lowest, and what is the minimum?",
+          "source": "Classic",
+          "move": "The vertex of ax² + bx + c is at x = −b ÷ 2a.",
+          "walkthrough": "x = 6 ÷ 2 = 3, and y = 9 − 18 + 5 = −4. Check: the roots are 1 and 5, and 3 sits halfway between them.",
+          "answer": "x = 3, minimum −4"
+        }
+      ],
+      "practice": "Khan Academy: Algebra 1 and Algebra 2"
+    },
+    {
+      "id": "exponents-and-logs",
+      "track": "core",
+      "title": "Exponents and logarithms",
+      "tagline": "Growth, and the tool that undoes it",
+      "short": "Logs",
+      "plain": "Exponents describe repeated multiplication, which is how money and populations grow. A logarithm asks the reverse: what power gives this number? Logs turn multiplication into addition, which is why quants work with log returns, since they add up over time. The natural log uses the number e ≈ 2.718.",
+      "example": "A stock rises 10% then falls 10%. You end at 1.1 × 0.9 = 0.99, a 1% loss. In logs, ln 1.1 + ln 0.9 ≈ 0.0953 − 0.1054 = −0.0101: the returns simply add.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Logarithm"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Exponent",
+          "def": "how many times a number is multiplied by itself"
+        },
+        {
+          "term": "Logarithm",
+          "def": "the power you need: log₁₀ 1000 = 3"
+        },
+        {
+          "term": "e",
+          "def": "≈ 2.718, the base of continuous growth"
+        },
+        {
+          "term": "Log return",
+          "def": "ln(new ÷ old); adds up across periods"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Solve 2ˣ = 32, then 2ˣ = 10.",
+          "source": "Classic",
+          "move": "Take logs of both sides.",
+          "walkthrough": "32 = 2⁵, so x = 5. For 10, x = log 10 ÷ log 2 ≈ 1 ÷ 0.301 ≈ 3.32.",
+          "answer": "5, and ≈ 3.32"
+        },
+        {
+          "question": "Without a calculator, roughly what is ln 2, and why does it matter?",
+          "source": "Interview style",
+          "move": "Remember ln 2 ≈ 0.693.",
+          "walkthrough": "Money growing continuously at rate r doubles when rt = ln 2 ≈ 0.69, so years to double ≈ 69 ÷ rate in %. That is the rule of 70; the rule of 72 rounds it to divide more easily.",
+          "answer": "≈ 0.693"
+        }
+      ],
+      "practice": "Khan Academy: Exponential and logarithmic functions"
+    },
+    {
+      "id": "sums-and-series",
+      "track": "core",
+      "title": "Sums and series",
+      "tagline": "Adding up many terms in one line",
+      "short": "Series",
+      "plain": "Σ is shorthand for \"add these up\". Two sums come up constantly: 1 + 2 + … + n = n(n + 1)/2, and the geometric series a + ar + ar² + … = a ÷ (1 − r) when |r| < 1. The geometric series prices perpetuities, solves many \"keep going until\" puzzles, and explains why discounting makes far-future cash worth little.",
+      "example": "Receive $100 a year forever, discounting each year by 5%. The value is 100/1.05 + 100/1.05² + … = 100 ÷ 0.05 = $2,000: a geometric series.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Geometric_series"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Sigma notation",
+          "def": "Σ: add the terms for each value of the index"
+        },
+        {
+          "term": "Arithmetic series",
+          "def": "terms go up by a fixed step"
+        },
+        {
+          "term": "Geometric series",
+          "def": "terms multiply by a fixed ratio"
+        },
+        {
+          "term": "Convergence",
+          "def": "an infinite sum settling to a finite value"
+        }
+      ],
+      "moments": [
+        {
+          "question": "What is 1 + 2 + … + 100?",
+          "source": "Classic (Gauss)",
+          "move": "Pair the ends: 1 + 100, 2 + 99, …",
+          "walkthrough": "50 pairs each summing to 101 gives 5,050, which is n(n + 1)/2 with n = 100.",
+          "answer": "5,050"
+        },
+        {
+          "question": "A and B take turns rolling a die, A first; the first to roll a 6 wins. What is P(A wins)?",
+          "source": "Classic",
+          "move": "Add up A’s winning chances: a geometric series.",
+          "walkthrough": "A wins on roll 1, 3, 5, …: 1/6 + (5/6)²(1/6) + (5/6)⁴(1/6) + … = (1/6) ÷ (1 − 25/36) = (1/6) ÷ (11/36) = 6/11.",
+          "answer": "6/11"
+        }
+      ],
+      "practice": "Khan Academy: Series (Precalculus)"
+    },
+    {
+      "id": "derivatives",
+      "track": "calc",
+      "title": "Derivatives",
+      "tagline": "How fast something is changing",
+      "short": "Derivatives",
+      "plain": "A derivative is the slope of a curve at a single point: how much the output changes for a tiny change in input. A few rules cover most cases: the derivative of xⁿ is nxⁿ⁻¹, of eˣ is eˣ, of ln x is 1/x, and the chain rule handles functions inside functions. An option’s delta is literally a derivative.",
+      "example": "A dropped ball falls about 5t² metres after t seconds. The derivative, 10t, is its speed: 30 metres per second after 3 seconds.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Derivative"
+        },
+        {
+          "name": "MIT OCW 18.01SC Single Variable Calculus",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Derivative",
+          "def": "instantaneous rate of change; the slope at a point"
+        },
+        {
+          "term": "Power rule",
+          "def": "d/dx xⁿ = nxⁿ⁻¹"
+        },
+        {
+          "term": "Chain rule",
+          "def": "the derivative of f(g(x)) is f′(g(x)) · g′(x)"
+        },
+        {
+          "term": "Second derivative",
+          "def": "how fast the slope changes; curvature"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Differentiate f(x) = 3x⁴ − 2x + 7.",
+          "source": "Classic",
+          "move": "Power rule, term by term; constants vanish.",
+          "walkthrough": "3 × 4x³ − 2 + 0.",
+          "answer": "12x³ − 2"
+        },
+        {
+          "question": "Differentiate e^(2x²).",
+          "source": "Classic",
+          "move": "Chain rule: outside derivative times inside derivative.",
+          "walkthrough": "The outside is eᵘ with u = 2x², and u′ = 4x. So the derivative is e^(2x²) · 4x.",
+          "answer": "4x · e^(2x²)"
+        }
+      ],
+      "practice": "MIT OCW 18.01SC; Khan Academy: Differential calculus"
+    },
+    {
+      "id": "optimisation",
+      "track": "calc",
+      "title": "Optimisation",
+      "tagline": "Finding the best point",
+      "short": "Optimisation",
+      "plain": "At the top of a hill or the bottom of a valley the slope is zero, so you find maxima and minima by setting the derivative to zero and solving. The second derivative tells you which: negative means a peak, positive a trough. Kelly betting, least-squares regression and choosing a profit-maximising price are all this one move.",
+      "example": "A shop sells 100 − 2p mugs at price p, so revenue is p(100 − 2p) = 100p − 2p². Setting the derivative 100 − 4p to zero gives p = $25, which sells 50 mugs for $1,250.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Mathematical_optimization"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Critical point",
+          "def": "where the derivative is zero"
+        },
+        {
+          "term": "Local maximum",
+          "def": "higher than every nearby point"
+        },
+        {
+          "term": "Concave",
+          "def": "curving down; second derivative negative"
+        },
+        {
+          "term": "Constraint",
+          "def": "a condition the answer must satisfy"
+        }
+      ],
+      "moments": [
+        {
+          "question": "You have 40 m of fence for a rectangle. What is the largest area?",
+          "source": "Classic",
+          "move": "Write the area in one variable, then set the derivative to zero.",
+          "walkthrough": "Sides x and 20 − x give area 20x − x². The derivative 20 − 2x = 0 gives x = 10: a 10 × 10 square.",
+          "answer": "100 m² (a square)"
+        },
+        {
+          "question": "You bet a fraction f of your bankroll on an even-money bet that wins 60% of the time. Maximise 0.6 ln(1 + f) + 0.4 ln(1 − f).",
+          "source": "Kelly, derived",
+          "move": "Differentiate and set to zero.",
+          "walkthrough": "0.6/(1 + f) − 0.4/(1 − f) = 0 gives 0.6(1 − f) = 0.4(1 + f), so f = 0.2.",
+          "answer": "f = 20%"
+        }
+      ],
+      "practice": "Khan Academy: Applications of derivatives"
+    },
+    {
+      "id": "integrals",
+      "track": "calc",
+      "title": "Integrals",
+      "tagline": "Adding up infinitely many small pieces",
+      "short": "Integrals",
+      "plain": "An integral adds up a quantity over a range: the area under a curve. It reverses differentiation, so the integral of xⁿ is xⁿ⁺¹/(n + 1). In probability, integrals turn a density into probabilities and averages: P(a < X < b) is the area under the density between a and b.",
+      "example": "A tap fills a tank at 2t litres per minute after t minutes. The water after 5 minutes is the area under 2t from 0 to 5, which is t² at t = 5: 25 litres.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Integral"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Integral",
+          "def": "the area under a curve over a range"
+        },
+        {
+          "term": "Antiderivative",
+          "def": "a function whose derivative is the given one"
+        },
+        {
+          "term": "Fundamental theorem",
+          "def": "integrating a rate gives the total change"
+        },
+        {
+          "term": "Density",
+          "def": "a curve whose area gives probability"
+        }
+      ],
+      "moments": [
+        {
+          "question": "What is ∫₀² 3x² dx?",
+          "source": "Classic",
+          "move": "Antiderivative, then top minus bottom.",
+          "walkthrough": "The antiderivative is x³, so 2³ − 0³ = 8.",
+          "answer": "8"
+        },
+        {
+          "question": "X is uniform on [0, 1]. What is E[X²]?",
+          "source": "Interview style",
+          "move": "E[g(X)] is the integral of g(x) times the density.",
+          "walkthrough": "The density is 1 on [0, 1], so E[X²] = ∫₀¹ x² dx = 1/3.",
+          "answer": "1/3"
+        }
+      ],
+      "practice": "MIT OCW 18.01SC; Khan Academy: Integral calculus"
+    },
+    {
+      "id": "partial-derivatives",
+      "track": "calc",
+      "title": "Several variables",
+      "tagline": "Partial derivatives and gradients",
+      "short": "Multivariable",
+      "plain": "When a function depends on several inputs, a partial derivative measures the change from nudging one input while holding the rest fixed. Stack them and you get the gradient, which points uphill. Option Greeks are partial derivatives of price (delta for the stock, vega for volatility, theta for time), and gradient descent trains most machine-learning models.",
+      "example": "A portfolio gains $50 when the stock rises $1 with volatility fixed, and $20 when volatility rises one point with the price fixed. Those two numbers are its partial derivatives.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Partial_derivative"
+        },
+        {
+          "name": "MIT OCW 18.02SC Multivariable Calculus",
+          "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Partial derivative",
+          "def": "change from one input, the others held fixed"
+        },
+        {
+          "term": "Gradient",
+          "def": "the vector of partial derivatives; points uphill"
+        },
+        {
+          "term": "Gradient descent",
+          "def": "step downhill repeatedly to minimise a function"
+        },
+        {
+          "term": "Lagrange multiplier",
+          "def": "a way to optimise subject to a constraint"
+        }
+      ],
+      "moments": [
+        {
+          "question": "f(x, y) = x²y + 3y. Find ∂f/∂x and ∂f/∂y.",
+          "source": "Classic",
+          "move": "Treat the other variable as a constant.",
+          "walkthrough": "∂f/∂x = 2xy, and ∂f/∂y = x² + 3.",
+          "answer": "2xy and x² + 3"
+        },
+        {
+          "question": "Maximise xy subject to x + y = 10.",
+          "source": "Classic",
+          "move": "Substitute the constraint, or use a Lagrange multiplier.",
+          "walkthrough": "y = 10 − x, so maximise 10x − x²: 10 − 2x = 0 gives x = y = 5. Lagrange agrees: y = λ and x = λ, so x = y.",
+          "answer": "25, at x = y = 5"
+        }
+      ],
+      "practice": "MIT OCW 18.02SC; Khan Academy: Multivariable calculus"
+    },
+    {
+      "id": "numerical-optimisation",
+      "track": "calc",
+      "title": "Numerical optimisation",
+      "tagline": "When you can’t solve it by hand",
+      "short": "Numerical opt",
+      "plain": "Most real problems have no neat formula, so you iterate. Gradient descent repeatedly steps against the gradient, and the step size (learning rate) decides between crawling and overshooting. Newton’s method also uses curvature and converges much faster near the answer. Bisection is the slow but safe fallback for finding a root in one dimension, and it’s a common way to back out implied volatility.",
+      "example": "Find √2 by solving x² − 2 = 0 with Newton’s method from x = 1: each step x → x − (x² − 2) ÷ 2x gives 1.5, then 1.4167, then 1.41422. Three steps, five correct digits.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Gradient_descent"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Newton%27s_method"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Gradient descent",
+          "def": "step downhill: x → x − η∇f"
+        },
+        {
+          "term": "Learning rate",
+          "def": "the step size; too big overshoots, too small crawls"
+        },
+        {
+          "term": "Newton’s method",
+          "def": "uses the second derivative to jump towards the answer"
+        },
+        {
+          "term": "Bisection",
+          "def": "halve an interval that contains the root, every step"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Minimise f(x) = x² by gradient descent from x = 10 with learning rate 0.1. Where are you after one step, and after n?",
+          "source": "Classic",
+          "move": "Each step is x → x − 0.1 × 2x = 0.8x.",
+          "walkthrough": "After one step x = 8, and each step multiplies by 0.8, so after n steps x = 10 × 0.8ⁿ. With a learning rate above 1, |1 − 2η| > 1 and it diverges.",
+          "answer": "8, then 10 × 0.8ⁿ"
+        },
+        {
+          "question": "Why is bisection a safe way to find implied volatility?",
+          "source": "Developer style",
+          "move": "Option prices rise steadily with volatility.",
+          "walkthrough": "The price is monotonic in volatility, so if a low guess underprices and a high guess overprices, the answer lies between them. Each halving gains one binary digit: about 20 steps for six-digit accuracy. Newton’s method is faster but can misbehave far from the money.",
+          "answer": "The price is monotonic in vol, so the bracket always holds"
+        }
+      ],
+      "practice": "Google Machine Learning Crash Course (gradient descent); Khan Academy: Multivariable calculus"
+    },
+    {
+      "id": "taylor-series",
+      "track": "calc",
+      "title": "Taylor series and approximations",
+      "tagline": "Swap a hard curve for an easy one",
+      "short": "Taylor",
+      "plain": "Near a point, any smooth function looks like a line, then a parabola: f(x + h) ≈ f(x) + f′(x)h + ½f″(x)h². This powers most quick estimates (eʰ ≈ 1 + h, ln(1 + h) ≈ h, √(1 + h) ≈ 1 + h/2), and it is why delta-gamma hedging and bond duration-convexity work: they are the first and second terms.",
+      "example": "A 3% return: ln(1.03) ≈ 0.03, and the exact value is 0.0296. For small moves, simple and log returns are nearly the same.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Taylor_series"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Taylor series",
+          "def": "a function written as a polynomial around a point"
+        },
+        {
+          "term": "Linear approximation",
+          "def": "value plus slope × step"
+        },
+        {
+          "term": "Convexity",
+          "def": "the second-order, curvature term"
+        },
+        {
+          "term": "Small-step rule",
+          "def": "higher powers of a small step are tiny"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Estimate √101 without a calculator.",
+          "source": "Classic",
+          "move": "√101 = 10√(1 + 0.01) ≈ 10(1 + 0.005).",
+          "walkthrough": "10 × 1.005 = 10.05. The true value is 10.0499.",
+          "answer": "≈ 10.05"
+        },
+        {
+          "question": "An option has delta 0.5 and gamma 0.04. The stock rises $2. Roughly how much does the option gain?",
+          "source": "Trader style",
+          "move": "Second-order Taylor: Δh + ½Γh².",
+          "walkthrough": "0.5 × 2 + 0.5 × 0.04 × 2² = 1 + 0.08.",
+          "answer": "≈ $1.08"
+        }
+      ],
+      "practice": "Khan Academy: Taylor and Maclaurin series"
+    },
+    {
+      "id": "random-variables",
+      "track": "prob",
+      "title": "Random variables",
+      "tagline": "Numbers that come from chance",
+      "short": "Random variables",
+      "plain": "A random variable is a number decided by chance: a die roll, tomorrow’s return. Its distribution says which values it can take and how likely each is (a probability mass function for separate values, a density for continuous ones). Two summaries do most of the work: the mean, and the variance, which is the average squared distance from the mean.",
+      "example": "A die roll takes 1 to 6 with probability 1/6 each. Its mean is 3.5 and its variance is E[X²] − 3.5² = 91/6 − 12.25 ≈ 2.92.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Random_variable"
+        },
+        {
+          "name": "Harvard Stat 110",
+          "url": "https://stat110.hsites.harvard.edu/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Random variable",
+          "def": "a number determined by a random outcome"
+        },
+        {
+          "term": "PMF / PDF",
+          "def": "probability of each value / density over values"
+        },
+        {
+          "term": "CDF",
+          "def": "P(X ≤ x)"
+        },
+        {
+          "term": "Variance",
+          "def": "E[(X − μ)²] = E[X²] − μ²"
+        }
+      ],
+      "moments": [
+        {
+          "question": "X is 1 with probability p and 0 otherwise. Mean and variance?",
+          "source": "Classic",
+          "move": "Use E[X²] − E[X]².",
+          "walkthrough": "E[X] = p. Since X² = X, E[X²] = p, so the variance is p − p² = p(1 − p), largest at p = ½.",
+          "answer": "p and p(1 − p)"
+        },
+        {
+          "question": "Var(X) = 4. What is Var(2X + 3)?",
+          "source": "Classic",
+          "move": "Shifting changes nothing; scaling by a multiplies variance by a².",
+          "walkthrough": "2² × 4 = 16.",
+          "answer": "16"
+        }
+      ],
+      "practice": "Harvard Stat 110 (free lectures and book); MIT OCW 18.05"
+    },
+    {
+      "id": "common-distributions",
+      "track": "prob",
+      "title": "The distributions that matter",
+      "tagline": "Binomial, Poisson, normal, exponential",
+      "short": "Distributions",
+      "plain": "A handful of distributions cover most questions. Binomial counts successes in n tries. Poisson counts rare events in a fixed window. Exponential is the wait between Poisson events, and it is memoryless. Normal is the bell curve that sums of many small effects tend towards. Know each one’s mean and variance cold.",
+      "example": "A desk gets 3 large orders an hour on average. The chance of none in the next hour is Poisson: e⁻³ ≈ 5%.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Probability_distribution"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/n/normaldistribution.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Binomial",
+          "def": "successes in n independent tries; mean np, variance np(1 − p)"
+        },
+        {
+          "term": "Poisson",
+          "def": "rare events at rate λ; mean and variance both λ"
+        },
+        {
+          "term": "Exponential",
+          "def": "waiting time at rate λ; mean 1/λ; memoryless"
+        },
+        {
+          "term": "Normal",
+          "def": "the bell curve; 68% within 1 SD, 95% within 2"
+        }
+      ],
+      "moments": [
+        {
+          "question": "10 fair coin flips. What is P(exactly 5 heads)?",
+          "source": "Classic",
+          "move": "C(10, 5) ÷ 2¹⁰.",
+          "walkthrough": "C(10, 5) = 252 and 2¹⁰ = 1,024, so 252/1,024.",
+          "answer": "≈ 24.6%"
+        },
+        {
+          "question": "Buses arrive as a Poisson process, one every 10 minutes on average. You have already waited 10 minutes. Expected further wait?",
+          "source": "Classic memoryless trap",
+          "move": "Exponential waits forget the past.",
+          "walkthrough": "The expected remaining wait is still 1/λ = 10 minutes; the time already spent tells you nothing.",
+          "answer": "10 minutes"
+        }
+      ],
+      "practice": "Harvard Stat 110 (distribution chapters); MIT OCW 18.05"
+    },
+    {
+      "id": "joint-and-covariance",
+      "track": "prob",
+      "title": "Joint distributions and covariance",
+      "tagline": "How two random things move together",
+      "short": "Covariance",
+      "plain": "With two random variables, what matters is how they relate. Covariance measures whether they move together; correlation rescales it to between −1 and 1. Independence means knowing one tells you nothing about the other: it implies zero correlation, but not the reverse. The rule to know: Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y).",
+      "example": "Umbrella and sunscreen sales are negatively correlated: rainy weeks lift one and sink the other. A shop selling both has steadier total sales than one selling either alone.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Covariance"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/c/covariance.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Covariance",
+          "def": "E[(X − μx)(Y − μy)]; positive when they move together"
+        },
+        {
+          "term": "Correlation",
+          "def": "covariance ÷ (σx σy), between −1 and 1"
+        },
+        {
+          "term": "Independence",
+          "def": "joint probability = product of the separate ones"
+        },
+        {
+          "term": "Conditional expectation",
+          "def": "E[X | Y]: the average of X once Y is known"
+        }
+      ],
+      "moments": [
+        {
+          "question": "X and Y each have SD 10 and correlation 0.5. What is the SD of X + Y?",
+          "source": "Classic",
+          "move": "Var(X + Y) = Var X + Var Y + 2ρσxσy.",
+          "walkthrough": "100 + 100 + 2 × 0.5 × 10 × 10 = 300, and √300 ≈ 17.3.",
+          "answer": "≈ 17.3"
+        },
+        {
+          "question": "X is uniform on [−1, 1] and Y = X². Correlated? Independent?",
+          "source": "Classic trap",
+          "move": "Zero correlation does not mean independent.",
+          "walkthrough": "Cov(X, Y) = E[X³] − E[X]E[X²] = 0 − 0 = 0, so they are uncorrelated. But Y is completely determined by X.",
+          "answer": "Uncorrelated, but not independent"
+        }
+      ],
+      "practice": "Harvard Stat 110 (joint distributions)"
+    },
+    {
+      "id": "describing-data",
+      "track": "stats",
+      "title": "Describing data",
+      "tagline": "Averages, spread and outliers",
+      "short": "Describing data",
+      "plain": "Before modelling anything, summarise it. The mean is the average and the median the middle value; they differ when data is skewed or has outliers. Spread is measured by the standard deviation or, more robustly, the interquartile range. Financial returns have fat tails: extreme days happen far more often than a normal distribution predicts, so always look at the data, not just its average.",
+      "example": "Five salaries: $40k, $45k, $50k, $55k and $1 million. The mean is $238k but the median is $50k, which describes a typical person far better.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Descriptive_statistics"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/d/descriptive_statistics.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Mean",
+          "def": "the sum divided by the count"
+        },
+        {
+          "term": "Median",
+          "def": "the middle value when sorted; resists outliers"
+        },
+        {
+          "term": "Standard deviation",
+          "def": "the typical distance from the mean"
+        },
+        {
+          "term": "Fat tails",
+          "def": "extreme values more common than a normal distribution predicts"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Data: 2, 4, 4, 4, 5, 5, 7, 9. Mean and standard deviation?",
+          "source": "Classic",
+          "move": "Mean first, then the average squared deviation, then the square root.",
+          "walkthrough": "Mean = 40 ÷ 8 = 5. Squared deviations are 9, 1, 1, 1, 0, 0, 4 and 16, totalling 32; 32 ÷ 8 = 4, so the (population) SD is 2.",
+          "answer": "Mean 5, SD 2"
+        },
+        {
+          "question": "Daily returns have SD 1%. How often should a −5% day happen under a normal distribution, and why does it happen more?",
+          "source": "Researcher style",
+          "move": "Five standard deviations is extremely rare for a normal.",
+          "walkthrough": "A 5-SD drop has probability about 3 in 10 million per day under a normal distribution: roughly once in over ten thousand years. Markets see such days every decade or so, because returns have fat tails and volatility clusters.",
+          "answer": "Almost never in theory; regularly in practice"
+        }
+      ],
+      "practice": "OpenIntro Statistics, chapter 2"
+    },
+    {
+      "id": "estimation-and-confidence",
+      "track": "stats",
+      "title": "Estimates and confidence intervals",
+      "tagline": "How sure you are about an average",
+      "short": "Confidence",
+      "plain": "A sample average estimates the true average, but it wobbles. Its standard error is σ ÷ √n, so you need four times the data to halve the uncertainty. A 95% confidence interval is roughly the estimate ± 2 standard errors. The √n rule is why a strategy’s track record needs years before you can trust it.",
+      "example": "You survey 100 people and 60% like a product. The standard error is √(0.6 × 0.4 ÷ 100) ≈ 4.9%, so a 95% interval runs from about 50% to 70%.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Confidence_interval"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/c/confidenceinterval.asp"
+        },
+        {
+          "name": "OpenIntro Statistics (free)",
+          "url": "https://www.openintro.org/book/os/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Estimator",
+          "def": "a rule for guessing a quantity from data"
+        },
+        {
+          "term": "Standard error",
+          "def": "the SD of an estimate; σ ÷ √n for a mean"
+        },
+        {
+          "term": "Confidence interval",
+          "def": "a range built to contain the truth 95% of the time"
+        },
+        {
+          "term": "Bias",
+          "def": "how far an estimator’s average is from the truth"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Daily returns have SD 1%. After 100 days the average is 0.1% a day. Clearly positive?",
+          "source": "Researcher style",
+          "move": "Compare the average with its standard error.",
+          "walkthrough": "SE = 1% ÷ √100 = 0.1%, so the average is only 1 standard error above zero: well within noise.",
+          "answer": "No: about 1 standard error"
+        },
+        {
+          "question": "How much more data do you need to make a confidence interval 3× narrower?",
+          "source": "Classic",
+          "move": "Width scales with 1 ÷ √n.",
+          "walkthrough": "To divide the width by 3, √n must triple, so n must grow ninefold.",
+          "answer": "9× the data"
+        }
+      ],
+      "practice": "OpenIntro Statistics (free textbook); Khan Academy: Statistics and probability"
+    },
+    {
+      "id": "hypothesis-testing",
+      "track": "stats",
+      "title": "Hypothesis tests and p-values",
+      "tagline": "Is it real, or just luck?",
+      "short": "Hypothesis tests",
+      "plain": "A hypothesis test asks: if nothing interesting were going on (the null hypothesis), how surprising would this data be? The p-value is that probability, and a small one (often below 5%) counts as evidence against the null. The trap: test 20 useless ideas and one will pass at 5% by luck, so the more you test, the higher the bar must be.",
+      "example": "A coin lands heads 60 times in 100 flips. A fair coin gives 50 ± 5, so 60 is 2 standard deviations high: p ≈ 5%. Suggestive, not proof.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Statistical_hypothesis_test"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/h/hypothesistesting.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Null hypothesis",
+          "def": "the boring explanation: no effect"
+        },
+        {
+          "term": "p-value",
+          "def": "P(data at least this extreme | null is true)"
+        },
+        {
+          "term": "t-statistic",
+          "def": "an estimate ÷ its standard error"
+        },
+        {
+          "term": "Multiple testing",
+          "def": "trying many ideas inflates false positives"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Your new signal has a t-statistic of 2.5. Roughly what does that mean?",
+          "source": "Researcher style",
+          "move": "t is about \"how many standard errors from zero\".",
+          "walkthrough": "2.5 standard errors corresponds to a two-sided p-value of about 1%: unlikely from pure noise, if this was the only thing you tested.",
+          "answer": "p ≈ 1%, if it was your only test"
+        },
+        {
+          "question": "You test 100 signals that are all pure noise at the 5% level. How many look significant?",
+          "source": "Classic",
+          "move": "Expected false positives = tests × level.",
+          "walkthrough": "100 × 0.05 = 5. Fixes: raise the bar (Bonferroni: 0.05 ÷ 100) or confirm on fresh data.",
+          "answer": "About 5"
+        }
+      ],
+      "practice": "OpenIntro Statistics, inference chapters"
+    },
+    {
+      "id": "maximum-likelihood",
+      "track": "stats",
+      "title": "Maximum likelihood",
+      "tagline": "Pick the parameters that make the data least surprising",
+      "short": "MLE",
+      "plain": "Maximum likelihood estimation picks the parameter values under which the data you saw would have been most probable. Write the likelihood (the probability of the data as a function of the parameter), take logs so products become sums, and maximise. Familiar estimates fall out: the sample mean, the sample proportion, and least squares when errors are normal.",
+      "example": "A coin shows 7 heads in 10 flips. Of all possible biases p, the one that makes 7 out of 10 most likely is p = 0.7.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Maximum_likelihood_estimation"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Likelihood",
+          "def": "probability of the data, as a function of the parameters"
+        },
+        {
+          "term": "Log-likelihood",
+          "def": "its log; sums are easier than products"
+        },
+        {
+          "term": "MLE",
+          "def": "the parameter value that maximises the likelihood"
+        },
+        {
+          "term": "Parameter",
+          "def": "an unknown number that defines a distribution"
+        }
+      ],
+      "moments": [
+        {
+          "question": "k heads in n flips. Derive the MLE of p.",
+          "source": "Classic",
+          "move": "Maximise k ln p + (n − k) ln(1 − p).",
+          "walkthrough": "Setting k/p − (n − k)/(1 − p) = 0 gives k(1 − p) = (n − k)p, so p = k/n.",
+          "answer": "p̂ = k/n"
+        },
+        {
+          "question": "Waits of 2, 3 and 7 minutes, assumed exponential with rate λ. MLE of λ?",
+          "source": "Interview style",
+          "move": "For an exponential, the MLE is 1 ÷ the sample mean.",
+          "walkthrough": "The log-likelihood is n ln λ − λΣx. Setting n/λ − Σx = 0 gives λ = 3/12.",
+          "answer": "0.25 per minute"
+        }
+      ],
+      "practice": "MIT OCW 18.05 (maximum likelihood); ISLR"
+    },
+    {
+      "id": "bayesian-inference",
+      "track": "stats",
+      "title": "Bayesian inference",
+      "tagline": "Start with a belief, update it with data",
+      "short": "Bayesian",
+      "plain": "Bayesian inference treats unknowns as uncertain and updates beliefs with data: posterior ∝ likelihood × prior. The prior is what you believed before; the likelihood is how well each possibility explains the data; the posterior combines them. With little data the prior matters a lot; with lots of data the data wins. It suits trading, where estimates are updated constantly as information arrives.",
+      "example": "You think a new trader is equally likely to be skilled (wins 70% of days) or lucky (wins 50%). They win 8 of 10 days. That record is about 5 times more likely if they’re skilled, so your belief rises from 50% to about 84%.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Bayesian_inference"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Prior",
+          "def": "your belief before seeing the data"
+        },
+        {
+          "term": "Likelihood",
+          "def": "how probable the data is under each possibility"
+        },
+        {
+          "term": "Posterior",
+          "def": "the updated belief: prior × likelihood, rescaled"
+        },
+        {
+          "term": "Conjugate prior",
+          "def": "a prior that keeps its form after updating, like Beta for coin flips"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Start with a uniform Beta(1, 1) prior on a coin’s heads probability, then see 3 heads and 1 tail. Posterior mean?",
+          "source": "Classic",
+          "move": "Beta(a, b) becomes Beta(a + heads, b + tails), with mean a ÷ (a + b).",
+          "walkthrough": "Beta(1 + 3, 1 + 1) = Beta(4, 2), whose mean is 4 ÷ 6.",
+          "answer": "2/3"
+        },
+        {
+          "question": "Why might a Bayesian estimate of a new strategy’s Sharpe ratio be lower than its backtest?",
+          "source": "Researcher style",
+          "move": "A sceptical prior shrinks extreme estimates.",
+          "walkthrough": "Most strategies have little real edge, so a sensible prior centres near zero. Combined with a short, noisy backtest, the posterior is pulled towards zero, which protects you from luck and overfitting.",
+          "answer": "Shrinkage towards a sceptical prior"
+        }
+      ],
+      "practice": "Harvard Stat 110 (Beta-Binomial); Think Bayes (free online book)"
+    },
+    {
+      "id": "vectors-and-matrices",
+      "track": "linalg",
+      "title": "Vectors and matrices",
+      "tagline": "Many numbers handled as one",
+      "short": "Matrices",
+      "plain": "A vector is a list of numbers, such as a portfolio’s weights or a day’s returns across stocks. A matrix is a grid that transforms vectors, and multiplying matrices chains those transformations. Systems of linear equations are written Ax = b and solved with the inverse when it exists. Regression’s formula, β = (XᵀX)⁻¹Xᵀy, is exactly this.",
+      "example": "Hold 60% in stock A and 40% in B. If A returns 10% and B returns −5%, your return is the dot product 0.6 × 10% + 0.4 × (−5%) = 4%.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Matrix_(mathematics)"
+        },
+        {
+          "name": "MIT OCW 18.06 Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Dot product",
+          "def": "multiply matching entries and add; weights · returns is a portfolio return"
+        },
+        {
+          "term": "Matrix multiply",
+          "def": "each output entry is a row times a column, summed"
+        },
+        {
+          "term": "Inverse",
+          "def": "the matrix that undoes A, when one exists"
+        },
+        {
+          "term": "Determinant",
+          "def": "how much A scales area; zero means no inverse"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Solve x + y = 10 and x − y = 2.",
+          "source": "Classic",
+          "move": "Add the equations to eliminate y.",
+          "walkthrough": "2x = 12, so x = 6 and y = 4.",
+          "answer": "x = 6, y = 4"
+        },
+        {
+          "question": "What is the inverse of [[2, 1], [1, 1]]?",
+          "source": "Classic",
+          "move": "For [[a, b], [c, d]] the inverse is [[d, −b], [−c, a]] ÷ (ad − bc).",
+          "walkthrough": "ad − bc = 2 − 1 = 1, so the inverse is [[1, −1], [−1, 2]]. Multiplying back gives the identity.",
+          "answer": "[[1, −1], [−1, 2]]"
+        }
+      ],
+      "practice": "MIT OCW 18.06 Linear Algebra (Gilbert Strang); 3Blue1Brown, Essence of Linear Algebra"
+    },
+    {
+      "id": "linear-algebra",
+      "track": "linalg",
+      "title": "Eigenvectors, covariance and PCA",
+      "tagline": "Finding the hidden structure in many variables",
+      "short": "Eigen & PCA",
+      "plain": "A covariance matrix records how every pair of assets moves together. Its eigenvectors are the independent directions of movement and its eigenvalues say how much variance each carries. PCA keeps the few biggest: in stocks the first is usually \"the whole market\", in bond yields \"level, slope and curvature\". Portfolio variance is wᵀΣw, a single matrix product.",
+      "example": "Daily moves in 2-, 5- and 10-year bond yields are highly correlated. PCA finds that one direction, \"all yields up or down together\", explains most of their movement.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Principal_component_analysis"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors"
+        },
+        {
+          "name": "MIT OCW 18.06 Linear Algebra",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Eigenvector",
+          "def": "a direction a matrix only stretches; for a covariance matrix, an independent risk factor"
+        },
+        {
+          "term": "Eigenvalue",
+          "def": "how much a matrix stretches along its eigenvector"
+        },
+        {
+          "term": "PCA",
+          "def": "rewrite correlated data in terms of its biggest eigenvectors"
+        },
+        {
+          "term": "Positive semi-definite",
+          "def": "no negative eigenvalues; every covariance matrix is one"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Two assets with 20% and 10% volatility, correlation 0. You hold 50% of each. Portfolio volatility?",
+          "source": "Classic",
+          "move": "Variance is wᵀΣw; with zero correlation only the diagonal counts.",
+          "walkthrough": "The diagonal of Σ is 0.04 and 0.01. wᵀΣw = 0.5² × 0.04 + 0.5² × 0.01 = 0.01 + 0.0025 = 0.0125, and √0.0125 ≈ 0.112.",
+          "answer": "≈ 11.2%"
+        },
+        {
+          "question": "What are the eigenvalues of the matrix [[2, 1], [1, 2]]?",
+          "source": "Interview style",
+          "move": "Try the obvious vectors (1, 1) and (1, −1).",
+          "walkthrough": "Multiplying (1, 1) gives (3, 3), so λ = 3. Multiplying (1, −1) gives (1, −1), so λ = 1. Check: eigenvalues add to the trace (4) and multiply to the determinant (3).",
+          "answer": "3 and 1"
+        },
+        {
+          "question": "On daily returns of 50 stocks, the first principal component explains 40% of the variance. What is it, most likely?",
+          "source": "Research style",
+          "move": "The biggest shared direction in stocks is the market itself.",
+          "walkthrough": "PC1 usually has positive weights of similar size on every stock: everything moving together. That is the market factor. Later components tend to look like sectors or styles, such as long tech and short banks.",
+          "answer": "The market factor"
+        }
+      ],
+      "practice": "MIT OCW 18.06 Linear Algebra (Gilbert Strang); 3Blue1Brown, Essence of Linear Algebra"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Simulate the central limit theorem",
+      "track": "prob",
+      "blurb": "Average 1, 10 and 100 die rolls many times and plot the results. Watch the bell curve appear and its width shrink like 1/√n."
+    },
+    {
+      "title": "Fit a coin by maximum likelihood",
+      "track": "stats",
+      "blurb": "Plot the log-likelihood of p for 7 heads in 10 flips, then for 70 in 100. See the peak stay at 0.7 while it gets sharper."
+    },
+    {
+      "title": "Gradient descent by hand",
+      "track": "calc",
+      "blurb": "Minimise (x − 3)² + (y + 1)² by stepping against the gradient in a spreadsheet or a few lines of Python. Try step sizes that are too big."
+    },
+    {
+      "title": "PCA on yields",
+      "track": "linalg",
+      "blurb": "Download Treasury yields from FRED, compute daily changes, and find the eigenvectors of their covariance matrix: level, slope and curvature."
+    }
+  ],
+  "resources": [
+    {
+      "name": "Khan Academy: Math",
+      "url": "https://www.khanacademy.org/math",
+      "for": "Algebra through calculus, at your own pace"
+    },
+    {
+      "name": "MIT OCW 18.01SC Single Variable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/",
+      "for": "Full calculus course with problem sets"
+    },
+    {
+      "name": "MIT OCW 18.02SC Multivariable Calculus",
+      "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+      "for": "Partial derivatives, gradients, multiple integrals"
+    },
+    {
+      "name": "Harvard Stat 110",
+      "url": "https://stat110.hsites.harvard.edu/",
+      "for": "The classic probability course; lectures and free book"
+    },
+    {
+      "name": "OpenIntro Statistics",
+      "url": "https://www.openintro.org/book/os/",
+      "for": "Free statistics textbook: inference and regression"
+    },
+    {
+      "name": "MIT OCW 18.06 Linear Algebra",
+      "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+      "for": "Gilbert Strang’s full lecture course"
+    },
+    {
+      "name": "3Blue1Brown: Essence of Linear Algebra",
+      "url": "https://www.3blue1brown.com/?topic=linear-algebra",
+      "for": "Short visual videos that build intuition"
+    }
+  ],
+  "drillLinks": {
+    "sums-and-series": [
+      "prob"
+    ],
+    "random-variables": [
+      "prob"
+    ],
+    "common-distributions": [
+      "prob",
+      "like"
+    ],
+    "estimation-and-confidence": [
+      "intv"
+    ]
+  }
+}

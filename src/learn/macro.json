@@ -1,6 +1,8 @@
 {
   "id": "macro",
   "title": "Macro and rates",
+  "tagline": "Growth, inflation, central banks, rates and FX",
+  "level": "Intermediate",
   "blurb": "How the whole economy works and why it moves markets. Five core ideas (growth, inflation, central banks, rates and jobs), then three lines: rates and bonds, currencies and trade, and how economic cycles hit markets.",
   "trunk": "core",
   "tracks": {
@@ -17,6 +19,11 @@
       "tagline": "The size of the economy",
       "short": "GDP",
       "plain": "GDP (gross domestic product) is the value of everything an economy produces in a period. It's usually reported as growth: the percentage change after adjusting for inflation (real GDP). By spending, it is households + business investment + government + exports − imports.",
+      "example": "An economy produces $20 trillion of goods and services this year and $20.4 trillion next year, after stripping out price rises. Real GDP grew 2%.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Gross_domestic_product" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/g/gdp.asp" }
+      ],
       "terms": [
         { "term": "GDP", "def": "total output of an economy" },
         { "term": "Real vs nominal", "def": "adjusted for inflation, or not" },
@@ -48,6 +55,11 @@
       "tagline": "When prices rise across the board",
       "short": "Inflation",
       "plain": "Inflation is the rate at which the general price level rises, usually measured by a consumer price index (CPI). A little is normal (many central banks target about 2%); high inflation erodes savings and wages. Core inflation strips out volatile food and energy prices to show the trend.",
+      "example": "A basket of groceries cost $100 last year and $103 this year: 3% inflation. Your $100 now buys about 97% of what it did.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Inflation" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/i/inflation.asp" }
+      ],
       "terms": [
         { "term": "CPI", "def": "price index of a typical basket of goods" },
         { "term": "Core inflation", "def": "inflation excluding food and energy" },
@@ -79,6 +91,11 @@
       "tagline": "Setting the price of money",
       "short": "Central banks",
       "plain": "A central bank (in the US, the Federal Reserve) sets a short-term policy interest rate to keep inflation near target and employment high. Raising rates cools borrowing and spending; cutting rates encourages them. Its decisions ripple through mortgage rates, bond yields and stock prices.",
+      "example": "Inflation is 5% against a 2% target. The central bank raises its policy rate from 3% to 4%, so loans cost more, people and firms borrow and spend less, and price rises cool.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Central_bank" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/c/centralbank.asp" }
+      ],
       "terms": [
         { "term": "Policy rate", "def": "the short-term rate a central bank sets" },
         { "term": "Federal funds rate", "def": "the US policy rate" },
@@ -104,12 +121,53 @@
       "practice": "Federal Reserve monetary policy pages; Khan Academy macroeconomics"
     },
     {
+      "id": "fiscal-policy",
+      "track": "core",
+      "title": "Fiscal policy and government debt",
+      "tagline": "Taxes, spending and deficits",
+      "short": "Fiscal",
+      "plain": "Fiscal policy is the government’s side of the economy: how much it taxes, spends and borrows. A deficit is spending more than tax revenue in a year; the national debt is past deficits added up. Central banks set interest rates (monetary policy); governments set budgets (fiscal policy). The two interact: big deficits mean more government bonds to sell, which can push yields up, and stimulus can add to inflation.",
+      "example": "A government collects $4.5 trillion in taxes and spends $6 trillion: a $1.5 trillion deficit, paid for by issuing new Treasury bonds. Next year’s interest bill grows with the debt.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Fiscal_policy" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/f/fiscalpolicy.asp" }
+      ],
+      "terms": [
+        { "term": "Fiscal policy", "def": "government taxing, spending and borrowing" },
+        { "term": "Deficit", "def": "a year’s spending minus its revenue" },
+        { "term": "National debt", "def": "the total of past deficits still owed" },
+        { "term": "Debt-to-GDP", "def": "debt as a share of the economy’s yearly output" }
+      ],
+      "moments": [
+        {
+          "question": "Debt is $30 trillion and the average interest rate on it rises from 2% to 3%. Roughly how much more interest per year?",
+          "source": "Estimation style",
+          "move": "Extra cost = debt × change in rate.",
+          "walkthrough": "$30 trillion × 1% = $300 billion more each year, once the debt has rolled over at the new rate.",
+          "answer": "≈ $300 billion a year"
+        },
+        {
+          "question": "The government announces a large tax cut paid for by borrowing. What might happen to bond yields and inflation?",
+          "source": "Macro reasoning",
+          "move": "More bonds to sell, and more spending in the economy.",
+          "walkthrough": "Extra borrowing means more Treasury supply, which can push yields up. More money in people’s pockets lifts demand, which can raise inflation, especially near full employment. The central bank may then keep rates higher for longer.",
+          "answer": "Both tend to rise"
+        }
+      ],
+      "practice": "Khan Academy: Macroeconomics (fiscal policy); FRED (federal debt series)"
+    },
+    {
       "id": "interest-rates-and-yields",
       "track": "core",
       "title": "Interest rates and bond yields",
       "tagline": "What it costs to borrow, by length",
       "short": "Yields",
       "plain": "Interest rates are the price of borrowing money. Government bond yields set the base rate for each length of loan: the 10-year Treasury yield anchors mortgages and company borrowing. Yields rise when investors expect higher inflation or policy rates, and bond prices fall when yields rise.",
+      "example": "The 10-year Treasury yield rises from 4.00% to 4.25%: a 25 basis point move. Mortgage rates usually follow it up.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Yield_(finance)" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/y/yield.asp" }
+      ],
       "terms": [
         { "term": "Yield", "def": "annual return from holding a bond" },
         { "term": "Basis point", "def": "0.01 percentage points" },
@@ -141,6 +199,11 @@
       "tagline": "The other half of the Fed's job",
       "short": "Jobs",
       "plain": "The unemployment rate is the share of people looking for work who can't find it. Payrolls count jobs added each month. A very tight job market pushes wages up, which can feed inflation; rising unemployment is one of the clearest recession signals.",
+      "example": "Of 100 people in the labour force (working or looking), 4 are looking for work: 4% unemployment. Someone who gives up looking leaves the labour force and stops being counted.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Unemployment" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/u/unemploymentrate.asp" }
+      ],
       "terms": [
         { "term": "Unemployment rate", "def": "unemployed ÷ labour force" },
         { "term": "Labour force", "def": "people working or looking for work" },
@@ -171,6 +234,11 @@
       "title": "The yield curve",
       "tagline": "Short rates vs long rates",
       "plain": "The yield curve plots government bond yields from short to long maturities. It normally slopes up, because lending for longer carries more risk. When short yields rise above long ones (an inverted curve), markets expect rate cuts ahead; inversions have often come before US recessions, though with long and variable delays.",
+      "example": "Normally a 10-year bond pays more than a 2-year (say 4.5% vs 4%). When the 2-year pays more, the curve is inverted: markets are betting rates will fall, often because a slowdown is coming.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Yield_curve" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/y/yieldcurve.asp" }
+      ],
       "terms": [
         { "term": "Yield curve", "def": "yields plotted by maturity" },
         { "term": "Inversion", "def": "short yields above long yields" },
@@ -201,6 +269,11 @@
       "title": "Real vs nominal rates",
       "tagline": "Rates after inflation",
       "plain": "A nominal rate is the headline rate; the real rate subtracts expected inflation. Inflation-protected bonds (TIPS in the US) pay a real yield, and the gap between a normal Treasury yield and a TIPS yield of the same maturity is the market's breakeven inflation rate.",
+      "example": "A savings account pays 5% while inflation is 3%: the real rate is about 2%. If inflation rose to 6%, the same 5% would be a real loss of about 1%.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Real_interest_rate" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/r/realinterestrate.asp" }
+      ],
       "terms": [
         { "term": "Real rate", "def": "nominal rate − inflation" },
         { "term": "TIPS", "def": "Treasury Inflation-Protected Securities" },
@@ -230,6 +303,11 @@
       "title": "QE and the central bank balance sheet",
       "tagline": "When cutting rates isn't enough",
       "plain": "When the policy rate is near zero, a central bank can still push long-term rates down by buying bonds with newly created reserves: quantitative easing (QE). Quantitative tightening (QT) is the reverse, letting those bonds mature without replacing them or selling them. Both work through bond prices and yields.",
+      "example": "A central bank creates $100 billion of new reserves and uses them to buy government bonds. Bond prices rise and yields fall, pulling borrowing costs down across the economy.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Quantitative_easing" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/q/quantitative-easing.asp" }
+      ],
       "terms": [
         { "term": "QE", "def": "central bank buys bonds to lower long-term rates" },
         { "term": "QT", "def": "shrinking those bond holdings" },
@@ -252,6 +330,11 @@
       "title": "Exchange rates",
       "tagline": "The price of one currency in another",
       "plain": "An exchange rate is the price of one currency in another. A stronger dollar makes imports cheaper for Americans and US exports pricier abroad. Rates move with interest-rate gaps, inflation, trade flows and investors' appetite for risk.",
+      "example": "EUR/USD moves from 1.10 to 1.20: a euro now buys $1.20. The euro appreciated, and a €100 hotel now costs an American $120 instead of $110.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Exchange_rate" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/e/exchangerate.asp" }
+      ],
       "terms": [
         { "term": "Appreciation", "def": "a currency gets stronger" },
         { "term": "Depreciation", "def": "a currency gets weaker" },
@@ -281,6 +364,11 @@
       "title": "Interest-rate gaps and carry",
       "tagline": "Why money chases yield across borders",
       "plain": "If one country pays higher interest, investors may borrow in a low-rate currency and invest in a high-rate one: a carry trade. Higher relative rates tend to support a currency, but the profit disappears if the high-yield currency falls by more than the rate gap.",
+      "example": "Borrow yen at 0% and deposit the money in dollars at 5%. You earn 5% a year, as long as the dollar doesn’t fall more than 5% against the yen.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Carry_(investment)" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/c/currencycarrytrade.asp" }
+      ],
       "terms": [
         { "term": "Carry trade", "def": "borrow at a low rate, invest at a high one" },
         { "term": "Rate differential", "def": "gap between two countries' rates" },
@@ -310,6 +398,11 @@
       "title": "Trade and the current account",
       "tagline": "What a trade deficit really means",
       "plain": "The trade balance is exports minus imports. A country that imports more than it exports runs a deficit, financed by foreign money coming in. A deficit isn't automatically bad: it can reflect strong domestic demand or attractive investment opportunities.",
+      "example": "A country exports $2 trillion of goods and imports $2.5 trillion: a $500 billion trade deficit. It pays for the gap by selling assets or borrowing from abroad.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Balance_of_trade" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/b/bot.asp" }
+      ],
       "terms": [
         { "term": "Trade balance", "def": "exports − imports" },
         { "term": "Current account", "def": "trade balance plus income flows" },
@@ -339,6 +432,11 @@
       "title": "The business cycle",
       "tagline": "Expansion, peak, recession, recovery",
       "plain": "Economies grow in waves: expansion, a peak, a contraction, then recovery. A common shorthand for a recession is two quarters of falling real GDP, but the official US call (by the NBER) looks at a broad set of data. Unemployment usually rises during recessions and keeps rising into the recovery.",
+      "example": "An economy grows for years as hiring and spending rise. Then demand drops, firms cut jobs and output shrinks: a recession. Recovery starts the next expansion.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Business_cycle" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/b/businesscycle.asp" }
+      ],
       "terms": [
         { "term": "Expansion", "def": "output and jobs growing" },
         { "term": "Recession", "def": "a broad, lasting decline in activity" },
@@ -369,6 +467,11 @@
       "title": "How rates move stocks",
       "tagline": "The discount rate on everything",
       "plain": "A stock's value is its future earnings discounted back to today. Higher interest rates raise the discount rate and make safe bonds more competitive, which tends to lower stock valuations, especially for companies whose profits are far in the future.",
+      "example": "A stock will pay $5 a year forever. Discounted at 5% it is worth $100; at 6%, about $83. Higher rates shrink the value of future profits, which hits growth stocks hardest.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Dividend_discount_model" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/d/ddm.asp" }
+      ],
       "terms": [
         { "term": "Discount rate", "def": "return investors require" },
         { "term": "Equity risk premium", "def": "stock return above the safe rate" },
@@ -398,6 +501,11 @@
       "title": "Commodities and supply shocks",
       "tagline": "When oil moves, everything moves",
       "plain": "Commodities such as oil, metals and grain feed into almost every price. A supply shock (a war, a failed harvest, a production cut) can push inflation up while slowing growth, the hardest mix for a central bank. Many commodities are priced in dollars, so they also move with the dollar.",
+      "example": "A war cuts oil supply and the price jumps from $70 to $110 a barrel. Fuel, shipping and plastics all get dearer, so prices rise while the economy slows: stagflation risk.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Supply_shock" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/s/supplyshock.asp" }
+      ],
       "terms": [
         { "term": "Commodity", "def": "a raw material traded in bulk" },
         { "term": "Supply shock", "def": "a sudden change in supply" },

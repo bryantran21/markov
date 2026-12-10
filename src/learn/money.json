@@ -1,6 +1,8 @@
 {
   "id": "money",
   "title": "Money basics",
+  "tagline": "Compounding, debt, investing, taxes and insurance",
+  "level": "Beginner",
   "blurb": "How money grows, shrinks and gets taxed. Five core ideas behind almost every money decision, then two lines: growing it (investing) and protecting it (accounts, taxes, insurance and big loans). US-focused where accounts and taxes come up; rules and limits change, so check current figures.",
   "trunk": "core",
   "tracks": {
@@ -16,6 +18,11 @@
       "tagline": "Interest on your interest",
       "short": "Compounding",
       "plain": "Compound interest means the interest you earn starts earning interest too, so growth speeds up over time. After n years at rate r, money grows by a factor of (1 + r)ⁿ. Time matters more than almost anything: starting ten years earlier can beat saving three times as much.",
+      "example": "Put $100 away at 10% a year. Year 1 earns $10 (now $110); year 2 earns $11, not $10, because last year’s interest is earning too. After 7 years you have about $195.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Compound_interest" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/c/compoundinterest.asp" }
+      ],
       "terms": [
         { "term": "Principal", "def": "the money you start with" },
         { "term": "Compounding", "def": "earning returns on past returns" },
@@ -53,6 +60,11 @@
       "tagline": "The same rate can look cheaper than it is",
       "short": "APR / APY",
       "plain": "APR is a yearly rate before compounding; APY (the effective rate) includes compounding, so it is the true yearly cost or return. Banks tend to advertise APY on savings (the bigger number) and APR on loans (the smaller number). Always compare like with like.",
+      "example": "A card charging 24% APR charges 2% a month. Carry $1,000 for a year without paying and the interest compounds to about $268: an APY of 26.8%, not 24%.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Annual_percentage_rate" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/a/apy.asp" }
+      ],
       "terms": [
         { "term": "APR", "def": "annual rate, ignoring compounding" },
         { "term": "APY", "def": "effective yearly rate, including compounding" },
@@ -83,6 +95,11 @@
       "tagline": "Know where it goes before it's gone",
       "short": "Budget",
       "plain": "A budget is a plan for where income goes before you spend it. A common starting split is 50/30/20: needs, wants, and saving or paying off debt. Before investing, keep an emergency fund of roughly 3 to 6 months of essential costs in cash, so a surprise bill doesn't turn into debt.",
+      "example": "Take-home pay of $3,000 a month under 50/30/20: $1,500 for needs, $900 for wants, $600 saved. If needs cost $1,500 a month, a 3–6 month emergency fund is $4,500–$9,000.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Personal_budget" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/e/emergency_fund.asp" }
+      ],
       "terms": [
         { "term": "Take-home pay", "def": "income after tax and deductions" },
         { "term": "50/30/20", "def": "needs / wants / saving" },
@@ -114,6 +131,11 @@
       "tagline": "Borrowing costs more than the price tag",
       "short": "Debt",
       "plain": "High-interest debt, especially credit cards, grows faster than most investments, so paying it off is a guaranteed return equal to its rate. A credit score summarises how reliably you have borrowed; paying on time and using a small share of your limits matter most.",
+      "example": "Owe $2,000 on cards with a $10,000 total limit and your utilisation is 20%. Pay it down to $500 and it drops to 5%, which usually lifts your score.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Credit_score_in_the_United_States" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/c/credit_score.asp" }
+      ],
       "terms": [
         { "term": "Minimum payment", "def": "smallest amount that avoids a late fee" },
         { "term": "Utilisation", "def": "balance ÷ credit limit (lower is better)" },
@@ -152,6 +174,11 @@
       "tagline": "A dollar next year buys less",
       "short": "Inflation",
       "plain": "Inflation is the general rise in prices, so cash slowly loses buying power. What matters is the real return: roughly your return minus inflation. A savings account paying 2% while prices rise 3% is losing about 1% a year in buying power.",
+      "example": "Your savings earn 4% while prices rise 3%. Your balance grows 4%, but what it can buy grows only about 1%. That 1% is your real return.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Real_and_nominal_value" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/r/realrateofreturn.asp" }
+      ],
       "terms": [
         { "term": "Nominal return", "def": "the headline number" },
         { "term": "Real return", "def": "return after inflation" },
@@ -181,6 +208,11 @@
       "title": "Index funds and fees",
       "tagline": "Own the market, keep more of the return",
       "plain": "An index fund buys every company in an index (like the S&P 500) instead of trying to pick winners. Most stock-picking funds trail their index over long periods once fees are counted. Fees compound against you, so a small-sounding 1% a year can eat a large share of a lifetime's growth.",
+      "example": "$10,000 earning 7% a year for 30 years grows to about $75,000 with a 0.05% fee, but only about $57,000 with a 1% fee. The fee costs you $18,000.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Index_fund" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/i/indexfund.asp" }
+      ],
       "terms": [
         { "term": "Expense ratio", "def": "yearly fee as a % of what you hold" },
         { "term": "Active vs passive", "def": "picking stocks vs tracking an index" },
@@ -210,6 +242,11 @@
       "title": "Diversification and risk",
       "tagline": "Don't bet everything on one company",
       "plain": "Risk is how much returns swing around. Holding many investments that don't move together cuts the swings without cutting the average return much. One company can go to zero; a whole market rarely does.",
+      "example": "Own one stock and a bad year for that company can halve your money. Own 500 and one company collapsing costs you about 0.2%.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Diversification_(finance)" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/d/diversification.asp" }
+      ],
       "terms": [
         { "term": "Volatility", "def": "how much returns swing" },
         { "term": "Correlation", "def": "how closely two investments move together" },
@@ -240,6 +277,11 @@
       "title": "Investing regularly",
       "tagline": "Time in the market, not timing it",
       "plain": "Investing a fixed amount on a schedule (dollar-cost averaging) means you automatically buy more shares when prices are low and fewer when they're high. It removes the urge to time the market, which even professionals do badly. If you already have a lump sum, investing it at once has historically come out ahead more often, because markets rise more often than they fall.",
+      "example": "Invest $100 a month. At $10 a share you buy 10 shares; next month at $5 you buy 20. You own 30 shares at an average cost of $6.67, below the $7.50 average price.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Dollar-cost_averaging" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/d/dollarcostaveraging.asp" }
+      ],
       "terms": [
         { "term": "Dollar-cost averaging", "def": "a fixed amount on a schedule" },
         { "term": "Lump sum", "def": "investing all at once" },
@@ -269,6 +311,11 @@
       "title": "Asset allocation and rebalancing",
       "tagline": "The mix matters more than the picks",
       "plain": "Asset allocation is how you split money between stocks, bonds and cash, and it drives most of a portfolio's risk. Over time winners grow into a bigger share, so rebalancing means trimming what grew and topping up what lagged to get back to your target.",
+      "example": "You aim for 60% stocks and 40% bonds on $10,000. Stocks rally until you hold $7,000 of stocks and $4,000 of bonds (64/36). Rebalancing means selling $400 of stocks and buying $400 of bonds.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Asset_allocation" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/a/assetallocation.asp" }
+      ],
       "terms": [
         { "term": "Target allocation", "def": "e.g. 80% stocks / 20% bonds" },
         { "term": "Rebalancing", "def": "trim winners, top up laggards" },
@@ -291,6 +338,11 @@
       "title": "Retirement accounts",
       "tagline": "Free money and tax breaks first",
       "plain": "In the US, workplace plans (401(k)) and personal accounts (IRA) let investments grow without yearly tax. Traditional accounts give a tax break now and are taxed when you withdraw; Roth accounts are taxed now and grow tax-free. An employer match is an instant return, so capturing the full match usually comes first. Contribution limits change every year, so check current IRS figures.",
+      "example": "You earn $60,000 and your employer matches contributions up to 4% of pay. Put in $2,400 a year and they add $2,400: an instant 100% return before any investing.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/401(k)" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/1/401kplan.asp" }
+      ],
       "terms": [
         { "term": "401(k)", "def": "workplace retirement plan" },
         { "term": "IRA", "def": "individual retirement account" },
@@ -321,6 +373,11 @@
       "title": "Taxes on investing",
       "tagline": "Keep what you earn",
       "plain": "In the US, profit from selling an investment is a capital gain. Holding for more than a year usually qualifies for lower long-term rates; selling sooner is taxed like ordinary income. Gains are only taxed when you sell, and losses can offset gains. Rates depend on your income, so treat the numbers here as illustrations.",
+      "example": "Buy shares for $1,000 and sell them for $1,500. Your cost basis is $1,000 and your capital gain is $500. Hold for over a year and it is taxed at the lower long-term rate.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Capital_gains_tax_in_the_United_States" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/c/capital_gains_tax.asp" }
+      ],
       "terms": [
         { "term": "Capital gain", "def": "profit when you sell" },
         { "term": "Short vs long term", "def": "held 1 year or less vs more than 1 year" },
@@ -351,6 +408,11 @@
       "title": "Insurance basics",
       "tagline": "Pay a little to avoid a disaster",
       "plain": "Insurance trades a small certain cost (the premium) for protection against a large, unlikely loss. It loses money on average, since insurers profit, so insure what you couldn't afford to lose: health, liability, a car you depend on, a home. Higher deductibles lower premiums if you have savings to cover them.",
+      "example": "A $1,000 phone has a 5% chance of breaking each year: an expected loss of $50. A $120-a-year plan costs more than that on average; you pay the extra to avoid a sudden $1,000 hit.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Insurance" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/i/insurance.asp" }
+      ],
       "terms": [
         { "term": "Premium", "def": "what you pay for coverage" },
         { "term": "Deductible", "def": "what you pay before insurance pays" },
@@ -380,6 +442,11 @@
       "title": "Loans and mortgages",
       "tagline": "How a payment splits between interest and principal",
       "plain": "A fixed-rate loan has the same payment every month, but early payments are mostly interest and later ones mostly principal (amortisation). Longer terms mean smaller payments but far more total interest, and extra payments early save the most.",
+      "example": "A $300,000 mortgage at 6% over 30 years costs about $1,799 a month. In the first payment about $1,500 is interest and only about $300 pays down the loan.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Mortgage" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/m/mortgage.asp" }
+      ],
       "terms": [
         { "term": "Amortisation", "def": "paying a loan down on a schedule" },
         { "term": "Term", "def": "length of the loan" },

@@ -16,7 +16,7 @@ export function useTheme(): [Theme, () => void] {
     document.documentElement.dataset.theme = theme
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'light' ? '#f6f6f9' : '#0c0c10')
+      ?.setAttribute('content', theme === 'light' ? '#ffffff' : '#0a0a0a')
     try {
       localStorage.setItem('qd-theme', theme)
     } catch {

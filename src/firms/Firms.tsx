@@ -1,12 +1,13 @@
 import { useState, type CSSProperties } from 'react'
 import { FIRMS, type Firm } from './firmData'
 import { JS_ARCHIVE_URL, JS_PUZZLES } from './janeStreetPuzzles'
-import { tabLabel, type TabId } from '../tabs'
+import { firmType } from './firmTypes'
+import { drillLabel, type View } from '../tabs'
 
 interface FirmsProps {
   active: boolean
-  /** Switch the app to a drill's tab. */
-  onOpen: (id: TabId) => void
+  /** Open a drill or another page. */
+  onOpen: (v: View) => void
 }
 
 const external = { target: '_blank', rel: 'noopener noreferrer' } as const
@@ -42,12 +43,12 @@ function FirmIcon({ firm }: { firm: Firm }) {
 export default function Firms({ active, onOpen }: FirmsProps) {
   return (
     <section className={'panel' + (active ? ' active' : '')} aria-hidden={!active}>
-      <div className="panel-head">
-        <div className="panel-title">Prep by firm</div>
-      </div>
-      <div className="panel-sub">
-        Pick the firm you're interviewing with and drill the skills its assessments lean on. Each
-        chip opens that drill.
+      <div className="page-head">
+        <h1 className="page-title">Prep by firm</h1>
+        <p className="page-sub">
+          Pick the firm you're interviewing with and drill the skills its assessments lean on. Each
+          chip opens that drill; the tag under a firm's name says what kind of firm it is.
+        </p>
       </div>
 
       <div className="firm-grid">
@@ -56,7 +57,12 @@ export default function Firms({ active, onOpen }: FirmsProps) {
             <div className="firm-head">
               <span className="firm-id">
                 <FirmIcon firm={f} />
-                <span className="firm-name">{f.name}</span>
+                <span>
+                  <span className="firm-name">{f.name}</span>
+                  <button type="button" className="firm-type" onClick={() => onOpen('industry')}>
+                    {f.types.map((t) => firmType(t).tag).join(' · ')}
+                  </button>
+                </span>
               </span>
               {f.documented && <span className="firm-badge">matches OA</span>}
             </div>
@@ -64,7 +70,7 @@ export default function Firms({ active, onOpen }: FirmsProps) {
             <div className="toggle-group">
               {f.drills.map((d) => (
                 <button key={d} type="button" className="chip on" onClick={() => onOpen(d)}>
-                  {tabLabel(d)} →
+                  {drillLabel(d)} →
                 </button>
               ))}
             </div>

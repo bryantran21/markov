@@ -40,6 +40,10 @@ export interface Stop {
   /** Optional short label for the route map. */
   short?: string
   plain: string
+  /** One everyday example with small numbers, before the harder worked ones. */
+  example: string
+  /** Outside reading on the idea (Wikipedia, Investopedia and the like). */
+  links: Link[]
   terms: Term[]
   moments: Moment[]
   practice: string
@@ -51,6 +55,11 @@ export interface Project {
   blurb: string
 }
 
+export interface Link {
+  name: string
+  url: string
+}
+
 export interface Resource {
   name: string
   url: string
@@ -60,6 +69,9 @@ export interface Resource {
 export interface Pathway {
   id: string
   title: string
+  /** One line for pathway cards. */
+  tagline: string
+  level: 'Beginner' | 'Intermediate' | 'Advanced'
   blurb: string
   /** Track id everyone starts on; the remaining tracks branch off it, in order. */
   trunk: string
