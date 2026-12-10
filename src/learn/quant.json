@@ -708,6 +708,71 @@
       "practice": "MIT OCW 18.S096 options lectures; PuzzledQuant free tier (Options)"
     },
     {
+      "id": "gamma-and-theta",
+      "track": "trader",
+      "title": "Delta hedging, gamma and theta",
+      "tagline": "How an options desk actually makes money",
+      "short": "Gamma vs theta",
+      "plain": "Options desks rarely want a view on direction, so they hedge each option’s delta with stock. What is left is gamma and theta. Long gamma means the hedge makes money when the stock moves: as it rises you get longer and sell, as it falls you get shorter and buy. You pay for that with theta, the option’s daily decay. Roughly, a hedged option earns ½ × gamma × (move)² + theta each day, so owning options is a bet that the stock will move more than its implied volatility says.",
+      "example": "An option has gamma 0.05 and theta −$0.25 a day. The stock moves $4: the gamma gain is ½ × 0.05 × 4² = $0.40, so the hedged position makes 0.40 − 0.25 = $0.15 that day.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Delta_neutral"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/g/gamma.asp"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/t/theta.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Delta hedging",
+          "def": "trading stock to cancel an option’s delta"
+        },
+        {
+          "term": "Gamma scalping",
+          "def": "rebalancing a long-gamma hedge: sell rallies, buy dips"
+        },
+        {
+          "term": "Theta decay",
+          "def": "value an option loses each day, all else equal"
+        },
+        {
+          "term": "Breakeven move",
+          "def": "the daily move where gamma gains equal theta"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A delta-hedged option has gamma 0.1 and theta −$0.20 a day. What daily stock move breaks even?",
+          "source": "Desk maths",
+          "move": "Set ½ Γ (ΔS)² equal to the theta.",
+          "walkthrough": "½ × 0.1 × x² = 0.2, so x² = 4.",
+          "answer": "$2"
+        },
+        {
+          "question": "You are long 100 call contracts (100 shares each) with delta 0.5. How do you hedge?",
+          "source": "Delta hedging",
+          "move": "Delta × contracts × multiplier.",
+          "walkthrough": "0.5 × 100 × 100.",
+          "answer": "Short 5,000 shares"
+        },
+        {
+          "question": "You are short delta-hedged straddles. What do you want the stock to do?",
+          "source": "Short gamma",
+          "move": "Short options mean short gamma and long theta.",
+          "walkthrough": "Every move costs you on the hedge, while each quiet day pays you theta. You want realised volatility below the implied vol you sold.",
+          "answer": "Sit still"
+        }
+      ],
+      "practice": "Akuna Capital Options 101 (free course, Greeks section); CBOE Options Institute"
+    },
+    {
       "id": "game-theory-and-auctions",
       "track": "trader",
       "title": "Game theory and auctions",

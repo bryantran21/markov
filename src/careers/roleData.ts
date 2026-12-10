@@ -84,7 +84,7 @@ export const ROLES: Role[] = [
         name: 'Options and derivatives',
         why: 'Much market making is in options, and the Greeks are the language of the desk.',
         core: false,
-        stops: ['options', 'options-intuition', 'implied-volatility', 'black-scholes-and-parity', 'futures', 'swaps'],
+        stops: ['options', 'option-strategies', 'options-intuition', 'gamma-and-theta', 'implied-volatility', 'option-bounds', 'black-scholes-and-parity', 'futures', 'swaps'],
         drills: [],
       },
       {
@@ -118,6 +118,7 @@ export const ROLES: Role[] = [
     resources: [
       { name: 'Jane Street Probability & Markets', url: 'https://www.janestreet.com/probability-markets/', for: 'Probability, EV and making markets' },
       { name: 'Zetamac', url: 'https://arithmetic.zetamac.com/', for: '2-minute arithmetic sprints' },
+      { name: 'Akuna Capital Options 101', url: 'https://akunacapital.teachable.com/', for: 'Free options course: payoffs, spreads and Greeks' },
       { name: 'TraderMath free guides', url: 'https://www.tradermath.org/articles/make-me-a-market-guide', for: 'Make Me a Market walkthrough' },
       { name: 'Brainstellar', url: 'https://brainstellar.com/', for: 'Classic puzzles by difficulty' },
     ],

@@ -474,7 +474,16 @@ export const SECTION_SETS: Record<string, SetProblem[]> = {
       "Owning options means owning gamma.",
       "As the stock rises your delta grows (you get longer); as it falls your delta shrinks (you get shorter). Either way the hedge lags in your favour.",
       "You make money either way",
-      ["options-intuition"],
+      ["options-intuition", "gamma-and-theta"],
+    ),
+    Q(
+      "Medium",
+      "Trader",
+      "Rates are zero. A 50/60 box (long the 50/60 call spread and the 60/50 put spread) is offered at $9.80. What do you do?",
+      "Work out what the box pays at expiry, whatever the stock does.",
+      "The call spread pays between 0 and 10 and the put spread pays the rest of the 10, so together they always pay exactly $10.",
+      "Buy it: a locked-in $0.20",
+      ["option-bounds", "option-strategies"],
     ),
   ],
   "markets/bonds": [

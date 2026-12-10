@@ -541,6 +541,51 @@
       "practice": "Options Industry Council courses; Investor.gov (options)"
     },
     {
+      "id": "option-strategies",
+      "track": "derivatives",
+      "title": "Payoff diagrams and option strategies",
+      "tagline": "Building positions out of calls and puts",
+      "short": "Strategies",
+      "plain": "Options snap together like building blocks. A payoff diagram plots what a position is worth at expiry against the stock price, and adding positions adds their diagrams. A vertical spread (buy one strike, sell a higher one) is a cheaper bet with a capped gain. A straddle (a call and a put at the same strike) pays if the stock moves a lot either way. A butterfly (buy one low strike, sell two middle, buy one high) pays most if the stock ends near the middle. Draw the diagram first and the risks become obvious.",
+      "example": "Buy the 100 call for $5 and sell the 110 call for $2, so the spread costs $3. Below 100 you lose the $3; above 110 you make 10 − 3 = $7; you break even at $103.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Options_strategy" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Butterfly_(options)" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/s/straddle.asp" }
+      ],
+      "terms": [
+        { "term": "Payoff diagram", "def": "value at expiry plotted against the stock price" },
+        { "term": "Vertical spread", "def": "buy one strike, sell another of the same type and expiry" },
+        { "term": "Straddle", "def": "call plus put at the same strike: a bet on movement" },
+        { "term": "Butterfly", "def": "long 1 low, short 2 middle, long 1 high: a bet on staying put" },
+        { "term": "Collar", "def": "own the stock, buy a put, sell a call to pay for it" }
+      ],
+      "moments": [
+        {
+          "question": "The 100-strike call and put each cost $4. Where does a long straddle break even at expiry?",
+          "source": "Classic",
+          "move": "You need the stock to move more than the total premium paid.",
+          "walkthrough": "Total cost is $8, so the stock must finish below 100 − 8 or above 100 + 8.",
+          "answer": "$92 and $108"
+        },
+        {
+          "question": "A 90/100/110 call butterfly costs $2. What is its best and worst outcome at expiry?",
+          "source": "Spreads",
+          "move": "Draw it: zero below 90, rising to a peak at 100, back to zero at 110.",
+          "walkthrough": "At 100 it pays 10 (the 90 call is worth 10, everything else 0), so the profit is 10 − 2. Outside 90–110 it pays nothing and you lose the $2.",
+          "answer": "Best +$8 at 100, worst −$2"
+        },
+        {
+          "question": "You own a stock and buy a put at the same strike. Which single option has the same payoff shape?",
+          "source": "Put-call parity",
+          "move": "Stock plus put = call plus cash.",
+          "walkthrough": "Below the strike the put floors your loss; above it you keep the upside. That is a call’s shape, shifted up by the strike in cash.",
+          "answer": "A call at that strike"
+        }
+      ],
+      "practice": "Akuna Capital Options 101 (free course); Options Industry Council (strategy guides)"
+    },
+    {
       "id": "implied-volatility",
       "track": "derivatives",
       "title": "Implied volatility and the smile",
@@ -583,6 +628,50 @@
         }
       ],
       "practice": "CBOE Options Institute (free education); MIT OCW 18.S096 options lectures"
+    },
+    {
+      "id": "option-bounds",
+      "track": "derivatives",
+      "title": "Option price bounds and arbitrage",
+      "tagline": "Prices no model can break",
+      "short": "Bounds",
+      "plain": "Before any model, arbitrage boxes option prices in. A call is worth at least its intrinsic value (S − K, or zero) and never more than the stock. Calls get cheaper as the strike rises, but by no more than the gap between strikes. Prices are convex in strike, which is the same as saying a butterfly can never cost less than nothing. A box (a call spread plus a put spread on the same two strikes) always pays exactly the strike gap, so it must cost that gap discounted at the interest rate: it is really a loan.",
+      "example": "The 95, 100 and 105 calls trade at 6, 3 and 1, so the butterfly costs 6 − 2×3 + 1 = 1: fine. If the 100 call were 4 instead, the butterfly would cost −1: you would be paid to hold something that never loses.",
+      "links": [
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Box_spread" },
+        { "name": "Investopedia", "url": "https://www.investopedia.com/terms/b/boxspread.asp" },
+        { "name": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Intrinsic_value_(finance)" }
+      ],
+      "terms": [
+        { "term": "Intrinsic value", "def": "what an option would pay if exercised now" },
+        { "term": "Time value", "def": "option price minus intrinsic value" },
+        { "term": "Box spread", "def": "call spread + put spread on the same strikes; pays the strike gap" },
+        { "term": "Strike convexity", "def": "prices bend so butterflies are never negative" }
+      ],
+      "moments": [
+        {
+          "question": "Rates are zero. The 90 call trades at 12 and the 100 call at 1. Anything wrong?",
+          "source": "Bounds",
+          "move": "Two calls can differ by at most the strike gap.",
+          "walkthrough": "12 − 1 = 11, but the most the 90 call can ever pay above the 100 call is 10. Sell the 90 call and buy the 100 call: you collect 11 and owe at most 10.",
+          "answer": "Yes: at least $1 of arbitrage"
+        },
+        {
+          "question": "A 100/110 box expires in a year and rates are 5%. What is it worth?",
+          "source": "Boxes",
+          "move": "It pays the strike gap no matter what.",
+          "walkthrough": "10 ÷ 1.05.",
+          "answer": "≈ $9.52"
+        },
+        {
+          "question": "Stock $50, rates zero. A 40-strike call trades at $9. What do you do?",
+          "source": "Lower bound",
+          "move": "Compare with intrinsic value.",
+          "walkthrough": "It must be worth at least 50 − 40 = 10. Buy the call and short the stock: you take in 50 − 9 = 41, and can always buy the stock back for 40 or less.",
+          "answer": "Buy the call, short the stock: at least $1"
+        }
+      ],
+      "practice": "Akuna Capital Options 101 (free course); MIT OCW 18.S096 options lectures"
     },
     {
       "id": "swaps",
@@ -665,6 +754,7 @@
     { "name": "Khan Academy: Finance and capital markets", "url": "https://www.khanacademy.org/economics-finance-domain/core-finance", "for": "Free videos on stocks, bonds and derivatives" },
     { "name": "TreasuryDirect", "url": "https://www.treasurydirect.gov/", "for": "How US Treasury bills, notes and bonds work" },
     { "name": "Options Industry Council", "url": "https://www.optionseducation.org/", "for": "Free options courses from the basics up" },
+    { "name": "Akuna Capital: Options 101", "url": "https://akunacapital.teachable.com/", "for": "Free options course from a trading firm: payoffs, spreads, bounds and the Greeks" },
     { "name": "CME Group education", "url": "https://www.cmegroup.com/education", "for": "Futures basics and free courses" },
     { "name": "FINRA for investors", "url": "https://www.finra.org/investors", "for": "Investor guides, bond basics and broker checks" }
   ],
