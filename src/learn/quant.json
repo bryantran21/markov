@@ -8,7 +8,7 @@
   "tracks": {
     "base": {
       "name": "Foundations",
-      "blurb": "Everyone starts here. These nine stops are most of every quant interview.",
+      "blurb": "Everyone starts here. These ten stops are most of every quant interview.",
       "color": "ink"
     },
     "trader": {
@@ -396,6 +396,71 @@
       ],
       "practice": "Jane Street Probability & Markets; PuzzledQuant free tier (Kelly & Betting)",
       "short": "Kelly"
+    },
+    {
+      "id": "volatility-drag",
+      "track": "base",
+      "title": "Volatility drag and compounding",
+      "tagline": "Why a good average return can still lose money",
+      "short": "Vol drag",
+      "plain": "Returns multiply, so losses hurt more than equal gains help. The return you actually compound at is lower than the simple average by roughly half the variance: growth ≈ μ − σ²/2. That gap is volatility drag. It also means the average across many people can look great while the typical person goes broke, because a few huge winners pull the average up. This is why position size matters as much as having an edge.",
+      "example": "Up 50% one year, down 50% the next. The average return is 0%, but $100 becomes $150 and then $75: you lost 25%.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Geometric_mean"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kelly_criterion"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/c/cagr.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Volatility drag",
+          "def": "growth lost to swings, about half the variance"
+        },
+        {
+          "term": "Arithmetic mean",
+          "def": "the plain average of returns"
+        },
+        {
+          "term": "CAGR",
+          "def": "the steady yearly rate that gives the same end value"
+        },
+        {
+          "term": "Ergodic",
+          "def": "when one long run looks like the average across many people"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A fund averages 8% a year with 20% volatility. Roughly what rate does it compound at? What if volatility were 40%?",
+          "source": "Compounding",
+          "move": "Growth ≈ μ − σ²/2, using decimals.",
+          "walkthrough": "0.08 − 0.04/2 = 0.06. With 40% volatility: 0.08 − 0.16/2 = 0.",
+          "answer": "≈ 6%; then ≈ 0%"
+        },
+        {
+          "question": "A coin flip turns your whole bankroll into 1.5× on heads or 0.6× on tails. You must bet everything, 100 times. Do you want to play?",
+          "source": "Trading-game style",
+          "move": "Compare the average outcome with the typical one.",
+          "walkthrough": "Each flip averages (1.5 + 0.6)/2 = 1.05, so the expected value grows. But a typical run has 50 of each: 1.5 × 0.6 = 0.9 per pair, and 0.9⁵⁰ ≈ 0.005.",
+          "answer": "No: $100 typically ends near 50 cents"
+        },
+        {
+          "question": "Same coin, but now you choose what fraction to bet each time. What fraction grows your money fastest?",
+          "source": "Kelly",
+          "move": "For a gain of b and a loss of a per $1 staked: f = p/a − q/b.",
+          "walkthrough": "0.5/0.4 − 0.5/0.5 = 1.25 − 1.",
+          "answer": "25% of your bankroll"
+        }
+      ],
+      "practice": "Simulate the 1.5× / 0.6× coin in Python for 1,000 players and compare the mean with the median"
     },
     {
       "id": "variance-and-the-bell-curve",
@@ -1082,6 +1147,67 @@
       "practice": "OpenQuant study guide; Forecasting: Principles and Practice (free online)"
     },
     {
+      "id": "kalman-and-regimes",
+      "track": "research",
+      "title": "Kalman filters and market regimes",
+      "tagline": "Tracking something you can’t see directly",
+      "short": "Kalman & regimes",
+      "plain": "Some things you care about are hidden: the true value of a spread, or whether the market is calm or stressed. A Kalman filter keeps a running estimate of a hidden number. It predicts, sees a noisy measurement, then moves part of the way toward it: new = old + K × (measurement − old). The gain K is high when the measurement is reliable. A hidden Markov model does the same job for hidden states, updating the chance that you are in each regime as data arrives.",
+      "example": "You think a spread’s fair value is 100 and are fairly unsure (variance 4). A noisy quote says 106 (variance 8). The gain is 4/(4 + 8) = ⅓, so you move a third of the way, to 102.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Kalman_filter"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hidden_Markov_model"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Kalman gain",
+          "def": "how far to move toward new data, from 0 to 1"
+        },
+        {
+          "term": "Hidden state",
+          "def": "the thing you infer but never observe"
+        },
+        {
+          "term": "Regime",
+          "def": "a stretch when the market behaves one way, e.g. calm or stressed"
+        },
+        {
+          "term": "Filtering",
+          "def": "estimating now using only data up to now"
+        }
+      ],
+      "moments": [
+        {
+          "question": "In the example above, what is your variance after the update?",
+          "source": "Kalman update",
+          "move": "New variance = (1 − K) × old variance.",
+          "walkthrough": "(1 − ⅓) × 4 = 8/3. Every measurement makes you more certain.",
+          "answer": "≈ 2.67"
+        },
+        {
+          "question": "A calm regime has a 95% chance of continuing each day. How long does it last on average?",
+          "source": "Regime switching",
+          "move": "The wait for an event with daily chance p averages 1/p days.",
+          "walkthrough": "1 ÷ 0.05.",
+          "answer": "20 days"
+        },
+        {
+          "question": "You start 80% sure the market is calm. Moves over 3% happen on 2% of calm days and 20% of stressed days. Today moved 4%. How likely is it that the market is stressed?",
+          "source": "Bayes on regimes",
+          "move": "Weight each regime by how well it explains today.",
+          "walkthrough": "Stressed: 0.2 × 0.2 = 0.04. Calm: 0.8 × 0.02 = 0.016. 0.04 ÷ 0.056.",
+          "answer": "≈ 71%"
+        }
+      ],
+      "practice": "Python Charmers QuantFinance notebooks (Kalman filter module, free)"
+    },
+    {
       "id": "volatility-models",
       "track": "research",
       "title": "Volatility models",
@@ -1451,6 +1577,75 @@
       "practice": "MIT OCW 18.S096 (Monte Carlo lecture); QuantStart Monte Carlo articles"
     },
     {
+      "id": "exotic-options",
+      "track": "research",
+      "title": "Exotic options",
+      "tagline": "When the payoff depends on the path",
+      "short": "Exotics",
+      "plain": "A plain European option only cares where the stock ends. Exotic options add rules. An Asian option pays on the average price, a barrier option switches on or off if the stock touches a level, a lookback uses the best price reached, and a digital pays a fixed amount or nothing. Many have no simple formula, so desks price them by simulation or on a grid. The first move in an interview is often to rebuild the exotic from simpler options.",
+      "example": "An airline buys fuel every day, so it cares about the month’s average price, not the last day’s. An Asian option covers exactly that, and costs less than a plain one.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Exotic_option"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Barrier_option"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Asian_option"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Path-dependent",
+          "def": "the payoff depends on the route, not only the end"
+        },
+        {
+          "term": "Barrier option",
+          "def": "switches on (knock-in) or off (knock-out) at a level"
+        },
+        {
+          "term": "Asian option",
+          "def": "pays on the average price"
+        },
+        {
+          "term": "Digital option",
+          "def": "pays a fixed amount or nothing"
+        },
+        {
+          "term": "Lookback option",
+          "def": "pays on the highest or lowest price reached"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A plain call is worth $8. The knock-out version with the same strike, expiry and barrier is worth $5.50, with no rebate. What is the knock-in worth?",
+          "source": "In-out parity",
+          "move": "Hold both: exactly one of them is alive at expiry.",
+          "walkthrough": "Knock-in + knock-out = plain call, so 8 − 5.50.",
+          "answer": "$2.50"
+        },
+        {
+          "question": "Calls struck at 100 and 101 cost $6.00 and $5.45. Roughly what is a digital worth that pays $1 if the stock finishes above 100?",
+          "source": "Replication",
+          "move": "A narrow call spread looks almost like a digital.",
+          "walkthrough": "Buy the 100 call and sell the 101 call. It pays $1 above 101 and $0 below 100, and costs 6.00 − 5.45.",
+          "answer": "≈ $0.55"
+        },
+        {
+          "question": "Why does an at-the-money Asian call usually cost less than the matching European call?",
+          "source": "Intuition",
+          "move": "Think about how much an average moves compared with a single price.",
+          "walkthrough": "Averaging smooths out the swings, so the average has lower volatility than the final price, and lower volatility makes an option cheaper.",
+          "answer": "An average is less volatile"
+        }
+      ],
+      "practice": "Price an Asian call with your own Monte Carlo code, then compare it with the European price"
+    },
+    {
       "id": "machine-learning-basics",
       "track": "research",
       "title": "Machine learning basics",
@@ -1572,6 +1767,71 @@
         }
       ],
       "practice": "An Introduction to Statistical Learning, chapter 4 (free PDF); Google’s free Machine Learning Crash Course"
+    },
+    {
+      "id": "neural-networks",
+      "track": "research",
+      "title": "Neural networks",
+      "tagline": "Stacked simple pieces that learn curves",
+      "short": "Neural nets",
+      "plain": "A neural network is layers of small units. Each unit takes a weighted sum of its inputs, adds a bias, and passes the result through a bend such as ReLU (keep positives, zero out negatives). Those bends are what let it learn curves: without them, any number of layers collapses into one linear model. Training nudges every weight downhill on the error, with backpropagation working out each slope by the chain rule. Networks shine with lots of clean data. Daily returns are few and noisy, so simple models often win there.",
+      "example": "One unit with weights 2 and −1 and bias 0 sees inputs 3 and 4. The sum is 6 − 4 = 2, which is positive, so ReLU passes on 2.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Neural_network_(machine_learning)"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Backpropagation"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/n/neuralnetwork.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "ReLU",
+          "def": "max(0, x): the most common bend"
+        },
+        {
+          "term": "Backpropagation",
+          "def": "the chain rule applied layer by layer to get slopes"
+        },
+        {
+          "term": "Hidden layer",
+          "def": "units between the inputs and the output"
+        },
+        {
+          "term": "Early stopping",
+          "def": "quit training when held-out error stops improving"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A ReLU unit has weights 0.5 and −1 and bias 1. The inputs are 2 and 3. What does it output?",
+          "source": "Forward pass",
+          "move": "Weighted sum, plus bias, then max(0, ·).",
+          "walkthrough": "0.5 × 2 − 1 × 3 + 1 = −1, and ReLU turns negatives into 0.",
+          "answer": "0"
+        },
+        {
+          "question": "A network has 10 inputs, one hidden layer of 20 units and 1 output, all with biases. How many parameters?",
+          "source": "Counting parameters",
+          "move": "Each unit has one weight per input, plus a bias.",
+          "walkthrough": "Hidden layer: 20 × (10 + 1) = 220. Output: 20 + 1 = 21.",
+          "answer": "241"
+        },
+        {
+          "question": "You have 1,000 days of returns. A linear model beats your neural network on new data. Why might that be?",
+          "source": "Research interview",
+          "move": "Compare the number of parameters with the amount of signal.",
+          "walkthrough": "Daily returns are mostly noise, so a network with hundreds of weights can memorise it. A linear model has far less room to overfit.",
+          "answer": "Too little signal for that many weights"
+        }
+      ],
+      "practice": "3Blue1Brown neural network videos (free on YouTube)"
     },
     {
       "id": "features-and-combining-signals",
@@ -1744,6 +2004,75 @@
         }
       ],
       "practice": "the Orderbooks drill here; TraderMath free coding problems"
+    },
+    {
+      "id": "order-types-and-matching",
+      "track": "dev",
+      "title": "Order types and matching engines",
+      "tagline": "The rules a build-an-order-book question is testing",
+      "short": "Matching engine",
+      "plain": "A matching engine takes orders one at a time and applies strict rules. Each order type says what to do with the part that can’t trade right away. Good-till-cancelled rests it in the book, immediate-or-cancel throws it away, and fill-or-kill refuses to trade at all unless the whole order can fill. A market order takes whatever price is there. The matching loop is short; most of the bugs are in the edge cases, so strong answers talk about tests as well as data structures.",
+      "example": "The only ask is 5 shares at $100 and you want 8. Good-till-cancelled buys 5 and leaves a bid for 3. Immediate-or-cancel buys 5 and stops. Fill-or-kill buys nothing.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Order_(exchange)"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Order_matching_system"
+        },
+        {
+          "name": "Investopedia",
+          "url": "https://www.investopedia.com/terms/f/fok.asp"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Good-till-cancelled (GTC)",
+          "def": "trade what you can and rest the remainder"
+        },
+        {
+          "term": "Immediate-or-cancel (IOC)",
+          "def": "trade what you can and cancel the remainder"
+        },
+        {
+          "term": "Fill-or-kill (FOK)",
+          "def": "fill everything now or do nothing"
+        },
+        {
+          "term": "Matching engine",
+          "def": "the program that pairs buys with sells"
+        },
+        {
+          "term": "Invariant",
+          "def": "a rule that must hold after every step, good for tests"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Asks are 5 @ 100 and 4 @ 101. A buy for 10 with limit 101 arrives. What happens if it is FOK, IOC or GTC?",
+          "source": "Order types",
+          "move": "Count what is available at 101 or better first.",
+          "walkthrough": "Only 5 + 4 = 9 are available. FOK needs all 10, so nothing trades. IOC buys 9 and cancels 1. GTC buys 9 and rests 1 as a bid at 101.",
+          "answer": "FOK 0; IOC 9; GTC 9 with 1 resting"
+        },
+        {
+          "question": "A trader raises the size of a resting order. On most exchanges, what happens to its place in the queue?",
+          "source": "Queue priority",
+          "move": "Ask whether the change is unfair to the people behind it.",
+          "walkthrough": "A bigger order would jump new shares ahead of others, so it is treated like a new order. Cutting the size usually keeps its place.",
+          "answer": "It goes to the back"
+        },
+        {
+          "question": "Name three things you would test in a matching engine.",
+          "source": "Developer interview",
+          "move": "Look for rules that must hold after every message.",
+          "walkthrough": "The best bid is always below the best ask once matching finishes. Shares bought equal shares sold. Cancelling an unknown or already filled order changes nothing. Replaying the same messages gives the same trades.",
+          "answer": "Uncrossed book, shares conserved, safe cancels"
+        }
+      ],
+      "practice": "Read a small open-source C++ order book, then write your own with tests for each order type"
     },
     {
       "id": "python-for-data",
@@ -2225,6 +2554,31 @@
       "name": "NeetCode roadmap",
       "url": "https://neetcode.io/roadmap",
       "for": "Coding-round patterns"
+    },
+    {
+      "name": "Jane Street monthly puzzles",
+      "url": "https://www.janestreet.com/puzzles/",
+      "for": "A new hard puzzle each month, with past solutions"
+    },
+    {
+      "name": "Practice Market Making",
+      "url": "https://www.practicemarketmaking.com/",
+      "for": "Free browser game for quoting a two-sided market"
+    },
+    {
+      "name": "Quant Guild Library",
+      "url": "https://github.com/romanmichaelpaolucci/Quant-Guild-Library",
+      "for": "140+ free video lectures, many with Python notebooks: options, volatility, Markov chains"
+    },
+    {
+      "name": "Python Charmers: QuantFinance notebooks",
+      "url": "https://github.com/CharmersTraining/QuantFinance",
+      "for": "Self-study notebooks: regression, PCA, ARIMA, GARCH, Kalman filters"
+    },
+    {
+      "name": "Coding Jesus: C++ order book",
+      "url": "https://github.com/Tzadiko/Orderbook",
+      "for": "Small open-source order book with tests for each order type"
     }
   ],
   "drillLinks": {

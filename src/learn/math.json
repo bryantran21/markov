@@ -1303,6 +1303,11 @@
       "name": "3Blue1Brown: Essence of Linear Algebra",
       "url": "https://www.3blue1brown.com/?topic=linear-algebra",
       "for": "Short visual videos that build intuition"
+    },
+    {
+      "name": "Quant Guild: Stochastic Processes",
+      "url": "https://github.com/romanmichaelpaolucci/Free-College-Stochastic-Processes",
+      "for": "Free 16-week course: Markov chains, Poisson processes, Brownian motion"
     }
   ],
   "drillLinks": {

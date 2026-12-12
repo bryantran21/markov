@@ -77,7 +77,7 @@ export const ROLES: Role[] = [
         name: 'Risk and bet sizing',
         why: 'How much to bet matters as much as which way.',
         core: true,
-        stops: ['bet-sizing-and-kelly', 'variance-and-the-bell-curve', 'risk-limits-and-var'],
+        stops: ['bet-sizing-and-kelly', 'volatility-drag', 'variance-and-the-bell-curve', 'risk-limits-and-var'],
         drills: ['intv'],
       },
       {
@@ -120,6 +120,7 @@ export const ROLES: Role[] = [
       { name: 'Zetamac', url: 'https://arithmetic.zetamac.com/', for: '2-minute arithmetic sprints' },
       { name: 'Akuna Capital Options 101', url: 'https://akunacapital.teachable.com/', for: 'Free options course: payoffs, spreads and Greeks' },
       { name: 'TraderMath free guides', url: 'https://www.tradermath.org/articles/make-me-a-market-guide', for: 'Make Me a Market walkthrough' },
+      { name: 'Practice Market Making', url: 'https://www.practicemarketmaking.com/', for: 'Free browser game for quoting a two-sided market' },
       { name: 'Brainstellar', url: 'https://brainstellar.com/', for: 'Classic puzzles by difficulty' },
     ],
   },
@@ -173,7 +174,7 @@ export const ROLES: Role[] = [
         name: 'Time series',
         why: "Market data is ordered in time, and many textbook tools assume it isn't.",
         core: true,
-        stops: ['time-series-and-mean-reversion', 'volatility-models'],
+        stops: ['time-series-and-mean-reversion', 'kalman-and-regimes', 'volatility-models'],
         drills: [],
       },
       {
@@ -187,7 +188,7 @@ export const ROLES: Role[] = [
         name: 'Machine learning',
         why: 'Flexible models find patterns; knowing their failure modes keeps you honest.',
         core: true,
-        stops: ['machine-learning-basics', 'classification-and-evaluation', 'features-and-combining-signals', 'reinforcement-learning'],
+        stops: ['machine-learning-basics', 'classification-and-evaluation', 'neural-networks', 'features-and-combining-signals', 'reinforcement-learning'],
         drills: [],
       },
       {
@@ -208,7 +209,7 @@ export const ROLES: Role[] = [
         name: 'Pricing and derivatives',
         why: 'Needed on options and fixed-income desks.',
         core: false,
-        stops: ['no-arbitrage-pricing', 'black-scholes-and-parity', 'monte-carlo-simulation', 'implied-volatility', 'duration'],
+        stops: ['no-arbitrage-pricing', 'black-scholes-and-parity', 'monte-carlo-simulation', 'exotic-options', 'implied-volatility', 'duration'],
         drills: [],
       },
     ],
@@ -219,6 +220,7 @@ export const ROLES: Role[] = [
       { round: 'Research talk', what: 'PhD candidates often present past work and defend its methods.' },
     ],
     resources: [
+      { name: 'Python Charmers: QuantFinance notebooks', url: 'https://github.com/CharmersTraining/QuantFinance', for: 'Self-study notebooks: regression, PCA, ARIMA, GARCH, Kalman filters' },
       { name: 'OpenQuant Study Guide', url: 'https://openquant.co/guide', for: 'Probability, statistics, regression and finance' },
       { name: 'An Introduction to Statistical Learning', url: 'https://www.statlearning.com/', for: 'Regression, validation and ML; free PDF' },
       { name: 'MIT OCW 18.05 Probability and Statistics', url: 'https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/', for: 'Probability and statistics foundations' },
@@ -275,7 +277,7 @@ export const ROLES: Role[] = [
         name: 'Market structure',
         why: "You can't build an order book without knowing how one works.",
         core: false,
-        stops: ['order-books', 'how-a-trade-happens'],
+        stops: ['order-books', 'order-types-and-matching', 'how-a-trade-happens'],
         drills: ['ob'],
       },
       {
@@ -301,6 +303,7 @@ export const ROLES: Role[] = [
     ],
     resources: [
       { name: 'learncpp.com', url: 'https://www.learncpp.com/', for: 'Modern C++ from scratch' },
+      { name: 'Coding Jesus: C++ order book', url: 'https://github.com/Tzadiko/Orderbook', for: 'Small open-source order book with tests for each order type' },
       { name: 'NeetCode roadmap', url: 'https://neetcode.io/roadmap', for: 'Coding-round patterns in order' },
       { name: "Beej's Guide to Network Programming", url: 'https://beej.us/guide/bgnet/', for: 'Sockets and networking, free online' },
       { name: 'Python for Data Analysis', url: 'https://wesmckinney.com/book/', for: 'pandas and numpy; free online edition' },

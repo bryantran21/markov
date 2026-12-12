@@ -27,8 +27,8 @@ export const wikiUrl = (title: string) =>
   'https://en.wikipedia.org/wiki/' + encodeURI(title).replace(/'/g, '%27')
 
 export const CONCEPTS: Concept[] = [
-  { term: "Markov property", def: "the future depends only on the present state, not on the path that led there", kind: "theorem", stop: "states-and-recursion", wiki: "Markov_property" },
-  { term: "Markov chain", def: "a random process that hops between states with fixed transition probabilities", kind: "theorem", stop: "states-and-recursion", wiki: "Markov_chain" },
+  { term: "Markov property", def: "the future depends only on the present state, not on the path that led there", kind: "theorem", stop: "markov-chains", wiki: "Markov_property" },
+  { term: "Markov chain", def: "a random process that hops between states with fixed transition probabilities", kind: "theorem", stop: "markov-chains", wiki: "Markov_chain" },
   { term: "Law of large numbers", def: "averages of many independent draws settle on the true mean", kind: "theorem", stop: "variance-and-the-bell-curve", wiki: "Law_of_large_numbers" },
   { term: "Central limit theorem", def: "sums of many independent pieces look normal, whatever the pieces look like", kind: "theorem", stop: "variance-and-the-bell-curve", wiki: "Central_limit_theorem" },
   { term: "Bayes' theorem", def: "P(A | B) = P(B | A) · P(A) ÷ P(B): turn a conditional probability around", kind: "theorem", stop: "conditional-probability-and-bayes", wiki: "Bayes'_theorem" },
@@ -64,7 +64,7 @@ export const CONCEPTS: Concept[] = [
   { term: "Prisoner's dilemma", def: "each player does better by defecting, yet both would gain by cooperating", kind: "puzzle", stop: "game-theory-and-auctions", wiki: "Prisoner's_dilemma" },
   { term: "Buffon's needle", def: "dropping needles on ruled lines estimates π: a needle crosses with probability 2ℓ ÷ πd", kind: "puzzle", stop: "symmetry-and-continuous-puzzles", wiki: "Buffon's_needle_problem" },
   { term: "Markov decision process", def: "states, actions, transition probabilities and rewards: the setup reinforcement learning solves", kind: "model", stop: "states-and-recursion", wiki: "Markov_decision_process" },
-  { term: "Hidden Markov model", def: "a Markov chain you can’t see directly, inferred from noisy observations; used for market regimes", kind: "model", stop: "time-series-and-mean-reversion", wiki: "Hidden_Markov_model" },
+  { term: "Hidden Markov model", def: "a Markov chain you can’t see directly, inferred from noisy observations; used for market regimes", kind: "model", stop: "kalman-and-regimes", wiki: "Hidden_Markov_model" },
   { term: "Q-learning", def: "learn the value of each action in each state from rewards alone, with no model of the world", kind: "model", stop: "machine-learning-basics", wiki: "Q-learning" },
   { term: "Monte Carlo simulation", def: "estimate an answer by averaging many random trials", kind: "model", stop: "variance-and-the-bell-curve", wiki: "Monte_Carlo_method" },
   { term: "Bootstrap", def: "resample your data with replacement to see how much an estimate wobbles", kind: "model", stop: "estimation-and-confidence", wiki: "Bootstrapping_(statistics)" },
@@ -136,4 +136,17 @@ export const CONCEPTS: Concept[] = [
   { term: "Fat finger", def: "a typing error that sends a wildly wrong order", kind: "jargon", stop: "order-books", wiki: "Fat-finger_error" },
   { term: "Circuit breaker", def: "an exchange-wide trading pause after a sharp fall", kind: "jargon", stop: "how-a-trade-happens", wiki: "Trading_curb" },
   { term: "Soft landing", def: "cooling inflation without tipping the economy into recession", kind: "jargon", stop: "central-banks", wiki: "Soft_landing_(economics)" },
+  { term: "Black-Litterman model", def: "blends market-implied returns with your own views to get steadier portfolio weights", kind: "model", stop: "portfolios-and-diversification", wiki: "Black–Litterman_model" },
+  { term: "Heston model", def: "an option model where volatility itself moves randomly and reverts to an average", kind: "model", stop: "implied-volatility", wiki: "Heston_model" },
+  { term: "Hawkes process", def: "arrivals that make more arrivals likely, such as trades that come in bursts", kind: "model", stop: "common-distributions", wiki: "Hawkes_process" },
+  { term: "Vasicek model", def: "a simple interest-rate model where rates wander but get pulled back to an average", kind: "model", stop: "stochastic-calculus-intro", wiki: "Vasicek_model" },
+  { term: "Copula", def: "a function that describes how variables move together, separate from each one’s own distribution", kind: "model", stop: "joint-and-covariance", wiki: "Copula_(statistics)" },
+  { term: "Inverse transform sampling", def: "turns a uniform random number into a draw from any distribution using its inverse CDF", kind: "model", stop: "monte-carlo-simulation", wiki: "Inverse_transform_sampling" },
+  { term: "Natural language processing", def: "turning text such as news or filings into numbers a model can use", kind: "model", stop: "features-and-combining-signals", wiki: "Natural_language_processing" },
+  { term: "Variance swap", def: "a contract paying the gap between realised variance and a price agreed up front", kind: "jargon", stop: "implied-volatility", wiki: "Variance_swap" },
+  { term: "Volatility risk premium", def: "implied volatility tends to sit above what is later realised, which pays option sellers for risk", kind: "jargon", stop: "gamma-and-theta", wiki: "Volatility_risk_premium" },
+  { term: "Volatility crush", def: "the sharp drop in implied volatility once a known event, such as earnings, has passed", kind: "jargon", stop: "implied-volatility" },
+  { term: "Covered call", def: "owning a stock and selling a call on it: income now in exchange for capped upside", kind: "jargon", stop: "option-strategies", wiki: "Covered_option" },
+  { term: "Cash-secured put", def: "selling a put while holding enough cash to buy the stock if it is exercised", kind: "jargon", stop: "option-strategies" },
+  { term: "Option chain", def: "the table listing every strike and expiry with its bid, ask, volume and implied volatility", kind: "jargon", stop: "options" },
 ]
