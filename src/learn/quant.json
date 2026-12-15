@@ -8,7 +8,7 @@
   "tracks": {
     "base": {
       "name": "Foundations",
-      "blurb": "Everyone starts here. These ten stops are most of every quant interview.",
+      "blurb": "Everyone starts here. These twelve stops are most of every quant interview.",
       "color": "ink"
     },
     "trader": {
@@ -295,6 +295,67 @@
       "short": "States"
     },
     {
+      "id": "optimal-stopping",
+      "track": "base",
+      "title": "Optimal stopping and thresholds",
+      "tagline": "When to take what you have and when to try again",
+      "short": "Stopping",
+      "plain": "Lots of interview games ask the same thing: keep what you have, or try again? The answer is almost always a threshold. Take any outcome at or above some cut-off and retry below it, and set the cut-off where taking the outcome and trying again are worth the same. Work backwards from the last turn. When turns are scarce, also count what a turn is worth to you: an outcome is only worth taking if it beats what that turn would earn you on average.",
+      "example": "You can roll a die twice and keep the second roll if you reroll. A fresh roll is worth 3.5, so keep 4, 5 or 6 and reroll the rest. That plan is worth 4.25.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Optimal_stopping"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Secretary_problem"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Optimal stopping",
+          "def": "choosing the best moment to take an outcome"
+        },
+        {
+          "term": "Threshold strategy",
+          "def": "take anything at or above a cut-off, retry below it"
+        },
+        {
+          "term": "Continuation value",
+          "def": "what trying again is worth on average"
+        },
+        {
+          "term": "Opportunity cost",
+          "def": "what you give up by spending a turn one way"
+        }
+      ],
+      "moments": [
+        {
+          "question": "You may roll a die up to three times and must keep your last roll. What is the game worth?",
+          "source": "Backward induction",
+          "move": "Start from the last roll and work backwards.",
+          "walkthrough": "With one roll left it is worth 3.5. With two left, keep 4–6, worth 4.25. With three left, keep only 5 or 6: (5 + 6 + 4 × 4.25) ÷ 6 = 28/6.",
+          "answer": "≈ 4.67"
+        },
+        {
+          "question": "A spinner shows 1 to 10. Each turn you either spin or cash the number showing, and cashing clears the spinner, so you must spin again before cashing. Over many turns, which numbers should you cash?",
+          "source": "Earnings per turn",
+          "move": "If you cash the top k numbers, a cycle takes 10/k spins plus one cash turn.",
+          "walkthrough": "The rate is ((21 − k)/2) × k/(10 + k). That gives 2.67 for k = 5, 2.88 for k = 7, 2.89 for k = 8 and 2.84 for k = 9.",
+          "answer": "Cash 3 or higher: ≈ $2.89 a turn"
+        },
+        {
+          "question": "100 job candidates arrive one at a time and you must hire or reject each on the spot. How many should you look at before hiring?",
+          "source": "Secretary problem",
+          "move": "Watch a first group without hiring, then take the first one better than all of them.",
+          "walkthrough": "The best cut-off is about n/e, and it finds the very best candidate about 37% of the time.",
+          "answer": "Skip about 37, then take the next best-so-far"
+        }
+      ],
+      "practice": "Harvard Stat 110 (expectation and conditioning); work the three-roll game by hand, then code it"
+    },
+    {
       "id": "mental-math-and-estimation",
       "track": "base",
       "title": "Mental math and estimation",
@@ -561,6 +622,63 @@
         }
       ],
       "practice": "Brainstellar; Jane Street puzzle archive"
+    },
+    {
+      "id": "working-a-problem",
+      "track": "base",
+      "title": "Working a problem out loud",
+      "tagline": "What interviewers are actually scoring",
+      "short": "Out loud",
+      "plain": "Firms say it again and again: they care more about how you get to an answer than the answer itself. Start by restating the question and checking the rules with a tiny example. Then try a simple strategy, even a bad one, to get a baseline number, and improve from there. Say what you are thinking at the points where your interviewer could help, ask before you assume, and take hints as gifts. Catching and fixing your own mistake counts in your favour.",
+      "example": "Asked to price a game with tricky rules, a strong candidate says: “Let me check I have this right: if I roll a 3 and then take the money, the 3 stays on the table?” A minute spent on that saves twenty minutes on the wrong problem.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Think_aloud_protocol"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Clarify",
+          "def": "restate the problem and check the rules with an example"
+        },
+        {
+          "term": "Baseline",
+          "def": "a simple strategy that gives a first answer to beat"
+        },
+        {
+          "term": "Sanity check",
+          "def": "test an answer against a limit or an extreme case"
+        },
+        {
+          "term": "Take the hint",
+          "def": "treat an interviewer’s nudge as information and use it"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Halfway through, you realise you misread the rules. What do you do?",
+          "source": "Interview habits",
+          "move": "Interviewers are watching how you recover.",
+          "walkthrough": "Say so straight away, explain what changes, and redo the part that depended on it. Correcting yourself is a good sign; quietly carrying on is not.",
+          "answer": "Flag it and fix it out loud"
+        },
+        {
+          "question": "You have no idea how to solve the full game. Where do you start?",
+          "source": "Getting unstuck",
+          "move": "Make it smaller or make it simpler.",
+          "walkthrough": "Solve a version with fewer rounds or fewer faces, or work out a simple strategy’s payoff. Both give you numbers and often show the pattern.",
+          "answer": "A smaller case, or a baseline strategy"
+        },
+        {
+          "question": "You finish with an answer of 1,750 for a 100-round game that pays at most 20 per round. How do you check it?",
+          "source": "Sanity checks",
+          "move": "Compare with the best and worst it could possibly be.",
+          "walkthrough": "The ceiling is 100 × 20 = 2,000 and a careless strategy earns far less, so 1,750 is plausible. Then ask whether it moves the right way if the rules get kinder.",
+          "answer": "Bound it, then test a direction"
+        }
+      ],
+      "practice": "Watch Jane Street’s free trading and software-engineering mock interviews on YouTube"
     },
     {
       "id": "making-a-market",
@@ -1774,7 +1892,7 @@
       "title": "Neural networks",
       "tagline": "Stacked simple pieces that learn curves",
       "short": "Neural nets",
-      "plain": "A neural network is layers of small units. Each unit takes a weighted sum of its inputs, adds a bias, and passes the result through a bend such as ReLU (keep positives, zero out negatives). Those bends are what let it learn curves: without them, any number of layers collapses into one linear model. Training nudges every weight downhill on the error, with backpropagation working out each slope by the chain rule. Networks shine with lots of clean data. Daily returns are few and noisy, so simple models often win there.",
+      "plain": "A neural network is layers of small units. Each unit takes a weighted sum of its inputs, adds a bias, and passes the result through a bend such as ReLU (keep positives, zero out negatives). Those bends are what let it learn curves: without them, any number of layers collapses into one linear model. Training nudges every weight downhill on the error, with backpropagation working out each slope by the chain rule. Networks shine with lots of clean data. Daily returns are few and noisy, so simple models often win there. Interviews for ML roles go further: expect to write a training loop, choose a loss, and debug a model that won’t learn.",
       "example": "One unit with weights 2 and −1 and bias 0 sees inputs 3 and 4. The sum is 6 − 4 = 2, which is positive, so ReLU passes on 2.",
       "links": [
         {
@@ -1806,6 +1924,14 @@
         {
           "term": "Early stopping",
           "def": "quit training when held-out error stops improving"
+        },
+        {
+          "term": "Loss function",
+          "def": "the number training tries to shrink, e.g. squared error or cross-entropy"
+        },
+        {
+          "term": "Learning rate",
+          "def": "how big each downhill step is"
         }
       ],
       "moments": [
@@ -1829,9 +1955,23 @@
           "move": "Compare the number of parameters with the amount of signal.",
           "walkthrough": "Daily returns are mostly noise, so a network with hundreds of weights can memorise it. A linear model has far less room to overfit.",
           "answer": "Too little signal for that many weights"
+        },
+        {
+          "question": "Your network’s training loss won’t go down at all. What is the first test you run?",
+          "source": "ML debugging",
+          "move": "Shrink the problem until it must work.",
+          "walkthrough": "Train on a handful of examples. A healthy model should memorise them almost perfectly. If it can’t, the bug is in the code (labels, loss, data pipeline or learning rate), not in the model being too small.",
+          "answer": "Try to overfit one tiny batch"
+        },
+        {
+          "question": "Training loss falls smoothly, then suddenly jumps to huge values and NaN. What is the likely cause?",
+          "source": "ML debugging",
+          "move": "Think about step size.",
+          "walkthrough": "Steps that are too big overshoot and blow up. Lower the learning rate, clip gradients, and check the inputs are scaled sensibly.",
+          "answer": "Learning rate too high"
         }
       ],
-      "practice": "3Blue1Brown neural network videos (free on YouTube)"
+      "practice": "3Blue1Brown neural network videos; then a Kaggle competition, writing the PyTorch training loop yourself"
     },
     {
       "id": "features-and-combining-signals",
@@ -2579,6 +2719,21 @@
       "name": "Coding Jesus: C++ order book",
       "url": "https://github.com/Tzadiko/Orderbook",
       "for": "Small open-source order book with tests for each order type"
+    },
+    {
+      "name": "Jane Street: trading mock interview (video)",
+      "url": "https://www.youtube.com/watch?v=NT_I1MjckaU",
+      "for": "A real trader works a dice game out loud, then they explain what they looked for"
+    },
+    {
+      "name": "Jane Street: software engineering mock interview (video)",
+      "url": "https://www.youtube.com/watch?v=V8DGdPkBBxg",
+      "for": "A full coding interview on a graph problem, then advice on clear code"
+    },
+    {
+      "name": "Jane Street: ML research interview guide",
+      "url": "https://www.janestreet.com/join-jane-street/ml-research-interviews/",
+      "for": "What their deep-learning interviews test and how to prepare"
     }
   ],
   "drillLinks": {

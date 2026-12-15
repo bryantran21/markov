@@ -58,7 +58,7 @@ export const FIRMS: Firm[] = [
     mono: 'JS',
     hue: 28,
     logo: { file: 'jane-street.svg', fit: 'tile' },
-    focus: 'Known for probability, expected value, estimation, and mental math, often framed as trading games.',
+    focus: 'Known for probability, expected value, estimation and mental math, often framed as games and worked through as a conversation. Trader final rounds can add coding and data analysis.',
     drills: ['prob', 'intv', 'arith', 'ob'],
     alsoExpect: 'live market-making games in interviews',
     extraLink: { label: 'Their monthly puzzles ↓', href: '#js-puzzles' },

@@ -846,6 +846,67 @@
       "practice": "OpenIntro Statistics, chapter 2"
     },
     {
+      "id": "exploring-data",
+      "track": "stats",
+      "title": "Exploring a new dataset",
+      "tagline": "Look before you model",
+      "short": "Exploring data",
+      "plain": "Data-analysis rounds hand you a messy table and watch what you do first. Check what each row means and what units it uses, count missing values and duplicates, and plot everything before you fit anything. Look for jumps that are really data events (stock splits, a change of units, a holiday), timestamps in the wrong time zone, and rows that could only have been known later. Most wrong conclusions in finance come from the data, not the model.",
+      "example": "A stock looks like it fell 75% overnight, then carried on as normal. Before calling it a crash, check for a 4-for-1 split: the price quartered but each shareholder holds four times as many shares.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Exploratory_data_analysis"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Data_cleansing"
+        }
+      ],
+      "terms": [
+        {
+          "term": "Exploratory data analysis",
+          "def": "summaries and plots before any modelling"
+        },
+        {
+          "term": "Missing data",
+          "def": "gaps you must fill, drop or flag on purpose"
+        },
+        {
+          "term": "Forward fill",
+          "def": "carry the last known value forward"
+        },
+        {
+          "term": "Stock split",
+          "def": "more shares at a lower price, with the same total value"
+        }
+      ],
+      "moments": [
+        {
+          "question": "Prices have a few missing days. Should you fill them by forward-filling, back-filling or interpolating?",
+          "source": "Data cleaning",
+          "move": "Ask what you would really have known on that day.",
+          "walkthrough": "Forward-filling uses only the past. Back-filling and interpolating both use a later price, which leaks the future into your data.",
+          "answer": "Forward-fill"
+        },
+        {
+          "question": "Average trade size jumps exactly 100× on one date and stays there. What is the likeliest explanation?",
+          "source": "Data quality",
+          "move": "Round factors like 100 rarely come from markets.",
+          "walkthrough": "A change in how the data is recorded, such as lots of 100 shares becoming single shares, or a different data feed. Confirm it, then put everything in the same units.",
+          "answer": "A change of units, not a change in behaviour"
+        },
+        {
+          "question": "Two features have correlation 0.9 over three years. Why might that be misleading?",
+          "source": "Statistical reasoning",
+          "move": "Check whether both just share a trend.",
+          "walkthrough": "Two series that both drift upward look correlated even if unrelated. Compare their changes or returns instead; the correlation often drops sharply.",
+          "answer": "A shared trend, not a real link"
+        }
+      ],
+      "practice": "Kaggle’s free Learn courses (Pandas and Data Cleaning); Python Charmers QuantFinance notebooks"
+    },
+    {
       "id": "estimation-and-confidence",
       "track": "stats",
       "title": "Estimates and confidence intervals",

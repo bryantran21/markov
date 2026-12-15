@@ -12,7 +12,7 @@ assessments trading firms actually use.
 No sign-up, no install, no backend. Everything runs in your browser and your progress stays on your
 device.
 
-- **6 study pathways**, **129 topics**, **594 key terms and named ideas**, **274 worked problems**, **57 interview-style questions**
+- **6 study pathways**, **132 topics**, **608 key terms and named ideas**, **285 worked problems**, **58 interview-style questions**
 - **7 timed practice drills** with endless fresh questions
 - **3 quant roles** explained, **7 kinds of firm** mapped, **11 firms** with prep notes
 
@@ -35,8 +35,8 @@ bottom.
 | --- | --- | --- | --- |
 | **Money basics** | Beginner | Core → Invest, Protect & plan | Compounding, APR vs APY, budgeting, debt and credit, inflation, index funds and fees, diversification, asset allocation, retirement accounts, taxes, insurance, mortgages |
 | **How markets work** | Beginner | Core → Stocks, Bonds, Derivatives | Stocks and bonds, how a trade happens, indexes and ETFs, risk and return, dividends, earnings, short selling, CAPM and market efficiency, yields, duration, credit, futures, options, swaps, leverage |
-| **Math foundations** | Intermediate | Algebra → Calculus, Probability, Statistics, Linear algebra | Functions, logs, series, derivatives, optimisation, integrals, partial derivatives, numerical optimisation, Taylor series, distributions, covariance, describing data, confidence intervals, hypothesis tests, maximum likelihood, Bayesian inference, matrices, eigenvectors and PCA |
-| **Quant interviews** | Advanced | Foundations → Trader, Researcher, Developer | Expected value, Bayes, counting, Kelly, volatility drag, brainteasers; making markets, options, game theory, VaR; regression, backtesting, volatility models, Kalman filters, random walks, Itô, Black-Scholes, exotic options, machine learning, neural networks, feature engineering; order books, matching engines, Python, data structures, C++, memory, concurrency, networking and latency |
+| **Math foundations** | Intermediate | Algebra → Calculus, Probability, Statistics, Linear algebra | Functions, logs, series, derivatives, optimisation, integrals, partial derivatives, numerical optimisation, Taylor series, distributions, covariance, describing and exploring data, confidence intervals, hypothesis tests, maximum likelihood, Bayesian inference, matrices, eigenvectors and PCA |
+| **Quant interviews** | Advanced | Foundations → Trader, Researcher, Developer | Expected value, Bayes, counting, optimal stopping, Kelly, volatility drag, brainteasers, working a problem out loud; making markets, options, game theory, VaR; regression, backtesting, volatility models, Kalman filters, random walks, Itô, Black-Scholes, exotic options, machine learning, neural networks, feature engineering; order books, matching engines, Python, data structures, C++, memory, concurrency, networking and latency |
 | **Reading a company** | Intermediate | Statements → Ratios, Valuation | The three financial statements, profit vs cash, margins, ROE, liquidity, working capital, present value, enterprise value, multiples, DCF |
 | **Macro and rates** | Intermediate | Core → Rates & bonds, Currencies & trade, Cycles & markets | GDP, inflation, central banks, fiscal policy, yields, jobs, the yield curve, real rates, QE, exchange rates, carry, trade, recessions, supply shocks |
 

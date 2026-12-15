@@ -429,6 +429,15 @@ export const SECTION_SETS: Record<string, SetProblem[]> = {
       "Cache locality",
       ["memory-and-allocators", "cpp-that-runs-fast"],
     ),
+    Q(
+      "Medium",
+      "Dev",
+      "You are given exchange rates such as USD→EUR 0.9 and EUR→GBP 0.85. Write something that answers any query, like GBP→USD. How would you structure it, and what is GBP→USD here?",
+      "Treat currencies as nodes and rates as edges. Store each rate in both directions.",
+      "Search the graph (BFS or DFS) from the source, multiplying rates along the path; a reverse edge has rate 1/r. GBP→USD = 1 ÷ (0.9 × 0.85).",
+      "A graph search multiplying rates; ≈ 1.307",
+      ["data-structures-and-algorithms"],
+    ),
   ],
   "markets/derivatives": [
     Q(
