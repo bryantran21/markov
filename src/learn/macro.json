@@ -573,6 +573,7 @@
     { "title": "Currency effect on earnings", "track": "global", "blurb": "Pick a US multinational, find its foreign sales share in its 10-K, and estimate how a 10% dollar move changes its earnings." }
   ],
   "resources": [
+    { "name": "QuantEcon: A First Course in Quantitative Economics", "url": "https://intro.quantecon.org/", "for": "Free Python lectures on growth, inflation, inequality and markets, with code you can run" },
     { "name": "FRED (St. Louis Fed)", "url": "https://fred.stlouisfed.org/", "for": "Free charts of almost every economic series" },
     { "name": "Federal Reserve: Monetary policy", "url": "https://www.federalreserve.gov/monetarypolicy.htm", "for": "How the Fed sets rates, with statements and minutes" },
     { "name": "BLS: Consumer Price Index", "url": "https://www.bls.gov/cpi/", "for": "Official US inflation data and explainers" },

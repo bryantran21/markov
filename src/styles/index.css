@@ -690,6 +690,10 @@ input[type='checkbox'] { width: 16px; height: 16px; accent-color: var(--accent);
 .role-res { list-style: none; display: flex; flex-direction: column; }
 .role-res li { display: flex; flex-direction: column; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .role-res a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+.role-tips { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin: 0 0 26px; }
+.role-tips li { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.role-tips b { font-size: 14px; }
+.role-tips span { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 .role-res a:hover { text-decoration: underline; }
 .role-res span { color: var(--muted); font-size: 13px; }
 .role-band { margin-top: 36px; }

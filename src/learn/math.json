@@ -789,7 +789,7 @@
           "answer": "½, and 4 rounds on average"
         }
       ],
-      "practice": "Harvard Stat 110 (Markov chains lectures); Setosa “Markov Chains” visual explainer"
+      "practice": "Harvard Stat 110 (Markov chains lectures); Setosa “Markov Chains” visual explainer; QuantEcon’s free “Finite Markov Chains” lecture (Python)"
     },
     {
       "id": "describing-data",
@@ -1369,6 +1369,11 @@
       "name": "Quant Guild: Stochastic Processes",
       "url": "https://github.com/romanmichaelpaolucci/Free-College-Stochastic-Processes",
       "for": "Free 16-week course: Markov chains, Poisson processes, Brownian motion"
+    },
+    {
+      "name": "QuantEcon lectures",
+      "url": "https://python.quantecon.org/",
+      "for": "Free Python lectures: Markov chains, Kalman filters, dynamic programming, probability"
     }
   ],
   "drillLinks": {

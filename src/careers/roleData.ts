@@ -183,7 +183,7 @@ export const ROLES: Role[] = [
         name: 'Python and data',
         why: 'pandas and numpy are where research actually happens.',
         core: true,
-        stops: ['python-for-data', 'exploring-data'],
+        stops: ['python-for-data', 'sql-for-market-data', 'exploring-data'],
         drills: [],
       },
       {
@@ -226,6 +226,7 @@ export const ROLES: Role[] = [
     resources: [
       { name: 'Python Charmers: QuantFinance notebooks', url: 'https://github.com/CharmersTraining/QuantFinance', for: 'Self-study notebooks: regression, PCA, ARIMA, GARCH, Kalman filters' },
       { name: 'Jane Street ML research interview guide', url: 'https://www.janestreet.com/join-jane-street/ml-research-interviews/', for: 'What deep-learning interviews test' },
+      { name: 'QuantEcon lectures', url: 'https://python.quantecon.org/', for: 'Free Python lectures on Markov chains, Kalman filters and dynamic programming' },
       { name: 'OpenQuant Study Guide', url: 'https://openquant.co/guide', for: 'Probability, statistics, regression and finance' },
       { name: 'An Introduction to Statistical Learning', url: 'https://www.statlearning.com/', for: 'Regression, validation and ML; free PDF' },
       { name: 'MIT OCW 18.05 Probability and Statistics', url: 'https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/', for: 'Probability and statistics foundations' },
@@ -289,7 +290,7 @@ export const ROLES: Role[] = [
         name: 'Python and data',
         why: 'Research tooling, testing and analysis.',
         core: false,
-        stops: ['python-for-data'],
+        stops: ['python-for-data', 'sql-for-market-data'],
         drills: [],
       },
       {
@@ -308,6 +309,7 @@ export const ROLES: Role[] = [
     ],
     resources: [
       { name: 'Jane Street software engineering mock interview', url: 'https://www.youtube.com/watch?v=V8DGdPkBBxg', for: 'A full coding interview, then what they look for' },
+      { name: 'SQLBolt', url: 'https://sqlbolt.com/', for: 'Free interactive SQL lessons' },
       { name: 'learncpp.com', url: 'https://www.learncpp.com/', for: 'Modern C++ from scratch' },
       { name: 'Coding Jesus: C++ order book', url: 'https://github.com/Tzadiko/Orderbook', for: 'Small open-source order book with tests for each order type' },
       { name: 'NeetCode roadmap', url: 'https://neetcode.io/roadmap', for: 'Coding-round patterns in order' },
@@ -315,6 +317,16 @@ export const ROLES: Role[] = [
       { name: 'Python for Data Analysis', url: 'https://wesmckinney.com/book/', for: 'pandas and numpy; free online edition' },
     ],
   },
+]
+
+/** Advice that applies to every quant role, shown on the Roles page. */
+export const GETTING_HIRED: { title: string; text: string }[] = [
+  { title: 'Show one thing you built', text: 'A backtest, a pricing model or an order book you wrote yourself says more than a list of courses. Expect to be asked about it in depth.' },
+  { title: 'Only list what you can explain', text: 'Anything on your CV is fair game. Write “Monte Carlo” and be ready to explain random walks, correlated draws and the standard error.' },
+  { title: 'Know which job and why', text: 'Say which role or desk you want and what draws you to it. Interest in everything reads as interest in nothing.' },
+  { title: 'Use your network, and apply widely', text: 'A referral from an alum or a professor gets your CV read. Most new-grad roles are also posted publicly, so apply to many.' },
+  { title: 'Internships help but aren’t required', text: 'Firms can teach you the business. They can’t easily teach probability, statistics or clean code, so show those.' },
+  { title: 'Skills beat certificates', text: 'Trading and research firms rarely ask for the CFA or FRM. Clear communication matters as much as the maths.' },
 ]
 
 export const findRole = (id: string | null): Role | undefined => ROLES.find((r) => r.id === id)

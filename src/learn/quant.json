@@ -2276,6 +2276,71 @@
       "practice": "Python for Data Analysis (free online edition); Kaggle Learn: Pandas"
     },
     {
+      "id": "sql-for-market-data",
+      "track": "dev",
+      "title": "SQL for market data",
+      "tagline": "Pulling the data before you can study it",
+      "short": "SQL",
+      "plain": "Most of a firm’s data sits in databases, and SQL is how you ask for it. Four ideas cover most of the work: filter rows with WHERE, summarise with GROUP BY, combine tables with JOIN, and look across neighbouring rows with window functions such as LAG. The traps in market data are joins: match trades to quotes on symbol alone and every trade pairs with every quote. Match each trade to the latest quote at or before it instead (an as-of join).",
+      "example": "SELECT symbol, AVG(price) FROM trades WHERE trade_date = '2026-12-01' GROUP BY symbol gives one average price per stock for that day.",
+      "links": [
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/SQL"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Join_(SQL)"
+        },
+        {
+          "name": "Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Window_function_(SQL)"
+        }
+      ],
+      "terms": [
+        {
+          "term": "GROUP BY",
+          "def": "collapse rows into one per group, with sums or averages"
+        },
+        {
+          "term": "JOIN",
+          "def": "combine rows from two tables that share a key"
+        },
+        {
+          "term": "Window function",
+          "def": "a calculation across nearby rows, such as LAG or a rolling average"
+        },
+        {
+          "term": "As-of join",
+          "def": "match each row to the latest row at or before its time"
+        }
+      ],
+      "moments": [
+        {
+          "question": "A table holds (symbol, date, close). How do you get each day’s return per symbol in SQL?",
+          "source": "Window functions",
+          "move": "You need the previous close for the same symbol.",
+          "walkthrough": "close / LAG(close) OVER (PARTITION BY symbol ORDER BY date) − 1. PARTITION BY keeps symbols apart; the first day for each symbol comes out empty.",
+          "answer": "LAG over each symbol, ordered by date"
+        },
+        {
+          "question": "You join 1,000 trades to a quotes table on symbol and get 50,000 rows back. What went wrong?",
+          "source": "Joins",
+          "move": "Count how many quotes each trade matched.",
+          "walkthrough": "Each trade matched every quote for its symbol. Join on symbol and time instead, keeping only the latest quote at or before each trade.",
+          "answer": "A many-to-many join; use an as-of join"
+        },
+        {
+          "question": "How do you compute each symbol’s VWAP for each day?",
+          "source": "Aggregation",
+          "move": "VWAP is total value traded ÷ total shares traded.",
+          "walkthrough": "SUM(price × size) / SUM(size), grouped by symbol and trade date.",
+          "answer": "SUM(price·size)/SUM(size) GROUP BY symbol, day"
+        }
+      ],
+      "practice": "SQLBolt (free interactive lessons), then write the three queries above against any free price dataset"
+    },
+    {
       "id": "data-structures-and-algorithms",
       "track": "dev",
       "title": "Data structures and algorithms",
@@ -2734,6 +2799,16 @@
       "name": "Jane Street: ML research interview guide",
       "url": "https://www.janestreet.com/join-jane-street/ml-research-interviews/",
       "for": "What their deep-learning interviews test and how to prepare"
+    },
+    {
+      "name": "SQLBolt",
+      "url": "https://sqlbolt.com/",
+      "for": "Free interactive SQL lessons, in the browser"
+    },
+    {
+      "name": "QuantEcon: Python programming",
+      "url": "https://python-programming.quantecon.org/",
+      "for": "Free course: Python, NumPy and pandas for quantitative work"
     }
   ],
   "drillLinks": {

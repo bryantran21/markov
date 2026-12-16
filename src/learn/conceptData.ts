@@ -149,4 +149,7 @@ export const CONCEPTS: Concept[] = [
   { term: "Covered call", def: "owning a stock and selling a call on it: income now in exchange for capped upside", kind: "jargon", stop: "option-strategies", wiki: "Covered_option" },
   { term: "Cash-secured put", def: "selling a put while holding enough cash to buy the stock if it is exercised", kind: "jargon", stop: "option-strategies" },
   { term: "Option chain", def: "the table listing every strike and expiry with its bid, ask, volume and implied volatility", kind: "jargon", stop: "options" },
+  { term: "Entropy", def: "information theory’s measure of uncertainty: how many yes/no questions an outcome takes on average", kind: "theorem", stop: "machine-learning-basics", wiki: "Entropy_(information_theory)" },
+  { term: "Fourier transform", def: "rewrites a signal as a sum of waves, to find cycles hidden in noisy data", kind: "model", stop: "time-series-and-mean-reversion", wiki: "Fourier_transform" },
+  { term: "Model risk", def: "losses from relying on a model that is wrong or used outside its assumptions", kind: "jargon", stop: "black-scholes-and-parity", wiki: "Model_risk" },
 ]

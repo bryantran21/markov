@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react'
-import { findRole, ROLES } from './roleData'
+import { findRole, GETTING_HIRED, ROLES } from './roleData'
 import { findStop, PATHWAYS } from '../learn/data'
 import type { Route } from '../route'
 import { drillLabel, type View } from '../tabs'
@@ -146,6 +146,16 @@ export default function Roles({ active, target, onTopic, onGo, onRoute }: RolesP
             </ul>
           </div>
         </div>
+
+        <h2 className="sub-h">Getting the interview</h2>
+        <ul className="role-tips">
+          {GETTING_HIRED.map((t) => (
+            <li key={t.title}>
+              <b>{t.title}</b>
+              <span>{t.text}</span>
+            </li>
+          ))}
+        </ul>
 
         <div className="home-band role-band">
           <div>
