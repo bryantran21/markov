@@ -14,6 +14,8 @@ import { DurationSelect } from '../../components/DurationSelect'
 import { Landing } from '../../components/Landing'
 import { Scorecard } from '../../components/Scorecard'
 import { RunBar } from '../../components/RunBar'
+import { Breakdown } from './Breakdown'
+import type { Solve } from './timing'
 
 const DURATIONS = [60, 120, 300]
 const MODE = 'arithmetic'
@@ -63,8 +65,20 @@ export default function Arithmetic({ active }: { active: boolean }) {
   const [input, setInput] = useState('')
   const [score, setScore] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
+  const [solves, setSolves] = useState<Solve[]>([])
+  // when the current question appeared, for the per-question breakdown
+  const shownAt = useRef(0)
 
   useRecordOnFinish(s.phase, () => recordRun(MODE, score))
+
+  // When time runs out, keep the question you were stuck on, marked unfinished.
+  useEffect(() => {
+    if (s.phase !== 'done' || !q) return
+    const open: Solve = { text: q.text, answer: q.answer, op: q.op, ms: performance.now() - shownAt.current, solved: false }
+    setSolves((l) => [...l, open])
+    // run once per finished run
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.phase])
 
   const toggleOp = (op: ArithOp) =>
     setCfg((c) => ({ ...c, ops: { ...c.ops, [op]: !c.ops[op] } }))
@@ -73,7 +87,9 @@ export default function Arithmetic({ active }: { active: boolean }) {
   const start = () => {
     setScore(0)
     setInput('')
+    setSolves([])
     setQ(generateArithmeticQuestion(cfg))
+    shownAt.current = performance.now()
     s.start(duration)
   }
 
@@ -81,6 +97,10 @@ export default function Arithmetic({ active }: { active: boolean }) {
   const onInput = (raw: string) => {
     const v = raw.replace(/\D/g, '')
     if (q && v !== '' && Number(v) === q.answer) {
+      const now = performance.now()
+      const solve: Solve = { text: q.text, answer: q.answer, op: q.op, ms: now - shownAt.current, solved: true }
+      shownAt.current = now
+      setSolves((l) => [...l, solve])
       setScore((n) => n + 1)
       setQ(generateArithmeticQuestion(cfg))
       setInput('')
@@ -191,6 +211,7 @@ export default function Arithmetic({ active }: { active: boolean }) {
       )}
 
       {s.phase === 'done' && (
+        <>
         <Scorecard
           headline={score}
           headlineUnit="solved"
@@ -201,6 +222,8 @@ export default function Arithmetic({ active }: { active: boolean }) {
           onAgain={start}
           onSettings={s.reset}
         />
+        <Breakdown solves={solves} />
+        </>
       )}
     </section>
   )

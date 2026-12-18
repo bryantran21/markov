@@ -81,7 +81,7 @@ Unlimited, randomised, timed drills for the aptitude assessments trading firms u
 | **Intervals** | Bracket an estimate. You only score if the answer lands inside, and tighter intervals score more. |
 | **Orderbooks** | Trade cards and bundles so every asset nets out flat and you pocket the difference, or spot that there's no arbitrage. |
 | **Zap** | Switch between two quick yes/no tasks against the clock. |
-| **Arithmetic** | Zetamac-style speed arithmetic with your own number ranges. |
+| **Arithmetic** | Zetamac-style speed arithmetic with your own number ranges. After each run, see your time per question: the average for each operation, the questions that slowed you down, and every question in order. |
 
 Each drill runs as a timed session with a scorecard, accuracy and personal best.
 **Keyboard:** `1`–`7` switch drill · `Enter` submits · `←` / `→` answer in Zap.
